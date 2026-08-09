@@ -26,7 +26,7 @@ export const projects: Project[] = [
 
 	{
 		name: '',
-		title: 'A context aware audioguide for museums',
+		title: 'Just walk. Listen. Explore',
 		description:
 			'A civic product concept that makes participation feel rewarding, visible, and easier to sustain over time.',
 		background: 'card1',
@@ -38,7 +38,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: '',
-		title: 'AI-powered advertising platform that makes campaign management feel simpler',
+		title: 'Less work. Better campaign',
 		description:
 			'A more humane CRM experience for teams balancing operational detail with relationship-driven work.',
 		background: 'card2',
@@ -50,7 +50,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: '',
-		title: 'A context aware audioguide for museums',
+		title: 'Plan less. Shop smarter',
 		description:
 			'A civic product concept that makes participation feel rewarding, visible, and easier to sustain over time.',
 		background: 'card3',
@@ -62,7 +62,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: '',
-		title: 'A treasure hunting adventuremobile game',
+		title: 'Find the treasure',
 		description:
 			'A mobile-first experience focused on reassurance, next-step clarity, and decision confidence.',
 		background: 'card4',
@@ -74,7 +74,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: '',
-		title: 'A treasure hunting adventuremobile game',
+		title: 'Making saving fun for kids',
 		description:
 			'A mobile-first experience focused on reassurance, next-step clarity, and decision confidence.',
 		background: 'card4',
@@ -86,7 +86,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: '',
-		title: 'A treasure hunting adventuremobile game',
+		title: 'Your trip, one digital pass',
 		description:
 			'A mobile-first experience focused on reassurance, next-step clarity, and decision confidence.',
 		background: 'card4',
@@ -98,7 +98,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: '',
-		title: 'A treasure hunting adventuremobile game',
+		title: 'Watch. Share. Discover',
 		description:
 			'A mobile-first experience focused on reassurance, next-step clarity, and decision confidence.',
 		background: 'card4',

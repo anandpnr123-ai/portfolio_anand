@@ -59,6 +59,6 @@ export const siteConfig: SiteConfig = {
 	],
 	socialLinks: [
 		{ href: 'https://www.linkedin.com/', label: 'LinkedIn' },
-		{ href: 'https://dribbble.com/', label: 'Dribbble' },
+		{ href: 'https://dribbble.com/', label: 'Behance' },
 	],
 };
