@@ -86,16 +86,11 @@ const schemaData =
 		<link rel="stylesheet" href="/cookie-consent.css" />
 		<script type="application/ld+json" set:html={JSON.stringify(schemaData)}></script>
 		<script is:inline>
-			(() => {
-				const storageKey = 'maria-theme';
-				const root = document.documentElement;
-				const storedTheme = localStorage.getItem(storageKey);
-				const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
-					? 'dark'
-					: 'light';
-				root.dataset.theme = storedTheme === 'dark' || storedTheme === 'light' ? storedTheme : systemTheme;
-			})();
-		</script>
+    (() => {
+        const root = document.documentElement;
+        root.dataset.theme = 'light';
+    })();
+</script>
 	</head>
 	<body>
 		<slot />
