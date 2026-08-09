@@ -28,7 +28,7 @@ export const projects: Project[] = [
 		name: '',
 		title: 'Just walk. Listen. Explore',
 		description:
-			'A civic product concept that makes participation feel rewarding, visible, and easier to sustain over time.',
+			'A smart audioguide for better museum visits.',
 		background: 'card1',
 		variant: 'board',
 		href: '/work/audioguide',
@@ -40,7 +40,7 @@ export const projects: Project[] = [
 		name: '',
 		title: 'Less work. Better campaign',
 		description:
-			'A more humane CRM experience for teams balancing operational detail with relationship-driven work.',
+			'Simplifying gaming campaign management with AI',
 		background: 'card2',
 		variant: 'split',
 		href: '/work/dsp',
@@ -52,7 +52,7 @@ export const projects: Project[] = [
 		name: '',
 		title: 'Plan less. Shop smarter',
 		description:
-			'A civic product concept that makes participation feel rewarding, visible, and easier to sustain over time.',
+			'Making grocery shopping smarter and cheaper',
 		background: 'card3',
 		variant: 'board',
 		href: '/work/sparly',
@@ -64,7 +64,7 @@ export const projects: Project[] = [
 		name: '',
 		title: 'Find the treasure',
 		description:
-			'A mobile-first experience focused on reassurance, next-step clarity, and decision confidence.',
+			'A playful treasure hunting adventure',
 		background: 'card4',
 		variant: 'mobile',
 		href: '/work/villagetreasure',
@@ -76,7 +76,7 @@ export const projects: Project[] = [
 		name: '',
 		title: 'Making saving fun for kids',
 		description:
-			'A mobile-first experience focused on reassurance, next-step clarity, and decision confidence.',
+			'Helping children learn and manage money',
 		background: 'card4',
 		variant: 'mobile',
 		href: '/work/pockeyapp',
@@ -88,7 +88,7 @@ export const projects: Project[] = [
 		name: '',
 		title: 'Your trip, one digital pass',
 		description:
-			'A mobile-first experience focused on reassurance, next-step clarity, and decision confidence.',
+			'A virtual pass feature for a travel app that replaces physical tickets with a seamless digital solution',
 		background: 'card4',
 		variant: 'mobile',
 		href: '/pdf/pass.pdf',
@@ -100,7 +100,7 @@ export const projects: Project[] = [
 		name: '',
 		title: 'Watch. Share. Discover',
 		description:
-			'A mobile-first experience focused on reassurance, next-step clarity, and decision confidence.',
+			'Video straming and sharing app',
 		background: 'card4',
 		variant: 'mobile',
 		href: '/pdf/livlyt.pdf',
