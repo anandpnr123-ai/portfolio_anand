@@ -1,0 +1,64 @@
+import type { ImageMetadata } from 'astro';
+
+/*
+ * Case study template — content types.
+ * Each case study is one data file (see src/data/case-studies/).
+ * Add blocks in any order; leave out what a project doesn't have.
+ */
+
+export type Img = { src: ImageMetadata; alt: string; caption?: string };
+
+export type Block =
+	/** Big numbered chapter heading, e.g. "01 · The problem" */
+	| { type: 'chapter'; number: string; title: string }
+	/** Label on the left, heading + paragraphs on the right */
+	| { type: 'text'; label?: string; title?: string; body: string[] }
+	/** Grid of cards (problems, principles, outcomes…) */
+	| {
+			type: 'cards';
+			label?: string;
+			title?: string;
+			intro?: string;
+			items: { title: string; body: string }[];
+			numbered?: boolean;
+			columns?: 2 | 3;
+	  }
+	/** Findings with a highlighted key takeaway each */
+	| {
+			type: 'insights';
+			label?: string;
+			title?: string;
+			items: { title: string; takeaway: string }[];
+	  }
+	/** Single large image. tone sets the frame background. */
+	| ({ type: 'image'; tone?: 'light' | 'dark' | 'none'; narrow?: boolean } & Img)
+	/** Several images side by side */
+	| { type: 'gallery'; items: Img[]; columns?: 2 | 3 | 4; caption?: string }
+	/** Pull quote */
+	| { type: 'quote'; text: string; by?: string }
+	/** Numbered steps with an image each (user journey, flows) */
+	| {
+			type: 'steps';
+			label?: string;
+			title?: string;
+			intro?: string;
+			items: { title: string; body: string; image?: Img }[];
+	  }
+	/** Small tags (methods, tools, traits) */
+	| { type: 'chips'; label?: string; title?: string; body?: string; items: string[] }
+	/** Buttons to prototypes / files */
+	| { type: 'links'; label?: string; title?: string; items: { label: string; href: string }[] };
+
+export type CaseStudy = {
+	slug: string;
+	eyebrow: string;
+	title: string;
+	summary: string;
+	heroImage: Img;
+	heroTone?: string; // CSS colour behind the hero image
+	facts: { label: string; value: string }[];
+	tldr?: { problem: string; solution: string; outcome: string };
+	blocks: Block[];
+	pdf?: string; // optional full document link
+	next?: { title: string; href: string };
+};

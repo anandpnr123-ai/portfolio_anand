@@ -1,0 +1,659 @@
+---
+/*
+ * Reusable case study page.
+ * Content lives in src/data/case-studies/<name>.ts — this file only handles layout.
+ */
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import type { CaseStudy } from '../../data/caseStudyTypes';
+
+interface Props {
+	study: CaseStudy;
+}
+
+const { study } = Astro.props;
+const words = study.title.trim().split(' ');
+const lastWord = words.pop();
+const sizes = '(max-width: 900px) 100vw, 1152px';
+---
+
+<Layout title={`${study.eyebrow.replace('Case study · ', '')} Case Study — Anand, UI/UX Designer`} description={study.summary}>
+	<a class="skip-link" href="#main-content">Skip to content</a>
+
+	<div class="cs-page">
+		<SiteHeader />
+
+		<main id="main-content">
+			<!-- Hero -->
+			<header class="cs-hero">
+				<p class="eyebrow reveal"><a href="/work">Work</a> / {study.eyebrow.replace('Case study · ', '')}</p>
+				<h1 class="display-title reveal">{words.join(' ')} <span class="grad">{lastWord}</span></h1>
+				<p class="cs-summary reveal">{study.summary}</p>
+			</header>
+
+			<div class="cs-hero-media reveal" style={study.heroTone ? `background:${study.heroTone}` : undefined}>
+				<Image src={study.heroImage.src} alt={study.heroImage.alt} widths={[640, 960, 1400]} sizes={sizes} loading="eager" />
+			</div>
+
+			<dl class="cs-facts">
+				{study.facts.map((f) => (
+					<div>
+						<dt>{f.label}</dt>
+						<dd>{f.value}</dd>
+					</div>
+				))}
+			</dl>
+
+			{study.tldr && (
+				<section class="cs-tldr" aria-label="Summary">
+					<div><span>Problem</span><p>{study.tldr.problem}</p></div>
+					<div><span>Solution</span><p>{study.tldr.solution}</p></div>
+					<div><span>Outcome</span><p>{study.tldr.outcome}</p></div>
+				</section>
+			)}
+
+			<!-- Blocks -->
+			{study.blocks.map((b) => {
+				if (b.type === 'chapter') return (
+					<h2 class="cs-chapter reveal"><span>{b.number}</span>{b.title}</h2>
+				);
+				if (b.type === 'text') return (
+					<section class="cs-row">
+						<p class="cs-label">{b.label}</p>
+						<div class="cs-body">
+							{b.title && <h3>{b.title}</h3>}
+							{b.body.map((p) => <p>{p}</p>)}
+						</div>
+					</section>
+				);
+				if (b.type === 'chips') return (
+					<section class="cs-row">
+						<p class="cs-label">{b.label}</p>
+						<div class="cs-body">
+							{b.title && <h3>{b.title}</h3>}
+							{b.body && <p>{b.body}</p>}
+							<ul class="cs-chips">{b.items.map((i) => <li>{i}</li>)}</ul>
+						</div>
+					</section>
+				);
+				if (b.type === 'cards') return (
+					<section class="cs-block">
+						{(b.label || b.title) && (
+							<div class="cs-block-head">
+								{b.label && <p class="cs-label">{b.label}</p>}
+								{b.title && <h3>{b.title}</h3>}
+								{b.intro && <p class="cs-intro">{b.intro}</p>}
+							</div>
+						)}
+						<div class:list={['cs-cards', b.columns === 3 ? 'cols-3' : 'cols-2']}>
+							{b.items.map((c, i) => (
+								<article class="cs-card">
+									{b.numbered && <span class="cs-num">{String(i + 1).padStart(2, '0')}</span>}
+									<h4>{c.title}</h4>
+									<p>{c.body}</p>
+								</article>
+							))}
+						</div>
+					</section>
+				);
+				if (b.type === 'insights') return (
+					<section class="cs-block">
+						<div class="cs-insights">
+							{b.items.map((c, i) => (
+								<article class="cs-insight">
+									<span class="cs-num">{String(i + 1).padStart(2, '0')}</span>
+									<h4>{c.title}</h4>
+									<p>{c.takeaway}</p>
+								</article>
+							))}
+						</div>
+					</section>
+				);
+				if (b.type === 'image') return (
+					<figure class:list={['cs-figure', `tone-${b.tone ?? 'light'}`, b.narrow && 'narrow']}>
+						<div class="cs-frame">
+							<Image src={b.src} alt={b.alt} widths={[640, 960, 1400, 1800]} sizes={sizes} />
+						</div>
+						{b.caption && <figcaption>{b.caption}</figcaption>}
+					</figure>
+				);
+				if (b.type === 'gallery') return (
+					<div class:list={['cs-gallery', `cols-${b.columns ?? 2}`]}>
+						{b.items.map((g) => (
+							<figure class="cs-figure tone-light">
+								<div class="cs-frame">
+									<Image src={g.src} alt={g.alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" />
+								</div>
+								{g.caption && <figcaption>{g.caption}</figcaption>}
+							</figure>
+						))}
+					</div>
+				);
+				if (b.type === 'quote') return (
+					<blockquote class="cs-quote">
+						<p>“{b.text}”</p>
+						{b.by && <cite>{b.by}</cite>}
+					</blockquote>
+				);
+				if (b.type === 'steps') return (
+					<section class="cs-block">
+						<div class="cs-block-head">
+							{b.label && <p class="cs-label">{b.label}</p>}
+							{b.title && <h3>{b.title}</h3>}
+							{b.intro && <p class="cs-intro">{b.intro}</p>}
+						</div>
+						<ol class="cs-steps">
+							{b.items.map((s, i) => (
+								<li>
+									{s.image && (
+										<div class="cs-step-img">
+											<Image src={s.image.src} alt={s.image.alt} widths={[400, 700]} sizes="(max-width: 700px) 80vw, 280px" />
+										</div>
+									)}
+									<span class="cs-num">Step {i + 1}</span>
+									<h4>{s.title}</h4>
+									<p>{s.body}</p>
+								</li>
+							))}
+						</ol>
+					</section>
+				);
+				if (b.type === 'links') return (
+					<section class="cs-row">
+						<p class="cs-label">{b.label}</p>
+						<div class="cs-body">
+							{b.title && <h3>{b.title}</h3>}
+							<div class="cs-links">
+								{b.items.map((l) => (
+									<a class="btn btn-ghost" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} <span aria-hidden="true">↗</span></a>
+								))}
+							</div>
+						</div>
+					</section>
+				);
+				return null;
+			})}
+
+			<!-- End -->
+			<nav class="cs-end" aria-label="More">
+				{study.pdf && (
+					<a class="cs-pdf" href={study.pdf} target="_blank" rel="noopener noreferrer">Read the full research document (PDF) <span aria-hidden="true">↗</span></a>
+				)}
+				{study.next && (
+					<a class="cs-next" href={study.next.href}>
+						<span>Next project</span>
+						<strong>{study.next.title} <span aria-hidden="true">→</span></strong>
+					</a>
+				)}
+			</nav>
+		</main>
+	</div>
+
+</Layout>
+
+<style>
+	.cs-page {
+		width: min(calc(100% - 3rem), var(--container));
+		margin: 0 auto;
+	}
+
+	.cs-hero {
+		padding: clamp(3.5rem, 9vh, 5.5rem) 0 2.5rem;
+		max-width: 60rem;
+	}
+
+	.eyebrow {
+		margin: 0;
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted-foreground);
+	}
+
+	.eyebrow a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.eyebrow a:hover {
+		color: var(--foreground);
+	}
+
+	.cs-summary {
+		margin: 1.5rem 0 0;
+		max-width: 42rem;
+		font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+		line-height: 1.65;
+		color: #4a4a4a;
+	}
+
+	.cs-hero-media {
+		border-radius: 1.5rem;
+		overflow: hidden;
+		aspect-ratio: 16 / 8;
+		display: grid;
+		place-items: center;
+		background: var(--muted);
+	}
+
+	.cs-hero-media :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	.cs-facts {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1.5rem;
+		margin: 2.5rem 0 0;
+		padding: 0 0 2.5rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.cs-facts dt {
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted-foreground);
+	}
+
+	.cs-facts dd {
+		margin: 0.5rem 0 0;
+		font-weight: 600;
+		line-height: 1.45;
+	}
+
+	.cs-tldr {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+		margin-top: 2.5rem;
+	}
+
+	.cs-tldr div {
+		padding: 1.5rem;
+		border-radius: 1.25rem;
+		background: var(--muted);
+	}
+
+	.cs-tldr span {
+		display: inline-block;
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		background: var(--brand-gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		filter: saturate(1.3) brightness(0.85);
+	}
+
+	.cs-tldr p {
+		margin: 0.6rem 0 0;
+		line-height: 1.6;
+		color: #333;
+	}
+
+	/* Chapters */
+	.cs-chapter {
+		display: flex;
+		align-items: baseline;
+		gap: 1rem;
+		margin: clamp(5rem, 12vh, 7.5rem) 0 2.5rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--border);
+		font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		line-height: 1.1;
+	}
+
+	.cs-chapter span {
+		font-size: 0.95rem;
+		font-weight: 600;
+		letter-spacing: 0;
+		background: var(--brand-gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	/* Label + body rows */
+	.cs-row {
+		display: grid;
+		grid-template-columns: 14rem minmax(0, 1fr);
+		gap: 2rem;
+		margin: 3rem 0 2rem;
+	}
+
+	.cs-label {
+		margin: 0.35rem 0 0;
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted-foreground);
+	}
+
+	.cs-body {
+		max-width: 44rem;
+	}
+
+	.cs-body h3,
+	.cs-block-head h3 {
+		margin: 0 0 1rem;
+		font-size: clamp(1.35rem, 2vw, 1.75rem);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		line-height: 1.2;
+	}
+
+	.cs-body p,
+	.cs-intro {
+		margin: 0 0 1rem;
+		font-size: 1.05rem;
+		line-height: 1.7;
+		color: #4a4a4a;
+	}
+
+	.cs-block {
+		margin: 3rem 0;
+	}
+
+	.cs-block-head {
+		margin-bottom: 1.75rem;
+		max-width: 44rem;
+	}
+
+	.cs-block-head .cs-label {
+		margin-bottom: 0.75rem;
+	}
+
+	/* Cards */
+	.cs-cards {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.cs-cards.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.cs-cards.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+	.cs-card,
+	.cs-insight {
+		padding: 1.6rem;
+		border: 1px solid var(--border);
+		border-radius: 1.25rem;
+		background: #fff;
+	}
+
+	.cs-num {
+		display: inline-block;
+		margin-bottom: 0.9rem;
+		font-size: 0.85rem;
+		font-weight: 700;
+		background: var(--brand-gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.cs-card h4,
+	.cs-insight h4,
+	.cs-steps h4 {
+		margin: 0 0 0.5rem;
+		font-size: 1.08rem;
+		font-weight: 650;
+		letter-spacing: -0.015em;
+		line-height: 1.35;
+	}
+
+	.cs-card p,
+	.cs-insight p,
+	.cs-steps p {
+		margin: 0;
+		font-size: 0.98rem;
+		line-height: 1.6;
+		color: #555;
+	}
+
+	.cs-insights {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.cs-insight {
+		background: var(--muted);
+		border-color: transparent;
+	}
+
+	/* Figures */
+	.cs-figure {
+		margin: 2rem 0;
+	}
+
+	.cs-figure.narrow .cs-frame {
+		padding-inline: clamp(1rem, 12%, 10rem);
+	}
+
+	.cs-frame {
+		border-radius: 1.25rem;
+		overflow: hidden;
+	}
+
+	.tone-light .cs-frame {
+		background: #fff;
+		border: 1px solid var(--border);
+		padding: clamp(1rem, 3vw, 2.5rem);
+	}
+
+	.tone-dark .cs-frame {
+		background: #141414;
+		padding: clamp(1rem, 3vw, 2.5rem);
+	}
+
+	.cs-frame :global(img) {
+		width: 100%;
+		height: auto;
+		border-radius: 0.5rem;
+	}
+
+	.tone-none .cs-frame :global(img) {
+		border-radius: 0;
+	}
+
+	figcaption {
+		margin-top: 0.75rem;
+		font-size: 0.92rem;
+		color: var(--muted-foreground);
+	}
+
+	.cs-gallery {
+		display: grid;
+		gap: 1rem;
+		margin: 2rem 0;
+		align-items: start;
+	}
+
+	.cs-gallery.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.cs-gallery.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.cs-gallery.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+	.cs-gallery .cs-figure {
+		margin: 0;
+	}
+
+	/* Quote */
+	.cs-quote {
+		margin: 3.5rem 0;
+		padding: 0 0 0 1.75rem;
+		border-left: 3px solid;
+		border-image: var(--brand-gradient) 1;
+		max-width: 52rem;
+	}
+
+	.cs-quote p {
+		margin: 0;
+		font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+		font-weight: 600;
+		line-height: 1.35;
+		letter-spacing: -0.025em;
+	}
+
+	.cs-quote cite {
+		display: block;
+		margin-top: 1rem;
+		font-style: normal;
+		font-size: 0.92rem;
+		color: var(--muted-foreground);
+	}
+
+	/* Steps */
+	.cs-steps {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(15rem, 1fr);
+		gap: 1rem;
+		margin: 0;
+		padding: 0 0 1rem;
+		list-style: none;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+	}
+
+	.cs-steps li {
+		scroll-snap-align: start;
+	}
+
+	.cs-step-img {
+		margin-bottom: 1rem;
+		border-radius: 1rem;
+		overflow: hidden;
+		background: #f4f4f2;
+	}
+
+	.cs-step-img :global(img) {
+		width: 100%;
+		height: auto;
+	}
+
+	.cs-steps .cs-num {
+		margin-bottom: 0.4rem;
+	}
+
+	/* Chips & links */
+	.cs-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 1.25rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.cs-chips li {
+		padding: 0.45rem 0.9rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		font-size: 0.92rem;
+		font-weight: 500;
+	}
+
+	.cs-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+
+	/* End */
+	.cs-end {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		margin-top: clamp(5rem, 12vh, 7rem);
+		padding-top: 2rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.cs-pdf {
+		font-weight: 600;
+		color: var(--muted-foreground);
+		text-decoration: none;
+	}
+
+	.cs-pdf:hover {
+		color: var(--foreground);
+	}
+
+	.cs-next {
+		display: grid;
+		gap: 0.4rem;
+		text-decoration: none;
+		color: var(--foreground);
+	}
+
+	.cs-next span {
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted-foreground);
+	}
+
+	.cs-next strong {
+		font-size: clamp(1.75rem, 4vw, 3rem);
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		line-height: 1.1;
+	}
+
+	.cs-next:hover strong {
+		background: var(--brand-gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	@media (max-width: 900px) {
+		.cs-facts {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.cs-tldr,
+		.cs-insights,
+		.cs-cards.cols-3 {
+			grid-template-columns: 1fr;
+		}
+
+		.cs-row {
+			grid-template-columns: 1fr;
+			gap: 0.75rem;
+		}
+
+		.cs-hero-media {
+			aspect-ratio: 4 / 3;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.cs-page {
+			width: calc(100% - 2.5rem);
+		}
+
+		.cs-cards.cols-2,
+		.cs-gallery.cols-2,
+		.cs-gallery.cols-3,
+		.cs-gallery.cols-4 {
+			grid-template-columns: 1fr;
+		}
+
+		.cs-steps {
+			grid-auto-columns: 78%;
+		}
+	}
+</style>
