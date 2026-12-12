@@ -1,5 +1,5 @@
 import type { CaseStudy } from '../caseStudyTypes';
-import hero from '../../assets/images/pockey1.png';
+import hero from '../../assets/images/thumbs/pockeyapp.webp';
 import features from '../../assets/case/pockey/features.webp';
 import structure from '../../assets/case/pockey/structure.webp';
 import flow from '../../assets/case/pockey/flow.webp';

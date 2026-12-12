@@ -1,5 +1,5 @@
 import type { CaseStudy } from '../caseStudyTypes';
-import hero from '../../assets/images/villagetreasure3.png';
+import hero from '../../assets/images/thumbs/villagetreasure.webp';
 import keyart from '../../assets/case/villagetreasure/keyart.webp';
 import story from '../../assets/case/villagetreasure/story.webp';
 import loop from '../../assets/case/villagetreasure/loop.webp';

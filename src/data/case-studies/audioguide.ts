@@ -1,5 +1,5 @@
 import type { CaseStudy } from '../caseStudyTypes';
-import hero from '../../assets/images/audioguide3.png';
+import hero from '../../assets/images/thumbs/audioguide.webp';
 import gallery from '../../assets/case/audioguide/gallery.webp';
 import problem from '../../assets/case/audioguide/problem.webp';
 import interviews from '../../assets/case/audioguide/interviews.webp';

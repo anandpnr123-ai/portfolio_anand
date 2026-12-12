@@ -1,11 +1,11 @@
 import type { ImageMetadata } from 'astro';
-import boardspeakImage from '../assets/images/audioguide3.png';
-import bcombsImage from '../assets/images/dsp7.png';
-import sparlyimage from '../assets/images/sparly1.png';
-import nestaraImage from '../assets/images/villagetreasure3.png';
-import pockeyImage from '../assets/images/pockey1.png';
-import passImage from '../assets/images/pass.png';
-import livlytImage from '../assets/images/livlyt.png';
+import boardspeakImage from '../assets/images/thumbs/audioguide.webp';
+import bcombsImage from '../assets/images/thumbs/dsp.webp';
+import sparlyimage from '../assets/images/thumbs/sparly.webp';
+import nestaraImage from '../assets/images/thumbs/villagetreasure.webp';
+import pockeyImage from '../assets/images/thumbs/pockeyapp.webp';
+import passImage from '../assets/images/thumbs/pass.webp';
+import livlytImage from '../assets/images/thumbs/livlyt.webp';
 
 
 export type Project = {

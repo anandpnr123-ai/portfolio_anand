@@ -1,5 +1,5 @@
 import type { CaseStudy } from '../caseStudyTypes';
-import hero from '../../assets/images/sparly1.png';
+import hero from '../../assets/images/thumbs/sparly.webp';
 import priceTable from '../../assets/case/sparly/price-table.webp';
 import priceResult from '../../assets/case/sparly/price-result.webp';
 import mascot from '../../assets/case/sparly/mascot.webp';

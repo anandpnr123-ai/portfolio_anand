@@ -1,5 +1,5 @@
 import type { CaseStudy } from '../caseStudyTypes';
-import hero from '../../assets/images/dsp7.png';
+import hero from '../../assets/images/thumbs/dsp.webp';
 import thematic from '../../assets/case/dsp/thematic.webp';
 import survey from '../../assets/case/dsp/survey.webp';
 import empathy from '../../assets/case/dsp/empathy.webp';
