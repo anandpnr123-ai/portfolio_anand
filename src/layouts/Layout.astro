@@ -383,17 +383,26 @@ const schemaData =
 		text-wrap: balance;
 	}
 
+	/* Small labels: one style everywhere (matches .eyebrow on inner pages) */
 	.section-label {
 		margin: 0;
 		flex: 0 0 auto;
-		font-size: 0.9rem;
-		font-weight: 500;
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		line-height: 1.4;
+		text-transform: uppercase;
 		color: var(--muted-foreground);
+	}
+
+	/* Intro paragraph under page titles */
+	.hero-text {
+		color: #4a4a4a;
 	}
 
 	.section-title {
 		margin: 0;
-		font-size: clamp(1.5rem, 2.4vw, 2rem);
+		font-size: clamp(1.75rem, 2.8vw, 2.5rem);
 		font-weight: 700;
 		letter-spacing: -0.035em;
 	}

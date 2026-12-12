@@ -43,6 +43,7 @@ export const siteConfig: SiteConfig = {
 	],
 	ogImage: '/og-image.svg',
 	navLinks: [
+		{ href: '/', label: 'Home' },
 		{ href: '/work', label: 'Work' },
 		{ href: '/about', label: 'About' },
 		{ href: '/resume', label: 'Resume' },
