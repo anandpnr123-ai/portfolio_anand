@@ -8,6 +8,7 @@ const {
 	description = siteConfig.description,
 	showFooterCta = true,
 	noindex = false,
+	glow = true,
 	ogType = 'website',
 	ogImageAlt = siteConfig.title,
 	schema,
@@ -92,6 +93,7 @@ const schemaData =
 </script>
 	</head>
 	<body>
+		{glow && (<div class="page-glow" aria-hidden="true"><span class="pg1"></span><span class="pg2"></span><span class="pg3"></span></div>)}
 		<slot />
 		<SiteFooter showCta={showFooterCta} />
 		<script is:inline>
@@ -238,6 +240,135 @@ const schemaData =
 
 	.skip-link:focus-visible {
 		transform: translateY(0);
+	}
+
+
+	/* ---------- Brand gradient ---------- */
+	:root {
+		--c1: #a19dec;
+		--c2: #ecd3ed;
+		--c3: #ef9cac;
+		--c4: #ec92bc;
+		--c5: #ae8dec;
+		--brand-gradient: linear-gradient(100deg, var(--c1) 0%, var(--c4) 45%, var(--c3) 65%, var(--c5) 100%);
+	}
+
+	body {
+		position: relative;
+	}
+
+	.grad {
+		background: var(--brand-gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		padding-right: 0.04em;
+	}
+
+	.page-glow {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 46rem;
+		overflow: hidden;
+		z-index: -1;
+		pointer-events: none;
+		-webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+		mask-image: linear-gradient(to bottom, #000 40%, transparent);
+	}
+
+	.page-glow span {
+		position: absolute;
+		border-radius: 50%;
+		filter: blur(80px);
+		opacity: 0.35;
+	}
+
+	.pg1 { width: 32rem; height: 32rem; left: -6rem; top: -8rem; background: radial-gradient(circle, var(--c1), transparent 70%); animation: pg-float 16s ease-in-out infinite; }
+	.pg2 { width: 26rem; height: 26rem; left: 30%; top: -10rem; background: radial-gradient(circle, var(--c3), transparent 70%); animation: pg-float 19s ease-in-out infinite reverse; }
+	.pg3 { width: 30rem; height: 30rem; right: -6rem; top: -4rem; background: radial-gradient(circle, var(--c5), transparent 70%); animation: pg-float 22s ease-in-out infinite; }
+
+	@keyframes pg-float {
+		50% { transform: translate(2.5rem, 1.5rem) scale(1.06); }
+	}
+
+	/* Gradient dot before small page labels */
+	.eyebrow::before,
+	.section-label.with-dot::before {
+		content: '';
+		display: inline-block;
+		width: 0.7rem;
+		height: 0.7rem;
+		margin-right: 0.55rem;
+		vertical-align: -0.05rem;
+		border-radius: 50%;
+		background: conic-gradient(from 200deg, var(--c1), var(--c3), var(--c4), var(--c5), var(--c1));
+	}
+
+	/* Black button with gradient ring + glow */
+	.btn-grad,
+	.site-nav .nav-cta {
+		position: relative;
+		background: #111;
+		color: #fff;
+	}
+
+	.btn-grad::before,
+	.site-nav .nav-cta::before {
+		content: '';
+		position: absolute;
+		inset: -2px;
+		border-radius: inherit;
+		z-index: -1;
+		background: linear-gradient(100deg, var(--c1), var(--c4), var(--c3), var(--c5));
+	}
+
+	.btn-grad::after,
+	.site-nav .nav-cta::after {
+		content: '';
+		position: absolute;
+		inset: 6px 10%;
+		border-radius: inherit;
+		z-index: -2;
+		background: linear-gradient(100deg, var(--c1), var(--c3), var(--c5));
+		filter: blur(12px);
+		opacity: 0;
+		transition: opacity 200ms ease, inset 200ms ease;
+	}
+
+	.btn-grad::after { opacity: 0.7; }
+
+	.btn-grad:hover::after,
+	.site-nav .nav-cta:hover::after {
+		opacity: 1;
+		inset: 2px 0;
+	}
+
+	.site-nav .nav-cta,
+	.site-nav .nav-cta:hover {
+		background: #111;
+	}
+
+	/* Footer glow */
+	.site-footer {
+		position: relative;
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	.site-footer::before {
+		content: '';
+		position: absolute;
+		width: 40rem;
+		height: 24rem;
+		left: -8rem;
+		top: 2rem;
+		z-index: -1;
+		border-radius: 50%;
+		background: radial-gradient(closest-side, rgba(161, 157, 236, 0.35), rgba(239, 156, 172, 0.22) 55%, transparent);
+		filter: blur(70px);
+		pointer-events: none;
 	}
 
 	/* ---------- Shared UI ---------- */
