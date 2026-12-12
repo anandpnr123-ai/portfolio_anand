@@ -5,22 +5,21 @@ const { showCta = true } = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="shared-footer">
-	<div class:list={['shared-footer-inner', !showCta && 'shared-footer-inner-no-cta']}>
+<footer class:list={['site-footer', !showCta && 'site-footer-no-cta']}>
+	<div class="site-footer-inner">
 		{
 			showCta && (
-				<div class="shared-footer-cta">
-					<h2>Got something worth building? I'd love to hear about it.</h2>
-					<p>
-						Check my <a class="shared-footer-inline-link" href="/resume">resume</a> or reach out directly if something here sparked an idea.
-					</p>
-					<a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+				<div>
+					<h2 class="footer-cta-title">Have a product that needs to feel simple? Let's talk.</h2>
+					<a class="footer-email" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
 				</div>
 			)
 		}
 
-		<div class="shared-footer-meta">
-			<div class="shared-footer-links">
+		<div class="footer-meta">
+			<p>&copy; {currentYear} {siteConfig.name}</p>
+			<div class="footer-links">
+				<a href="/resume">Resume</a>
 				{
 					siteConfig.socialLinks.map((link) => (
 						<a href={link.href} target="_blank" rel="noopener noreferrer">
@@ -28,19 +27,6 @@ const currentYear = new Date().getFullYear();
 						</a>
 					))
 				}
-			</div>
-			<div class="shared-footer-note">
-				<div class="shared-footer-legal">
-					{siteConfig.legalLinks.map((link) => <a href={link.href}>{link.label}</a>)}
-					<button
-						class="footer-cookie-btn"
-						type="button"
-						onclick="window.dispatchEvent(new CustomEvent('maria:openCookieConsent'))"
-					>
-						
-					</button>
-				</div>
-				<p>&copy; {currentYear} {siteConfig.name}, Recent update : July 2026</p>
 			</div>
 		</div>
 	</div>

@@ -69,10 +69,10 @@ const caseStudySchema = [
 ---
 
 <Layout
-	title="Nextpoint Case Study | Astro Theme for UI/UX Designer Portfolios"
-	description="Sample Nextpoint case study from the Maria Astro theme for UI/UX designer portfolios, built to showcase product design decisions and visual storytelling."
+	title="Audio Guide Case Study — Anand, UI/UX Designer"
+	description="Case study: a smart audioguide for better museum visits."
 	ogType="article"
-	ogImageAlt="Preview of the Nextpoint sample case study page in the Maria Astro theme"
+	ogImageAlt="Case study preview"
 	schema={caseStudySchema}
 >
 	<a class="skip-link" href="#main-content">Skip to content</a>
@@ -108,7 +108,7 @@ const caseStudySchema = [
 				<Image
 					class="lead-image"
 					src={nextpointImage}
-					alt="Nextpoint dashboard showing transcript metrics, AI summary, and recent transcript activity"
+					alt="Case study screen"
 					decoding="async"
 					widths={[720, 1080, 1440]}
 					sizes="(max-width: 78rem) 100vw, 78rem"
@@ -155,7 +155,7 @@ const caseStudySchema = [
 				<Image
 					class="supporting-image"
 					src={nextpointTranscriptsImage}
-					alt="Nextpoint transcripts view showing transcript summaries and related actions"
+					alt="Case study screen"
 					loading="lazy"
 					decoding="async"
 					widths={[720, 1080, 1440]}
@@ -212,7 +212,7 @@ Instead of increasing the number of interactions, I focused on reducing them.
 <style>
 	.case-page {
 		position: relative;
-		width: min(calc(100% - 3rem), 78rem);
+		width: min(calc(100% - 3rem), var(--container));
 		margin: 0 auto;
 		padding: 1.25rem 0 5rem;
 	}
@@ -432,7 +432,7 @@ Instead of increasing the number of interactions, I focused on reducing them.
 
 	@media (max-width: 720px) {
 		.case-page {
-			width: min(calc(100% - 1.5rem), 78rem);
+			width: calc(100% - 2.5rem);
 			padding-top: 1rem;
 		}
 

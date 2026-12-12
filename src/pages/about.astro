@@ -6,8 +6,8 @@ import portraitImage from '../assets/images/anand.png';
 ---
 
 <Layout
-	title="About Anand UI UX Portfolio"
-	description="About page for the Maria Astro theme, built for UI/UX designer portfolios, product design stories, and case study-driven personal sites."
+	title="About — Anand, UI/UX Designer"
+	description="About Anand, a UI/UX designer with 7+ years of experience working remotely with teams around the world."
 >
 	<a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -29,7 +29,7 @@ import portraitImage from '../assets/images/anand.png';
 						<Image
 							class="hero-portrait"
 							src={portraitImage}
-							alt="Portrait of Maria"
+							alt="Portrait of Anand"
 							loading="eager"
 							decoding="async"
 							widths={[320, 480, 640]}
@@ -63,7 +63,7 @@ import portraitImage from '../assets/images/anand.png';
 <style>
 	.page {
 		position: relative;
-		width: min(calc(100% - 3rem), 78rem);
+		width: min(calc(100% - 3rem), var(--container));
 		margin: 0 auto;
 		padding: 1.25rem 0 5rem;
 	}
@@ -169,7 +169,7 @@ import portraitImage from '../assets/images/anand.png';
 
 	@media (max-width: 720px) {
 		.page {
-			width: min(calc(100% - 1.5rem), 78rem);
+			width: calc(100% - 2.5rem);
 			padding-top: 1rem;
 		}
 

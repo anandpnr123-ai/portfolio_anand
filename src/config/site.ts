@@ -20,7 +20,7 @@ export type SiteConfig = {
 	socialLinks: SiteLink[];
 };
 
-const defaultSiteUrl = 'https://maria-lake.vercel.app';
+const defaultSiteUrl = 'https://portfolio-anand-olive.vercel.app';
 const envSiteUrl = process.env.SITE_URL ?? process.env.PUBLIC_SITE_URL;
 const normalizedSiteUrl = (envSiteUrl || defaultSiteUrl).replace(/\/+$/, '');
 
@@ -28,13 +28,13 @@ export const siteConfig: SiteConfig = {
 	name: 'Anand',
 	title: 'Anand | UI/UX Design Portfolio',
 	description:
-		'UI/UX design portfolios, case studies by Anand.',
+		'Portfolio of Anand, a UI/UX designer with 7+ years of experience. Selected case studies in product, mobile and web design.',
 	// Set SITE_URL or PUBLIC_SITE_URL to keep canonicals, robots.txt, and the sitemap aligned in each environment.
 	siteUrl: normalizedSiteUrl,
 	email: 'anandpnr123@gmail.com',
 	locale: 'en-US',
 	authorName: 'Anand',
-	authorRole: 'UX Designer',
+	authorRole: 'UI/UX Designer',
 	keywords: [
 		'UI Design',
 		'UI UX design portfolio',
@@ -47,13 +47,7 @@ export const siteConfig: SiteConfig = {
 		{ href: '/about', label: 'About' },
 		{ href: '/resume', label: 'Resume' },
 	],
-	extraPages: [
-		{ href: '/work/nextpoint', label: 'Case Study' },
-		{ href: '/cookies', label: 'Cookies' },
-		{ href: '/privacy', label: 'Privacy' },
-		{ href: '/terms', label: 'Terms' },
-		{ href: '/404', label: '404' },
-	],
+	extraPages: [],
 	legalLinks: [
 
 	],

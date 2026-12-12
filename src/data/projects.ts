@@ -20,7 +20,7 @@ export type Project = {
 	imageClass: string;
 };
 
-export const workPageSize = 10;
+export const workPageSize = 50;
 
 export const projects: Project[] = [
 
@@ -33,79 +33,79 @@ export const projects: Project[] = [
 		variant: 'board',
 		href: '/work/audioguide',
 		image: boardspeakImage,
-		alt: 'BoardSpeak web app preview showing rewards and community interface',
+		alt: 'Audio guide mobile app screens for a museum visit',
 		imageClass: 'project-preview-image',
 	},
 	{
 		name: '',
 		title: 'Less work. Better campaign',
 		description:
-			'Simplifying gaming campaign management with AI',
+			'Simplifying gaming campaign management with AI.',
 		background: 'card2',
 		variant: 'split',
 		href: '/work/dsp',
 		image: bcombsImage,
-		alt: 'b.combs CRM preview showing nonprofit workflow screens',
+		alt: 'Campaign management dashboard on a tablet',
 		imageClass: 'project-preview-image',
 	},
 	{
 		name: '',
 		title: 'Plan less. Shop smarter',
 		description:
-			'Making grocery shopping smarter and cheaper',
+			'Making grocery shopping smarter and cheaper.',
 		background: 'card3',
 		variant: 'board',
 		href: '/work/sparly',
 		image: sparlyimage,
-		alt: 'BoardSpeak web app preview showing rewards and community interface',
+		alt: 'Sparly grocery shopping app on a phone',
 		imageClass: 'project-preview-image',
 	},
 	{
 		name: '',
 		title: 'Find the treasure',
 		description:
-			'A playful treasure hunting adventure',
+			'A playful treasure-hunting game adventure.',
 		background: 'card4',
 		variant: 'mobile',
 		href: '/work/villagetreasure',
 		image: nestaraImage,
-		alt: 'Nestara mobile app preview showing real estate product screens',
+		alt: 'Village Treasure game shown on a phone in landscape',
 		imageClass: 'project-preview-image',
 	},
 	{
 		name: '',
 		title: 'Making saving fun for kids',
 		description:
-			'Helping children learn and manage money',
-		background: 'card4',
+			'Helping children learn to manage money.',
+		background: 'card5',
 		variant: 'mobile',
 		href: '/work/pockeyapp',
 		image: pockeyImage,
-		alt: 'Nestara mobile app preview showing real estate product screens',
+		alt: 'Pockey kids money app screens',
 		imageClass: 'project-preview-image',
 	},
 	{
 		name: '',
 		title: 'Your trip, one digital pass',
 		description:
-			'A virtual pass feature for a travel app that replaces physical tickets with a seamless digital solution',
-		background: 'card4',
+			'Replacing physical travel tickets with one digital pass.',
+		background: 'card2',
 		variant: 'mobile',
 		href: '/pdf/pass.pdf',
 		image: passImage,
-		alt: 'Nestara mobile app preview showing real estate product screens',
+		alt: 'Digital travel pass screens in a mobile app',
 		imageClass: 'project-preview-image',
 	},
 	{
 		name: '',
 		title: 'Watch. Share. Discover',
 		description:
-			'Video straming and sharing app',
-		background: 'card4',
+			'A video streaming and sharing app.',
+		background: 'card1',
 		variant: 'mobile',
 		href: '/pdf/livlyt.pdf',
 		image: livlytImage,
-		alt: 'Nestara mobile app preview showing real estate product screens',
+		alt: 'Livlyt video streaming app screens',
 		imageClass: 'project-preview-image',
 	},
 	
