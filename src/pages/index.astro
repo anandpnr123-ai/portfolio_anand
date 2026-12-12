@@ -30,16 +30,15 @@ const clientLogos = [
 		<SiteHeader />
 
 		<main id="main-content">
-			<section class="hero">
-				<p class="hero-kicker reveal">Anand · UI/UX Designer</p>
-				<h1 class="hero-title reveal">Think deeper.<br />Keep it simple.</h1>
-				<p class="hero-text reveal">
-					I'm a UI/UX designer with 7+ years of experience. I take complex business problems and
-					workflows, and turn them into products that feel simple and consistent, backed by
-					thoughtful design systems.
+			<section class="h-hero">
+				<div class="h-glow" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+				<p class="h-kicker reveal"><span class="h-dot"></span>Anand · UI/UX Designer</p>
+				<h1 class="h-title reveal">Think deeper.<br />Keep it <span class="grad">simple.</span></h1>
+				<p class="h-text reveal">
+					7+ years turning complex business problems into products that feel simple and consistent.
 				</p>
-				<div class="hero-actions reveal">
-					<a class="btn btn-primary" href="#work">View work</a>
+				<div class="h-actions reveal">
+					<a class="btn btn-grad" href="#work">View work</a>
 					<a class="btn btn-ghost" href="/resume">Resume</a>
 				</div>
 			</section>
@@ -188,4 +187,28 @@ const clientLogos = [
 			zoom: 0.8;
 		}
 	}
+
+	.h-hero{ --c1:#a19dec; --c2:#ecd3ed; --c3:#ef9cac; --c4:#ec92bc; --c5:#ae8dec;
+		position:relative; min-height:calc(100svh - 72px); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4rem 0 5rem; isolation:isolate; }
+	.h-glow{ position:absolute; top:-72px; bottom:0; left:50%; width:100vw; margin-left:-50vw; overflow:hidden; z-index:-1; pointer-events:none; }
+	.h-glow span{ position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; }
+	.b1{ width:34rem; height:34rem; left:50%; top:50%; margin:-19rem 0 0 -30rem; background:radial-gradient(circle, var(--c1), transparent 70%); animation:float1 14s ease-in-out infinite; }
+	.b2{ width:30rem; height:30rem; left:50%; top:50%; margin:-14rem 0 0 -12rem; background:radial-gradient(circle, var(--c3), transparent 70%); animation:float2 16s ease-in-out infinite; }
+	.b3{ width:30rem; height:30rem; left:50%; top:50%; margin:-20rem 0 0 2rem; background:radial-gradient(circle, var(--c5), transparent 70%); animation:float3 18s ease-in-out infinite; }
+	@keyframes float1{ 50%{ transform:translate(3rem,2rem) scale(1.08);} }
+	@keyframes float2{ 50%{ transform:translate(-2rem,-2.5rem) scale(.94);} }
+	@keyframes float3{ 50%{ transform:translate(-3rem,2rem) scale(1.06);} }
+	.h-kicker{ margin:0 0 2rem; display:inline-flex; align-items:center; gap:.6rem; padding:.45rem 1rem .45rem .6rem; border-radius:999px; background:rgba(255,255,255,.65); border:1px solid rgba(20,20,20,.08); backdrop-filter:blur(8px); font-size:.92rem; font-weight:600; color:#3b3b3b; }
+	.h-dot{ width:1.1rem; height:1.1rem; border-radius:50%; background:conic-gradient(from 200deg, var(--c1), var(--c3), var(--c4), var(--c5), var(--c1)); }
+	.h-title{ margin:0; font-size:clamp(3.2rem, 9.5vw, 9rem); font-weight:700; line-height:.98; letter-spacing:-.055em; color:#111; }
+	.grad{ background:linear-gradient(100deg, var(--c1) 0%, var(--c4) 45%, var(--c3) 65%, var(--c5) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; padding-right:.04em; }
+	.h-text{ margin:2rem auto 0; max-width:34rem; font-size:clamp(1.05rem,1.4vw,1.2rem); line-height:1.6; color:#555; }
+	.h-actions{ display:flex; justify-content:center; flex-wrap:wrap; gap:.75rem; margin-top:2.25rem; }
+	.btn-grad{ position:relative; background:#111; color:#fff; }
+	.btn-grad::before{ content:''; position:absolute; inset:-2px; border-radius:inherit; z-index:-1; background:linear-gradient(100deg, var(--c1), var(--c4), var(--c3), var(--c5)); }
+	.btn-grad::after{ content:''; position:absolute; inset:6px 10%; border-radius:inherit; z-index:-2; background:linear-gradient(100deg, var(--c1), var(--c3), var(--c5)); filter:blur(14px); opacity:.7; transition:opacity 200ms ease, inset 200ms ease; }
+	.btn-grad:hover{ background:#111; } .btn-grad:hover::after{ opacity:1; inset:2px 0; }
+	.btn-ghost{ background:rgba(255,255,255,.6); backdrop-filter:blur(6px); }
+	.clients{ border-top:1px solid var(--border); }
+	@media (max-width:720px){ .h-hero{ min-height:auto; padding:5rem 0 4rem; } .h-glow span{ filter:blur(50px);} .b1,.b2,.b3{ width:20rem; height:20rem; } .b1{ margin:-12rem 0 0 -17rem;} .b2{ margin:-8rem 0 0 -8rem;} .b3{ margin:-13rem 0 0 0;} }
 </style>
