@@ -33,7 +33,7 @@ const sizes = '(max-width: 900px) 100vw, 1152px';
 			</header>
 
 			<div class="cs-hero-media reveal" style={study.heroTone ? `background:${study.heroTone}` : undefined}>
-				<Image src={study.heroImage.src} alt={study.heroImage.alt} widths={[640, 960, 1400]} sizes={sizes} loading="eager" />
+				<Image src={study.heroImage.src} alt={study.heroImage.alt} widths={[640, 960, 1400, 1800]} sizes={sizes} quality={90} loading="eager" />
 			</div>
 
 			<dl class="cs-facts">
@@ -113,7 +113,7 @@ const sizes = '(max-width: 900px) 100vw, 1152px';
 				if (b.type === 'image') return (
 					<figure class:list={['cs-figure', `tone-${b.tone ?? 'light'}`, b.narrow && 'narrow']}>
 						<div class="cs-frame">
-							<Image src={b.src} alt={b.alt} widths={[640, 960, 1400, 1800]} sizes={sizes} />
+							<Image src={b.src} alt={b.alt} widths={[640, 960, 1400, 1800, 2400]} sizes={sizes} quality={90} />
 						</div>
 						{b.caption && <figcaption>{b.caption}</figcaption>}
 					</figure>
@@ -123,7 +123,7 @@ const sizes = '(max-width: 900px) 100vw, 1152px';
 						{b.items.map((g) => (
 							<figure class="cs-figure tone-light">
 								<div class="cs-frame">
-									<Image src={g.src} alt={g.alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" />
+									<Image src={g.src} alt={g.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 50vw" quality={90} />
 								</div>
 								{g.caption && <figcaption>{g.caption}</figcaption>}
 							</figure>
@@ -148,7 +148,7 @@ const sizes = '(max-width: 900px) 100vw, 1152px';
 								<li>
 									{s.image && (
 										<div class="cs-step-img">
-											<Image src={s.image.src} alt={s.image.alt} widths={[400, 700]} sizes="(max-width: 700px) 80vw, 280px" />
+											<Image src={s.image.src} alt={s.image.alt} widths={[400, 700]} sizes="(max-width: 700px) 80vw, 280px" quality={90} />
 										</div>
 									)}
 									<span class="cs-num">Step {i + 1}</span>

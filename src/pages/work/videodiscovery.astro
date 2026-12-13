@@ -73,7 +73,7 @@ const states = [
 				</div>
 				<div class="vd-hero-stage reveal">
 					<div class="phone phone-lg">
-						<Image src={topPicks} alt="Top picks view on mobile: hotel search results where each card is led by a full-bleed hotel video, with Top picks, List and Map tabs above" widths={[400, 518]} sizes={phone} loading="eager" />
+						<Image quality={90} src={topPicks} alt="Top picks view on mobile: hotel search results where each card is led by a full-bleed hotel video, with Top picks, List and Map tabs above" widths={[400, 518]} sizes={phone} loading="eager" />
 					</div>
 				</div>
 			</header>
@@ -96,12 +96,12 @@ const states = [
 
 				<div class="vd-compare reveal">
 					<figure>
-						<div class="phone"><Image src={listView} alt="Conventional List view: hotel cards with a photo on the left and name, rating, offer and price on the right" widths={[380, 621]} sizes={phone} /></div>
+						<div class="phone"><Image quality={90} src={listView} alt="Conventional List view: hotel cards with a photo on the left and name, rating, offer and price on the right" widths={[380, 621]} sizes={phone} /></div>
 						<figcaption><strong>Before</strong> The List view: photo, details and price, card after card.</figcaption>
 					</figure>
 					<span class="vd-arrow" aria-hidden="true">→</span>
 					<figure>
-						<div class="phone"><Image src={topPicksVariant} alt="Top picks view: the same search, with each hotel presented as a large video card with price and a See availability button" widths={[380, 518]} sizes={phone} /></div>
+						<div class="phone"><Image quality={90} src={topPicksVariant} alt="Top picks view: the same search, with each hotel presented as a large video card with price and a See availability button" widths={[380, 518]} sizes={phone} /></div>
 						<figcaption><strong>After</strong> Top picks: the hotel leads with video, the essentials stay on the card.</figcaption>
 					</figure>
 				</div>
@@ -121,20 +121,20 @@ const states = [
 				<div class="vd-editorial">
 					<div class="vd-editorial-main reveal">
 						<div class="phone phone-lg">
-							<Image src={topPicks} alt="Top picks on mobile with a video-led hotel card" widths={[400, 518]} sizes={phone} />
+							<Image quality={90} src={topPicks} alt="Top picks on mobile with a video-led hotel card" widths={[400, 518]} sizes={phone} />
 						</div>
 					</div>
 					<div class="vd-editorial-notes">
 						<figure class="vd-detail reveal">
-							<Image src={tabs} alt="Close-up of the view switcher: Sort and Filter, then Top picks marked New, List and Map" widths={[497]} sizes="(max-width: 700px) 90vw, 460px" />
+							<Image quality={90} src={tabs} alt="Close-up of the view switcher: Sort and Filter, then Top picks marked New, List and Map" widths={[497]} sizes="(max-width: 700px) 90vw, 460px" />
 							<figcaption><span>01</span>A third view, labelled “New”, alongside List and Map rather than replacing them.</figcaption>
 						</figure>
 						<figure class="vd-detail reveal">
-							<Image src={cardTop} alt="Close-up of the top of a video card showing star rating, location, description and a review score" widths={[467]} sizes="(max-width: 700px) 90vw, 460px" />
+							<Image quality={90} src={cardTop} alt="Close-up of the top of a video card showing star rating, location, description and a review score" widths={[467]} sizes="(max-width: 700px) 90vw, 460px" />
 							<figcaption><span>02</span>Rating, location and review score sit on top of the video.</figcaption>
 						</figure>
 						<figure class="vd-detail reveal">
-							<Image src={priceCta} alt="Close-up of the bottom of a video card: discount chip, original and current price, See availability button, View all gallery link and pagination dots" widths={[457]} sizes="(max-width: 700px) 90vw, 460px" />
+							<Image quality={90} src={priceCta} alt="Close-up of the bottom of a video card: discount chip, original and current price, See availability button, View all gallery link and pagination dots" widths={[457]} sizes="(max-width: 700px) 90vw, 460px" />
 							<figcaption><span>03</span>Offer, price and the next step stay on the card. Dots and “View all” point to more media.</figcaption>
 						</figure>
 					</div>
@@ -142,7 +142,7 @@ const states = [
 
 				<figure class="vd-desktop reveal">
 					<div class="vd-desktop-frame">
-						<Image src={web} alt="Top picks on desktop: filters on the left, and each hotel shown as a split card with the video on the left and details, reviews and price on the right" widths={[800, 1200, 1440]} sizes="(max-width: 1200px) 100vw, 1152px" />
+						<Image quality={90} src={web} alt="Top picks on desktop: filters on the left, and each hotel shown as a split card with the video on the left and details, reviews and price on the right" widths={[800, 1200, 1440]} sizes="(max-width: 1200px) 100vw, 1152px" />
 					</div>
 					<figcaption><strong>Desktop</strong> With more room, the card splits: video on the left; details, guest reviews and price on the right.</figcaption>
 				</figure>
@@ -162,7 +162,7 @@ const states = [
 						</div>
 						<div class="vd-insp-stage reveal">
 							<div class="phone phone-xl">
-								<Image src={feed} alt="Inspiration feed: a full-screen vertical hotel video with the hotel name, an offer, a short headline, a question prompt for the assistant and a Book this hotel button, above the bottom navigation" widths={[420, 518]} sizes={phone} />
+								<Image quality={90} src={feed} alt="Inspiration feed: a full-screen vertical hotel video with the hotel name, an offer, a short headline, a question prompt for the assistant and a Book this hotel button, above the bottom navigation" widths={[420, 518]} sizes={phone} />
 							</div>
 						</div>
 					</div>
@@ -174,15 +174,15 @@ const states = [
 						</div>
 						<div class="vd-experiment-grid">
 							<figure class="reveal">
-								<div class="phone phone-sm"><Image src={control} alt="Control: the existing landing page with an offer banner, a search field and hotel deal cards" widths={[300, 518]} sizes={phoneSm} /></div>
+								<div class="phone phone-sm"><Image quality={90} src={control} alt="Control: the existing landing page with an offer banner, a search field and hotel deal cards" widths={[300, 518]} sizes={phoneSm} /></div>
 								<figcaption><strong>Control</strong> The existing landing page.</figcaption>
 							</figure>
 							<figure class="reveal">
-								<div class="phone phone-sm"><Image src={feed} alt="Variant: the site opening on the full-screen Inspiration video feed" widths={[300, 518]} sizes={phoneSm} /></div>
+								<div class="phone phone-sm"><Image quality={90} src={feed} alt="Variant: the site opening on the full-screen Inspiration video feed" widths={[300, 518]} sizes={phoneSm} /></div>
 								<figcaption><strong>Variant</strong> Opens straight into the video feed.</figcaption>
 							</figure>
 							<figure class="vd-nav-note reveal">
-								<div class="vd-nav-frame"><Image src={navUpdate} alt="Annotation of the navigation change: Home becomes a search action, and Inspiration moves to the first position in the bottom navigation" widths={[600, 1077]} sizes="(max-width: 900px) 100vw, 480px" /></div>
+								<div class="vd-nav-frame"><Image quality={90} src={navUpdate} alt="Annotation of the navigation change: Home becomes a search action, and Inspiration moves to the first position in the bottom navigation" widths={[600, 1077]} sizes="(max-width: 900px) 100vw, 480px" /></div>
 								<figcaption><strong>Navigation</strong> Inspiration moves to the first slot; search becomes a central action.</figcaption>
 							</figure>
 						</div>
@@ -205,25 +205,25 @@ const states = [
 					<div class="vd-brand-row reveal">
 						<p class="vd-row-label">Video card · mobile</p>
 						<div class="vd-pair">
-							<figure><Image src={cardA} alt="Mobile video card in Brand A, with a blue button" widths={[360, 524]} sizes={phoneSm} /><figcaption>Brand A</figcaption></figure>
-							<figure><Image src={cardB} alt="The same mobile video card in Brand B, with a purple button" widths={[360, 524]} sizes={phoneSm} /><figcaption>Brand B</figcaption></figure>
-							<figure class="vd-brand-screen"><div class="phone phone-sm"><Image src={brandB} alt="Top picks running in Brand B: purple header and the same video card pattern" widths={[300, 518]} sizes={phoneSm} /></div><figcaption>Brand B, in context</figcaption></figure>
+							<figure><Image quality={90} src={cardA} alt="Mobile video card in Brand A, with a blue button" widths={[360, 524]} sizes={phoneSm} /><figcaption>Brand A</figcaption></figure>
+							<figure><Image quality={90} src={cardB} alt="The same mobile video card in Brand B, with a purple button" widths={[360, 524]} sizes={phoneSm} /><figcaption>Brand B</figcaption></figure>
+							<figure class="vd-brand-screen"><div class="phone phone-sm"><Image quality={90} src={brandB} alt="Top picks running in Brand B: purple header and the same video card pattern" widths={[300, 518]} sizes={phoneSm} /></div><figcaption>Brand B, in context</figcaption></figure>
 						</div>
 					</div>
 
 					<div class="vd-brand-row reveal">
 						<p class="vd-row-label">Video card · desktop</p>
 						<div class="vd-stack">
-							<figure><Image src={deskA} alt="Desktop split card in Brand A" widths={[600, 870]} sizes="(max-width: 900px) 100vw, 860px" /><figcaption>Brand A</figcaption></figure>
-							<figure><Image src={deskB} alt="The same desktop split card in Brand B" widths={[600, 870]} sizes="(max-width: 900px) 100vw, 860px" /><figcaption>Brand B</figcaption></figure>
+							<figure><Image quality={90} src={deskA} alt="Desktop split card in Brand A" widths={[600, 870]} sizes="(max-width: 900px) 100vw, 860px" /><figcaption>Brand A</figcaption></figure>
+							<figure><Image quality={90} src={deskB} alt="The same desktop split card in Brand B" widths={[600, 870]} sizes="(max-width: 900px) 100vw, 860px" /><figcaption>Brand B</figcaption></figure>
 						</div>
 					</div>
 
 					<div class="vd-brand-row reveal">
 						<p class="vd-row-label">End of Top picks</p>
 						<div class="vd-pair vd-pair-2">
-							<figure><Image src={endA} alt="End-of-Top-picks card in Brand A" widths={[400, 561]} sizes="(max-width: 700px) 90vw, 400px" /><figcaption>Brand A</figcaption></figure>
-							<figure><Image src={endB} alt="The same end-of-Top-picks card in Brand B" widths={[400, 561]} sizes="(max-width: 700px) 90vw, 400px" /><figcaption>Brand B</figcaption></figure>
+							<figure><Image quality={90} src={endA} alt="End-of-Top-picks card in Brand A" widths={[400, 561]} sizes="(max-width: 700px) 90vw, 400px" /><figcaption>Brand A</figcaption></figure>
+							<figure><Image quality={90} src={endB} alt="The same end-of-Top-picks card in Brand B" widths={[400, 561]} sizes="(max-width: 700px) 90vw, 400px" /><figcaption>Brand B</figcaption></figure>
 						</div>
 					</div>
 				</div>
@@ -243,7 +243,7 @@ const states = [
 				<ol class="vd-states">
 					{states.map((s, i) => (
 						<li class:list={['reveal', i === 2 && 'is-key']}>
-							<div class="phone phone-sm"><Image src={s.src} alt={`${s.title}: ${s.body}`} widths={[260, 400]} sizes={phoneSm} /></div>
+							<div class="phone phone-sm"><Image quality={90} src={s.src} alt={`${s.title}: ${s.body}`} widths={[260, 400]} sizes={phoneSm} /></div>
 							<h4><span>{String(i + 1).padStart(2, '0')}</span>{s.title}</h4>
 							<p>{s.body}</p>
 						</li>
@@ -267,9 +267,9 @@ const states = [
 			</section>
 
 			<nav class="vd-end" aria-label="More">
-				<a class="vd-next" href="/work/designsystem">
+				<a class="vd-next" href="/work/guestinfo">
 					<span>Next project</span>
-					<strong>One foundation. Many brands <span aria-hidden="true">→</span></strong>
+					<strong>Less typing. Same booking <span aria-hidden="true">→</span></strong>
 				</a>
 			</nav>
 		</main>

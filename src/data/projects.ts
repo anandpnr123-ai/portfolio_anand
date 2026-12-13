@@ -8,6 +8,7 @@ import passImage from '../assets/images/thumbs/pass.webp';
 import livlytImage from '../assets/images/thumbs/livlyt.webp';
 import designsystemImage from '../assets/images/thumbs/designsystem.webp';
 import videodiscoveryImage from '../assets/images/thumbs/videodiscovery.webp';
+import guestinfoImage from '../assets/images/thumbs/guestinfo.webp';
 
 
 export type Project = {
@@ -48,6 +49,18 @@ export const projects: Project[] = [
 		href: '/work/videodiscovery',
 		image: videodiscoveryImage,
 		alt: 'Two phone screens: hotel search results led by video, and a full-screen hotel video feed',
+		imageClass: 'project-preview-image',
+	},
+	{
+		name: '',
+		title: 'Less typing. Same booking',
+		description:
+			'Simplifying how guest details are collected in hotel booking.',
+		background: 'card3',
+		variant: 'mobile',
+		href: '/work/guestinfo',
+		image: guestinfoImage,
+		alt: 'Two phone screens: a guest information pop-up for three guests, and the redesigned booking review page with the guest form inline',
 		imageClass: 'project-preview-image',
 	},
 	{
