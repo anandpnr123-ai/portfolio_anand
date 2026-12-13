@@ -6,6 +6,7 @@ import nestaraImage from '../assets/images/thumbs/villagetreasure.webp';
 import pockeyImage from '../assets/images/thumbs/pockeyapp.webp';
 import passImage from '../assets/images/thumbs/pass.webp';
 import livlytImage from '../assets/images/thumbs/livlyt.webp';
+import designsystemImage from '../assets/images/thumbs/designsystem.webp';
 
 
 export type Project = {
@@ -24,6 +25,18 @@ export const workPageSize = 50;
 
 export const projects: Project[] = [
 
+	{
+		name: '',
+		title: 'One foundation. Many brands',
+		description:
+			'A white-label design system for multiple client brands.',
+		background: 'card3',
+		variant: 'board',
+		href: '/work/designsystem',
+		image: designsystemImage,
+		alt: 'One search component shown in three brand styles',
+		imageClass: 'project-preview-image',
+	},
 	{
 		name: '',
 		title: 'Just walk. Listen. Explore',
