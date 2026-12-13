@@ -7,6 +7,7 @@ import pockeyImage from '../assets/images/thumbs/pockeyapp.webp';
 import passImage from '../assets/images/thumbs/pass.webp';
 import livlytImage from '../assets/images/thumbs/livlyt.webp';
 import designsystemImage from '../assets/images/thumbs/designsystem.webp';
+import videodiscoveryImage from '../assets/images/thumbs/videodiscovery.webp';
 
 
 export type Project = {
@@ -35,6 +36,18 @@ export const projects: Project[] = [
 		href: '/work/designsystem',
 		image: designsystemImage,
 		alt: 'One search component shown in three brand styles',
+		imageClass: 'project-preview-image',
+	},
+	{
+		name: '',
+		title: 'Watch first. Then book',
+		description:
+			'Making hotel discovery more engaging through video.',
+		background: 'card2',
+		variant: 'mobile',
+		href: '/work/videodiscovery',
+		image: videodiscoveryImage,
+		alt: 'Two phone screens: hotel search results led by video, and a full-screen hotel video feed',
 		imageClass: 'project-preview-image',
 	},
 	{

@@ -1,0 +1,827 @@
+---
+/*
+ * Case study: Video-led hotel discovery.
+ * Bespoke editorial layout (not the shared CaseStudyPage template) because
+ * this story is told mostly through phone screens and side-by-side comparisons.
+ * All screens are exported from the original Figma file and anonymised:
+ * partner branding, URLs, currencies and coupon codes removed.
+ */
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+
+import topPicks from '../../assets/case/videodiscovery/top-picks-mobile.webp';
+import topPicksVariant from '../../assets/case/videodiscovery/top-picks-variant.webp';
+import listView from '../../assets/case/videodiscovery/list-mobile.webp';
+import web from '../../assets/case/videodiscovery/top-picks-web.webp';
+import tabs from '../../assets/case/videodiscovery/detail-view-tabs.webp';
+import priceCta from '../../assets/case/videodiscovery/detail-price-cta.webp';
+import cardTop from '../../assets/case/videodiscovery/detail-card-top.webp';
+import feed from '../../assets/case/videodiscovery/inspiration-feed.webp';
+import control from '../../assets/case/videodiscovery/inspiration-control.webp';
+import navUpdate from '../../assets/case/videodiscovery/nav-update.webp';
+import cardA from '../../assets/case/videodiscovery/card-brand-a.webp';
+import cardB from '../../assets/case/videodiscovery/card-brand-b.webp';
+import deskA from '../../assets/case/videodiscovery/desktop-card-brand-a.webp';
+import deskB from '../../assets/case/videodiscovery/desktop-card-brand-b.webp';
+import endA from '../../assets/case/videodiscovery/end-card-brand-a.webp';
+import endB from '../../assets/case/videodiscovery/end-card-brand-b.webp';
+import brandB from '../../assets/case/videodiscovery/top-picks-brand-b.webp';
+import loader from '../../assets/case/videodiscovery/loader-mobile.webp';
+import skeleton from '../../assets/case/videodiscovery/skeleton-mobile.webp';
+import endState from '../../assets/case/videodiscovery/top-picks-end.webp';
+import reviews from '../../assets/case/videodiscovery/reviews-overlay.webp';
+import gallery from '../../assets/case/videodiscovery/gallery-overlay.webp';
+
+const phone = '(max-width: 700px) 70vw, 380px';
+const phoneSm = '(max-width: 700px) 45vw, 240px';
+
+const states = [
+	{ src: loader, title: 'Search loader', body: 'A light, branded moment while results load.' },
+	{ src: skeleton, title: 'Skeleton', body: 'The card shape appears before the video does.' },
+	{ src: endState, title: 'End of Top picks', body: 'A clear way back to the full list.' },
+	{ src: reviews, title: 'Reviews', body: 'Ratings and review filters in an overlay.' },
+	{ src: gallery, title: 'Gallery', body: 'More photos and videos without leaving results.' },
+];
+---
+
+<Layout
+	title="Video-led Hotel Discovery Case Study — Anand, UI/UX Designer"
+	description="Exploring how video could make hotel discovery more engaging on a white-label hotel booking platform, without losing the practical information people need to book."
+>
+	<a class="skip-link" href="#main-content">Skip to content</a>
+
+	<div class="vd-page">
+		<SiteHeader />
+
+		<main id="main-content">
+			<!-- 01 · Hero -->
+			<header class="vd-hero">
+				<div class="vd-hero-copy">
+					<p class="vd-eyebrow reveal"><a href="/work">Work</a> / Video-led hotel discovery</p>
+					<h1 class="display-title reveal">Making hotel discovery more engaging through <span class="grad">video.</span></h1>
+					<p class="vd-lead reveal">
+						Exploring how video could change the way people discover hotels, moving beyond conventional search
+						results towards a more visual, engaging experience.
+					</p>
+					<dl class="vd-facts reveal">
+						<div><dt>Role</dt><dd>UX/UI Designer</dd></div>
+						<div><dt>Focus</dt><dd>Hotel discovery</dd></div>
+						<div><dt>Platform</dt><dd>Mobile web &amp; desktop</dd></div>
+						<div><dt>Work</dt><dd>UX exploration, interaction design, UI design, responsive adaptation</dd></div>
+					</dl>
+				</div>
+				<div class="vd-hero-stage reveal">
+					<div class="phone phone-lg">
+						<Image src={topPicks} alt="Top picks view on mobile: hotel search results where each card is led by a full-bleed hotel video, with Top picks, List and Map tabs above" widths={[400, 518]} sizes={phone} loading="eager" />
+					</div>
+				</div>
+			</header>
+
+			<!-- 02 · Context -->
+			<section class="vd-section" aria-labelledby="ctx">
+				<h2 class="vd-chapter reveal" id="ctx"><span>01</span>The context</h2>
+				<div class="vd-split">
+					<h3 class="vd-h3">The challenge with conventional hotel discovery</h3>
+					<div class="vd-copy">
+						<p>Hotel search results usually follow a familiar pattern: scroll through properties, compare images, check ratings and review prices before choosing where to stay.</p>
+						<p>That gives people what they need to decide, but the experience can feel repetitive and leans heavily on static content.</p>
+						<p>We noticed relatively low engagement on the existing listing. Rather than just changing the layout, we wanted to try a different way of presenting hotels.</p>
+					</div>
+				</div>
+
+				<blockquote class="vd-question reveal">
+					Could video make hotel discovery more engaging while keeping the practical information people need to book?
+				</blockquote>
+
+				<div class="vd-compare reveal">
+					<figure>
+						<div class="phone"><Image src={listView} alt="Conventional List view: hotel cards with a photo on the left and name, rating, offer and price on the right" widths={[380, 621]} sizes={phone} /></div>
+						<figcaption><strong>Before</strong> The List view: photo, details and price, card after card.</figcaption>
+					</figure>
+					<span class="vd-arrow" aria-hidden="true">→</span>
+					<figure>
+						<div class="phone"><Image src={topPicksVariant} alt="Top picks view: the same search, with each hotel presented as a large video card with price and a See availability button" widths={[380, 518]} sizes={phone} /></div>
+						<figcaption><strong>After</strong> Top picks: the hotel leads with video, the essentials stay on the card.</figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<!-- 03 · Top picks -->
+			<section class="vd-section" aria-labelledby="tp">
+				<h2 class="vd-chapter reveal" id="tp"><span>02</span>Direction one: Top picks</h2>
+				<div class="vd-split">
+					<h3 class="vd-h3">A new way to browse hotel search results</h3>
+					<div class="vd-copy">
+						<p>Instead of replacing the existing search, we added a <strong>Top picks</strong> view next to the familiar List and Map options.</p>
+						<p>Each hotel card leads with video, while the property name, rating, location, offer and price stay within reach. The idea was to pair the appeal of video with the practical details people compare.</p>
+					</div>
+				</div>
+
+				<div class="vd-editorial">
+					<div class="vd-editorial-main reveal">
+						<div class="phone phone-lg">
+							<Image src={topPicks} alt="Top picks on mobile with a video-led hotel card" widths={[400, 518]} sizes={phone} />
+						</div>
+					</div>
+					<div class="vd-editorial-notes">
+						<figure class="vd-detail reveal">
+							<Image src={tabs} alt="Close-up of the view switcher: Sort and Filter, then Top picks marked New, List and Map" widths={[497]} sizes="(max-width: 700px) 90vw, 460px" />
+							<figcaption><span>01</span>A third view, labelled “New”, alongside List and Map rather than replacing them.</figcaption>
+						</figure>
+						<figure class="vd-detail reveal">
+							<Image src={cardTop} alt="Close-up of the top of a video card showing star rating, location, description and a review score" widths={[467]} sizes="(max-width: 700px) 90vw, 460px" />
+							<figcaption><span>02</span>Rating, location and review score sit on top of the video.</figcaption>
+						</figure>
+						<figure class="vd-detail reveal">
+							<Image src={priceCta} alt="Close-up of the bottom of a video card: discount chip, original and current price, See availability button, View all gallery link and pagination dots" widths={[457]} sizes="(max-width: 700px) 90vw, 460px" />
+							<figcaption><span>03</span>Offer, price and the next step stay on the card. Dots and “View all” point to more media.</figcaption>
+						</figure>
+					</div>
+				</div>
+
+				<figure class="vd-desktop reveal">
+					<div class="vd-desktop-frame">
+						<Image src={web} alt="Top picks on desktop: filters on the left, and each hotel shown as a split card with the video on the left and details, reviews and price on the right" widths={[800, 1200, 1440]} sizes="(max-width: 1200px) 100vw, 1152px" />
+					</div>
+					<figcaption><strong>Desktop</strong> With more room, the card splits: video on the left; details, guest reviews and price on the right.</figcaption>
+				</figure>
+			</section>
+
+			<!-- 04 · Inspiration -->
+			<section class="vd-dark" aria-labelledby="insp">
+				<div class="vd-dark-inner">
+					<h2 class="vd-chapter vd-chapter-dark reveal" id="insp"><span>03</span>Direction two: Inspiration</h2>
+
+					<div class="vd-insp">
+						<div class="vd-insp-copy">
+							<h3 class="vd-h3">What if hotel discovery started with inspiration?</h3>
+							<p>We also explored a more immersive approach. Instead of putting video inside individual result cards, this direction put video at the centre of the experience.</p>
+							<p>The Inspiration concept is a full-screen vertical video feed. People explore hotels through visual content, with the hotel details and a booking action right alongside the video.</p>
+							<p>We also explored making Inspiration the first thing people see when they enter the site.</p>
+						</div>
+						<div class="vd-insp-stage reveal">
+							<div class="phone phone-xl">
+								<Image src={feed} alt="Inspiration feed: a full-screen vertical hotel video with the hotel name, an offer, a short headline, a question prompt for the assistant and a Book this hotel button, above the bottom navigation" widths={[420, 518]} sizes={phone} />
+							</div>
+						</div>
+					</div>
+
+					<div class="vd-experiment">
+						<div class="vd-experiment-head">
+							<p class="vd-tag">Control vs Variant</p>
+							<p>This direction was set up as an experiment, testing a different starting point for hotel discovery. The Variant moves Inspiration to the first tab and the landing page, and reorders the navigation around it.</p>
+						</div>
+						<div class="vd-experiment-grid">
+							<figure class="reveal">
+								<div class="phone phone-sm"><Image src={control} alt="Control: the existing landing page with an offer banner, a search field and hotel deal cards" widths={[300, 518]} sizes={phoneSm} /></div>
+								<figcaption><strong>Control</strong> The existing landing page.</figcaption>
+							</figure>
+							<figure class="reveal">
+								<div class="phone phone-sm"><Image src={feed} alt="Variant: the site opening on the full-screen Inspiration video feed" widths={[300, 518]} sizes={phoneSm} /></div>
+								<figcaption><strong>Variant</strong> Opens straight into the video feed.</figcaption>
+							</figure>
+							<figure class="vd-nav-note reveal">
+								<div class="vd-nav-frame"><Image src={navUpdate} alt="Annotation of the navigation change: Home becomes a search action, and Inspiration moves to the first position in the bottom navigation" widths={[600, 1077]} sizes="(max-width: 900px) 100vw, 480px" /></div>
+								<figcaption><strong>Navigation</strong> Inspiration moves to the first slot; search becomes a central action.</figcaption>
+							</figure>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 05 · Partner brands -->
+			<section class="vd-section" aria-labelledby="brands">
+				<h2 class="vd-chapter reveal" id="brands"><span>04</span>Designing for multiple partner brands</h2>
+				<div class="vd-split">
+					<h3 class="vd-h3">One experience, multiple brand identities</h3>
+					<div class="vd-copy">
+						<p>The booking platform served several partner brands, each with its own visual identity and requirements.</p>
+						<p>Rather than designing separate experiences, we built reusable components that adapt through brand colours, navigation styles and content. The experience stays the same underneath.</p>
+					</div>
+				</div>
+
+				<div class="vd-brands">
+					<div class="vd-brand-row reveal">
+						<p class="vd-row-label">Video card · mobile</p>
+						<div class="vd-pair">
+							<figure><Image src={cardA} alt="Mobile video card in Brand A, with a blue button" widths={[360, 524]} sizes={phoneSm} /><figcaption>Brand A</figcaption></figure>
+							<figure><Image src={cardB} alt="The same mobile video card in Brand B, with a purple button" widths={[360, 524]} sizes={phoneSm} /><figcaption>Brand B</figcaption></figure>
+							<figure class="vd-brand-screen"><div class="phone phone-sm"><Image src={brandB} alt="Top picks running in Brand B: purple header and the same video card pattern" widths={[300, 518]} sizes={phoneSm} /></div><figcaption>Brand B, in context</figcaption></figure>
+						</div>
+					</div>
+
+					<div class="vd-brand-row reveal">
+						<p class="vd-row-label">Video card · desktop</p>
+						<div class="vd-stack">
+							<figure><Image src={deskA} alt="Desktop split card in Brand A" widths={[600, 870]} sizes="(max-width: 900px) 100vw, 860px" /><figcaption>Brand A</figcaption></figure>
+							<figure><Image src={deskB} alt="The same desktop split card in Brand B" widths={[600, 870]} sizes="(max-width: 900px) 100vw, 860px" /><figcaption>Brand B</figcaption></figure>
+						</div>
+					</div>
+
+					<div class="vd-brand-row reveal">
+						<p class="vd-row-label">End of Top picks</p>
+						<div class="vd-pair vd-pair-2">
+							<figure><Image src={endA} alt="End-of-Top-picks card in Brand A" widths={[400, 561]} sizes="(max-width: 700px) 90vw, 400px" /><figcaption>Brand A</figcaption></figure>
+							<figure><Image src={endB} alt="The same end-of-Top-picks card in Brand B" widths={[400, 561]} sizes="(max-width: 700px) 90vw, 400px" /><figcaption>Brand B</figcaption></figure>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 06 · Details -->
+			<section class="vd-section" aria-labelledby="details">
+				<h2 class="vd-chapter reveal" id="details"><span>05</span>The details</h2>
+				<div class="vd-split">
+					<h3 class="vd-h3">Thinking beyond the primary experience</h3>
+					<div class="vd-copy">
+						<p>Bringing video into hotel discovery also meant working through the smaller moments around it: how the new view sits with familiar navigation, how people reach more hotel information, and what happens at the end of the curated selection.</p>
+						<p>We also designed loading and skeleton states so the move into search results feels considered.</p>
+					</div>
+				</div>
+
+				<ol class="vd-states">
+					{states.map((s, i) => (
+						<li class:list={['reveal', i === 2 && 'is-key']}>
+							<div class="phone phone-sm"><Image src={s.src} alt={`${s.title}: ${s.body}`} widths={[260, 400]} sizes={phoneSm} /></div>
+							<h4><span>{String(i + 1).padStart(2, '0')}</span>{s.title}</h4>
+							<p>{s.body}</p>
+						</li>
+					))}
+				</ol>
+			</section>
+
+			<!-- 07 · Outcome -->
+			<section class="vd-section vd-outcome" aria-labelledby="outcome">
+				<h2 class="vd-chapter reveal" id="outcome"><span>06</span>Outcome</h2>
+				<div class="vd-split">
+					<h3 class="vd-h3">Exploring a different way to discover hotels</h3>
+					<div class="vd-copy">
+						<p>The video-led Top picks experience was taken forward into implementation. We didn’t have enough post-launch analytics to say whether it improved engagement or influenced bookings.</p>
+						<p>The Inspiration-first direction was explored as an alternative starting point through a Control vs Variant experiment.</p>
+						<p>For me, the most valuable part was working out how video could become part of hotel discovery without losing the practical information and familiar navigation people rely on when they book.</p>
+					</div>
+				</div>
+				<p class="vd-closing reveal">Sometimes, improving an experience starts with questioning the way people have always used it.</p>
+				<p class="vd-note">Screens are from the original design files. Partner branding, web addresses, currencies and coupon codes have been removed.</p>
+			</section>
+
+			<nav class="vd-end" aria-label="More">
+				<a class="vd-next" href="/work/designsystem">
+					<span>Next project</span>
+					<strong>One foundation. Many brands <span aria-hidden="true">→</span></strong>
+				</a>
+			</nav>
+		</main>
+	</div>
+</Layout>
+
+<style>
+	.vd-page {
+		width: min(calc(100% - 3rem), var(--container));
+		margin: 0 auto;
+	}
+
+	/* ---------- Shared ---------- */
+	.phone {
+		background: #141416;
+		padding: 0.55rem;
+		border-radius: 2.6rem;
+		box-shadow: 0 30px 60px -20px rgba(20, 20, 40, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+		width: 100%;
+		max-width: 19rem;
+	}
+
+	.phone :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 2.1rem;
+	}
+
+	.phone-lg { max-width: 22rem; }
+	.phone-xl { max-width: 23.5rem; }
+	.phone-sm {
+		max-width: 15rem;
+		border-radius: 2rem;
+		padding: 0.42rem;
+	}
+	.phone-sm :global(img) { border-radius: 1.6rem; }
+
+	.vd-eyebrow,
+	.vd-facts dt,
+	.vd-row-label,
+	.vd-tag {
+		margin: 0;
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted-foreground);
+	}
+
+	.vd-eyebrow a { color: inherit; text-decoration: none; }
+	.vd-eyebrow a:hover { color: var(--foreground); }
+
+	figcaption {
+		margin-top: 0.9rem;
+		font-size: 0.92rem;
+		line-height: 1.5;
+		color: var(--muted-foreground);
+	}
+
+	figcaption strong {
+		display: block;
+		margin-bottom: 0.15rem;
+		color: var(--foreground);
+		font-weight: 650;
+	}
+
+	figure { margin: 0; }
+
+	/* ---------- Hero ---------- */
+	.vd-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		gap: clamp(2rem, 5vw, 4.5rem);
+		align-items: center;
+		padding: clamp(3rem, 8vh, 5rem) 0 1rem;
+	}
+
+	.vd-hero .display-title {
+		margin-top: 1rem;
+	}
+
+	.vd-lead {
+		margin: 1.5rem 0 0;
+		max-width: 34rem;
+		font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+		line-height: 1.65;
+		color: #4a4a4a;
+	}
+
+	.vd-facts {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem 2rem;
+		margin: 2.5rem 0 0;
+		padding-top: 2rem;
+		border-top: 1px solid var(--border);
+		max-width: 34rem;
+	}
+
+	.vd-facts dd {
+		margin: 0.45rem 0 0;
+		font-weight: 600;
+		line-height: 1.45;
+	}
+
+	.vd-hero-stage {
+		display: grid;
+		place-items: center;
+		padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
+		border-radius: 1.75rem;
+		background: linear-gradient(180deg, #e9edf3 0%, #f3f2ee 100%);
+	}
+
+	/* ---------- Sections ---------- */
+	.vd-section {
+		margin-top: clamp(5rem, 12vh, 8rem);
+	}
+
+	.vd-chapter {
+		display: flex;
+		align-items: baseline;
+		gap: 1rem;
+		margin: 0 0 2.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--border);
+		font-size: 0.95rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		color: var(--muted-foreground);
+	}
+
+	.vd-chapter span {
+		font-weight: 700;
+		background: var(--brand-gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.vd-split {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: clamp(1.5rem, 4vw, 4rem);
+		align-items: start;
+	}
+
+	.vd-h3 {
+		margin: 0;
+		font-size: clamp(1.75rem, 3vw, 2.6rem);
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		line-height: 1.1;
+	}
+
+	.vd-copy p {
+		margin: 0 0 1rem;
+		font-size: 1.05rem;
+		line-height: 1.7;
+		color: #4a4a4a;
+	}
+
+	.vd-copy strong { color: var(--foreground); }
+
+	/* ---------- Context ---------- */
+	.vd-question {
+		margin: 3.5rem 0 0;
+		padding-left: 1.5rem;
+		border-left: 3px solid;
+		border-image: var(--brand-gradient) 1;
+		max-width: 46rem;
+		font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+		font-weight: 600;
+		line-height: 1.35;
+		letter-spacing: -0.025em;
+	}
+
+	.vd-compare {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		gap: clamp(1rem, 3vw, 3rem);
+		margin-top: 3.5rem;
+		padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 4rem);
+		border-radius: 1.75rem;
+		background: var(--muted);
+	}
+
+	.vd-compare figure {
+		display: grid;
+		justify-items: center;
+		text-align: center;
+	}
+
+	.vd-compare figcaption { max-width: 17rem; }
+
+	.vd-arrow {
+		font-size: 2rem;
+		color: var(--muted-foreground);
+	}
+
+	/* ---------- Top picks editorial ---------- */
+	.vd-editorial {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: clamp(2rem, 5vw, 5rem);
+		align-items: center;
+		margin-top: 3.5rem;
+		padding: clamp(2rem, 5vw, 4rem);
+		border-radius: 1.75rem;
+		background: linear-gradient(160deg, #e9edf3 0%, #f4f3ef 70%);
+	}
+
+	.vd-editorial-main {
+		display: grid;
+		place-items: center;
+	}
+
+	.vd-editorial-notes {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.vd-detail :global(img) {
+		display: block;
+		width: 100%;
+		max-width: 28rem;
+		height: auto;
+		border-radius: 1rem;
+		box-shadow: var(--shadow-medium);
+	}
+
+	.vd-detail figcaption {
+		display: flex;
+		gap: 0.75rem;
+		max-width: 28rem;
+	}
+
+	.vd-detail figcaption span {
+		font-weight: 700;
+		color: var(--foreground);
+	}
+
+	.vd-desktop {
+		margin-top: 3rem;
+	}
+
+	.vd-desktop-frame {
+		border-radius: 1.25rem;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		box-shadow: var(--shadow-large);
+	}
+
+	.vd-desktop-frame :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.vd-desktop figcaption { max-width: 40rem; }
+
+	/* ---------- Inspiration (dark) ---------- */
+	.vd-dark {
+		margin-top: clamp(5rem, 12vh, 8rem);
+		margin-inline: calc(50% - 50vw);
+		padding: clamp(4rem, 10vh, 6.5rem) 0;
+		background: #111113;
+		color: #f4f4f2;
+	}
+
+	.vd-dark-inner {
+		width: min(calc(100% - 3rem), var(--container));
+		margin: 0 auto;
+	}
+
+	.vd-chapter-dark {
+		border-top-color: rgba(255, 255, 255, 0.12);
+		color: rgba(255, 255, 255, 0.6);
+	}
+
+	.vd-insp {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: clamp(2rem, 6vw, 6rem);
+		align-items: center;
+	}
+
+	.vd-insp-copy .vd-h3 { margin-bottom: 1.5rem; }
+
+	.vd-insp-copy p {
+		margin: 0 0 1rem;
+		max-width: 32rem;
+		font-size: 1.05rem;
+		line-height: 1.7;
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	.vd-insp-stage {
+		display: grid;
+		place-items: center;
+		position: relative;
+	}
+
+	.vd-insp-stage::before {
+		content: '';
+		position: absolute;
+		inset: 10% 5%;
+		background: radial-gradient(closest-side, rgba(255, 140, 90, 0.35), rgba(110, 70, 245, 0.15) 60%, transparent);
+		filter: blur(30px);
+	}
+
+	.vd-insp-stage .phone {
+		position: relative;
+		background: #000;
+		box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+	}
+
+	.vd-experiment {
+		margin-top: clamp(4rem, 9vh, 6rem);
+		padding-top: 2.5rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
+	}
+
+	.vd-experiment-head {
+		display: grid;
+		grid-template-columns: 14rem minmax(0, 1fr);
+		gap: 2rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.vd-experiment-head .vd-tag { color: rgba(255, 255, 255, 0.55); padding-top: 0.3rem; }
+
+	.vd-experiment-head p:last-child {
+		margin: 0;
+		max-width: 40rem;
+		font-size: 1.05rem;
+		line-height: 1.7;
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	.vd-experiment-grid {
+		display: grid;
+		grid-template-columns: auto auto minmax(0, 1fr);
+		gap: clamp(1.5rem, 3vw, 2.5rem);
+		align-items: end;
+	}
+
+	.vd-experiment-grid .phone { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
+
+	.vd-dark figcaption { color: rgba(255, 255, 255, 0.55); }
+	.vd-dark figcaption strong { color: #fff; }
+
+	.vd-nav-frame {
+		padding: 1rem;
+		border-radius: 1.25rem;
+		background: #fff;
+	}
+
+	.vd-nav-frame :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	/* ---------- Brands ---------- */
+	.vd-brands {
+		display: grid;
+		gap: 3.5rem;
+		margin-top: 3.5rem;
+	}
+
+	.vd-brand-row {
+		display: grid;
+		grid-template-columns: 14rem minmax(0, 1fr);
+		gap: 2rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.vd-pair {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem;
+		align-items: end;
+	}
+
+	.vd-pair-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+	.vd-pair figure > :global(img),
+	.vd-stack figure > :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 1rem;
+		border: 1px solid var(--border);
+		background: #fff;
+	}
+
+	.vd-brand-screen .phone { max-width: 100%; }
+
+	.vd-stack {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	/* ---------- States ---------- */
+	.vd-states {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 1.25rem;
+		margin: 3.5rem 0 0;
+		padding: clamp(1.5rem, 3vw, 2.5rem);
+		list-style: none;
+		border-radius: 1.75rem;
+		background: var(--muted);
+	}
+
+	.vd-states .phone {
+		max-width: 100%;
+		margin-bottom: 1.1rem;
+		box-shadow: 0 20px 40px -20px rgba(20, 20, 40, 0.35);
+	}
+
+	.vd-states li.is-key .phone {
+		outline: 3px solid transparent;
+		box-shadow: 0 0 0 3px #fff, 0 0 0 5px #6b47f5, 0 20px 40px -20px rgba(20, 20, 40, 0.35);
+	}
+
+	.vd-states h4 {
+		display: flex;
+		gap: 0.5rem;
+		margin: 0 0 0.3rem;
+		font-size: 1rem;
+		font-weight: 650;
+	}
+
+	.vd-states h4 span { color: var(--muted-foreground); font-weight: 600; }
+
+	.vd-states p {
+		margin: 0;
+		font-size: 0.92rem;
+		line-height: 1.5;
+		color: var(--muted-foreground);
+	}
+
+	/* ---------- Outcome ---------- */
+	.vd-closing {
+		margin: 4rem 0 0;
+		max-width: 52rem;
+		font-size: clamp(1.75rem, 3.6vw, 3rem);
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		line-height: 1.12;
+	}
+
+	.vd-note {
+		margin: 2.5rem 0 0;
+		font-size: 0.88rem;
+		color: var(--muted-foreground);
+	}
+
+	.vd-end {
+		margin-top: clamp(4rem, 10vh, 6rem);
+		padding-top: 2rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.vd-next {
+		display: grid;
+		gap: 0.4rem;
+		color: var(--foreground);
+		text-decoration: none;
+	}
+
+	.vd-next > span {
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted-foreground);
+	}
+
+	.vd-next strong {
+		font-size: clamp(1.75rem, 4vw, 3rem);
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		line-height: 1.1;
+	}
+
+	.vd-next:hover strong,
+	.vd-next:focus-visible strong {
+		background: var(--brand-gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	/* ---------- Responsive ---------- */
+	@media (max-width: 960px) {
+		.vd-hero,
+		.vd-split,
+		.vd-editorial,
+		.vd-insp {
+			grid-template-columns: 1fr;
+		}
+
+		.vd-hero-stage { order: -1; }
+
+		.vd-editorial-notes { justify-items: center; }
+
+		.vd-experiment-head,
+		.vd-brand-row {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+
+		.vd-experiment-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.vd-nav-note { grid-column: 1 / -1; }
+
+		.vd-states {
+			grid-template-columns: repeat(5, 11.5rem);
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+		}
+
+		.vd-states li { scroll-snap-align: start; }
+	}
+
+	@media (max-width: 640px) {
+		.vd-page,
+		.vd-dark-inner {
+			width: calc(100% - 2.5rem);
+		}
+
+		.vd-facts { grid-template-columns: 1fr; }
+
+		.vd-compare {
+			grid-template-columns: 1fr;
+		}
+
+		.vd-arrow { transform: rotate(90deg); }
+
+		.vd-pair {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.vd-brand-screen { grid-column: 1 / -1; justify-self: center; width: 70%; }
+
+		.vd-pair-2 { grid-template-columns: 1fr; }
+	}
+</style>
