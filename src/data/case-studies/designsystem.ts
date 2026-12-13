@@ -20,6 +20,9 @@ import messagesWhich from '../../assets/case/designsystem/messages-which.webp';
 import toastBehaviour from '../../assets/case/designsystem/toast-behaviour.webp';
 import headerVariants from '../../assets/case/designsystem/header-variants.webp';
 import handoffRules from '../../assets/case/designsystem/handoff-rules.webp';
+import tokenExample from '../../assets/case/designsystem/token-example.webp';
+import products from '../../assets/case/designsystem/products.webp';
+import validation from '../../assets/case/designsystem/validation.webp';
 
 export const designsystem: CaseStudy = {
 	slug: 'designsystem',
@@ -124,7 +127,7 @@ export const designsystem: CaseStudy = {
 			label: 'Ownership',
 			title: 'Leading the first version from the ground up.',
 			body: [
-				'I took primary ownership of the initiative and set its direction. Working with a junior designer I brought in, and with developers and other designers, I audited the existing product, structured the foundations and built a reusable component architecture.',
+				'I took primary ownership of the initiative and set its direction, working closely with a junior designer I hired and collaborating with developers and other designers. Together we audited the existing product, structured the foundations and built a reusable component architecture.',
 				'The first version took less than a month, with the focus on a practical foundation that could grow. Another senior designer developed the system further after this phase, and a separate team took over maintenance after launch.',
 			],
 		},
@@ -159,6 +162,13 @@ export const designsystem: CaseStudy = {
 			src: architecture,
 			alt: 'Layered diagram: primitive brand value, semantic token, component, product screen, with a real token example for each layer',
 			caption: 'Components understand the role of a value, not the brand value itself',
+			tone: 'none',
+		},
+		{
+			type: 'image',
+			src: tokenExample,
+			alt: 'Two brands with different primary colours both resolve through color/action/primary, so the same button renders in each brand colour',
+			caption: 'A worked example: two brand colours, one semantic token, one button component',
 			tone: 'none',
 		},
 		{
@@ -290,6 +300,13 @@ export const designsystem: CaseStudy = {
 			caption: 'The same header on mobile (left) and web (right)',
 			tone: 'light',
 		},
+		{
+			type: 'image',
+			src: products,
+			alt: 'Diagram: one shared design system feeding three products, two using shared components and one adding adaptations',
+			caption: 'How the shared system sits under 2–3 products. Illustrative structure, not a map of each product’s implementation.',
+			tone: 'none',
+		},
 
 		{ type: 'chapter', number: '10', title: 'Documentation and handoff' },
 		{
@@ -320,6 +337,13 @@ export const designsystem: CaseStudy = {
 				'Working with developers and other designers, this showed where the system needed clearer rules, more flexible configuration or more documentation, and the architecture was refined as limits appeared.',
 			],
 		},
+		{
+			type: 'image',
+			src: validation,
+			alt: 'The same booking home screen in three anonymised brand modes, each with its own colours and typography',
+			caption: 'One home screen, three brand modes. Logos and hotel content are hidden.',
+			tone: 'none',
+		},
 
 		{ type: 'chapter', number: '12', title: 'Outcomes' },
 		{
@@ -338,6 +362,16 @@ export const designsystem: CaseStudy = {
 				{ title: 'Separate brand adaptations → brand modes', body: 'Visual changes without rebuilding components.' },
 				{ title: 'Repeated decisions → semantic rules', body: 'Common roles kept experiences consistent across products.' },
 				{ title: 'Manual references → shared documentation', body: 'Token names and handoff rules aligned design and engineering.' },
+			],
+		},
+		{
+			type: 'cards',
+			label: 'Example',
+			title: 'What changed for a single brand update.',
+			columns: 2,
+			items: [
+				{ title: 'Before', body: 'A brand-specific change, such as a new button colour or corner shape, meant separate styling decisions for that brand’s implementation.' },
+				{ title: 'After', body: 'The same Button adapts through the active brand mode. Changing the brand’s values updates every component that uses color/action/primary or radius/action.' },
 			],
 		},
 
