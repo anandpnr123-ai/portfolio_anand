@@ -206,8 +206,8 @@ const states = [
 						<p class="vd-row-label">Video card · mobile</p>
 						<div class="vd-pair">
 							<figure><Image quality={90} src={cardA} alt="Mobile video card in Brand A, with a blue button" widths={[360, 524]} sizes={phoneSm} /><figcaption>Brand A</figcaption></figure>
-							<figure><Image quality={90} src={cardB} alt="The same mobile video card in Brand B, with a purple button" widths={[360, 524]} sizes={phoneSm} /><figcaption>Brand B</figcaption></figure>
-							<figure class="vd-brand-screen"><div class="phone phone-sm"><Image quality={90} src={brandB} alt="Top picks running in Brand B: purple header and the same video card pattern" widths={[300, 518]} sizes={phoneSm} /></div><figcaption>Brand B, in context</figcaption></figure>
+							<figure><Image quality={90} src={cardB} alt="The same mobile video card in Brand B, with a navy button" widths={[360, 524]} sizes={phoneSm} /><figcaption>Brand B</figcaption></figure>
+							<figure class="vd-brand-screen"><div class="phone phone-sm"><Image quality={90} src={brandB} alt="Top picks running in Brand B: navy accents and the same video card pattern" widths={[300, 518]} sizes={phoneSm} /></div><figcaption>Brand B, in context</figcaption></figure>
 						</div>
 					</div>
 
@@ -283,30 +283,60 @@ const states = [
 	}
 
 	/* ---------- Shared ---------- */
+	/* iPhone Pro-style frame: titanium edge, thin black bezel, Dynamic Island */
 	.phone {
-		background: #141416;
-		padding: 0.55rem;
-		border-radius: 2.6rem;
-		box-shadow: 0 30px 60px -20px rgba(20, 20, 40, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+		position: relative;
 		width: 100%;
 		max-width: 19rem;
+		padding: 2.6%;
+		border-radius: 15.5% / 7.4%;
+		background: #050506;
+		box-shadow:
+			0 0 0 1.5px #2b2c30,
+			0 0 0 3px #a9acb3,
+			0 0 0 4.5px #5d6066,
+			0 0 0 5px #1c1d20,
+			0 40px 70px -24px rgba(2, 19, 32, 0.45),
+			0 18px 30px -18px rgba(2, 19, 32, 0.35);
+	}
+
+	/* Dynamic Island */
+	.phone::after {
+		content: '';
+		position: absolute;
+		top: 2.9%;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 29%;
+		height: 3.3%;
+		border-radius: 999px;
+		background: #000;
+	}
+
+	/* Side buttons: action, volume up, volume down */
+	.phone::before {
+		content: '';
+		position: absolute;
+		left: -7px;
+		top: 17%;
+		width: 3px;
+		height: 30%;
+		border-radius: 2px 0 0 2px;
+		background: linear-gradient(to bottom, #8d9096 0 11%, transparent 11% 27%, #8d9096 27% 54%, transparent 54% 62%, #8d9096 62% 89%, transparent 89%);
 	}
 
 	.phone :global(img) {
+		position: relative;
 		display: block;
 		width: 100%;
 		height: auto;
-		border-radius: 2.1rem;
+		border-radius: 13.5% / 6.3%;
 	}
 
 	.phone-lg { max-width: 22rem; }
 	.phone-xl { max-width: 23.5rem; }
-	.phone-sm {
-		max-width: 15rem;
-		border-radius: 2rem;
-		padding: 0.42rem;
-	}
-	.phone-sm :global(img) { border-radius: 1.6rem; }
+	.phone-sm { max-width: 15rem; }
+	.phone-sm::before { left: -6px; width: 2.5px; }
 
 	.vd-eyebrow,
 	.vd-facts dt,
@@ -381,7 +411,7 @@ const states = [
 		place-items: center;
 		padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
 		border-radius: 1.75rem;
-		background: linear-gradient(180deg, #e9edf3 0%, #f3f2ee 100%);
+		background: linear-gradient(180deg, #e9e8f6 0%, #f3f1f2 100%);
 	}
 
 	/* ---------- Sections ---------- */
@@ -480,7 +510,7 @@ const states = [
 		margin-top: 3.5rem;
 		padding: clamp(2rem, 5vw, 4rem);
 		border-radius: 1.75rem;
-		background: linear-gradient(160deg, #e9edf3 0%, #f4f3ef 70%);
+		background: linear-gradient(160deg, #e9e8f6 0%, #f6efed 70%);
 	}
 
 	.vd-editorial-main {
@@ -537,7 +567,7 @@ const states = [
 		margin-top: clamp(5rem, 12vh, 8rem);
 		margin-inline: calc(50% - 50vw);
 		padding: clamp(4rem, 10vh, 6.5rem) 0;
-		background: #111113;
+		background: #021320;
 		color: #f4f4f2;
 	}
 
@@ -578,14 +608,13 @@ const states = [
 		content: '';
 		position: absolute;
 		inset: 10% 5%;
-		background: radial-gradient(closest-side, rgba(255, 140, 90, 0.35), rgba(110, 70, 245, 0.15) 60%, transparent);
+		background: radial-gradient(closest-side, rgba(255, 205, 182, 0.35), rgba(36, 0, 238, 0.25) 60%, transparent);
 		filter: blur(30px);
 	}
 
 	.vd-insp-stage .phone {
-		position: relative;
 		background: #000;
-		box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+		box-shadow: 0 0 0 1.5px #2b2c30, 0 0 0 3px #a9acb3, 0 0 0 4.5px #5d6066, 0 0 0 5px #1c1d20, 0 40px 80px -20px rgba(0, 0, 0, 0.8);
 	}
 
 	.vd-experiment {
@@ -618,7 +647,7 @@ const states = [
 		align-items: end;
 	}
 
-	.vd-experiment-grid .phone { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
+	.vd-experiment-grid .phone { box-shadow: 0 0 0 1.5px #2b2c30, 0 0 0 3px #a9acb3, 0 0 0 4.5px #5d6066, 0 0 0 5px #1c1d20, 0 30px 60px -20px rgba(0, 0, 0, 0.7); }
 
 	.vd-dark figcaption { color: rgba(255, 255, 255, 0.55); }
 	.vd-dark figcaption strong { color: #fff; }
@@ -691,12 +720,12 @@ const states = [
 	.vd-states .phone {
 		max-width: 100%;
 		margin-bottom: 1.1rem;
-		box-shadow: 0 20px 40px -20px rgba(20, 20, 40, 0.35);
+		box-shadow: 0 0 0 1.5px #2b2c30, 0 0 0 3px #a9acb3, 0 0 0 4.5px #5d6066, 0 0 0 5px #1c1d20, 0 20px 40px -20px rgba(2, 19, 32, 0.35);
 	}
 
 	.vd-states li.is-key .phone {
-		outline: 3px solid transparent;
-		box-shadow: 0 0 0 3px #fff, 0 0 0 5px #1e5b4f, 0 20px 40px -20px rgba(20, 20, 40, 0.35);
+		outline: 2px solid #2400ee;
+		outline-offset: 7px;
 	}
 
 	.vd-states h4 {
