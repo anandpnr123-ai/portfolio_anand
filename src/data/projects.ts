@@ -31,6 +31,54 @@ export const projects: Project[] = [
 
 	{
 		name: '',
+		title: 'Less work. Better campaign',
+		description:
+			'Simplifying gaming campaign management with AI.',
+		background: 'card2',
+		variant: 'split',
+		href: '/work/dsp',
+		image: bcombsImage,
+		alt: 'Campaign management dashboard with an AI insight card',
+		imageClass: 'project-preview-image',
+	},
+	{
+		name: '',
+		title: 'Watch first. Then book',
+		description:
+			'Making hotel discovery more engaging through video.',
+		background: 'card2',
+		variant: 'mobile',
+		href: '/work/videodiscovery',
+		image: videodiscoveryImage,
+		alt: 'Two phone screens: hotel search results led by video, and a full-screen hotel video feed',
+		imageClass: 'project-preview-image',
+	},
+	{
+		name: '',
+		title: 'Just walk. Listen. Explore',
+		description:
+			'A smart audioguide for better museum visits.',
+		background: 'card1',
+		variant: 'board',
+		href: '/work/audioguide',
+		image: boardspeakImage,
+		alt: 'Audio guide mobile app screens for a museum visit',
+		imageClass: 'project-preview-image',
+	},
+	{
+		name: '',
+		title: 'Less typing. Same booking',
+		description:
+			'Simplifying how guest details are collected in hotel booking.',
+		background: 'card3',
+		variant: 'mobile',
+		href: '/work/guestinfo',
+		image: guestinfoImage,
+		alt: 'Two phone screens: a guest information pop-up for three guests, and the redesigned booking review page with the guest form inline',
+		imageClass: 'project-preview-image',
+	},
+	{
+		name: '',
 		title: 'One foundation. Many brands',
 		description:
 			'A white-label design system for multiple client brands.',
@@ -55,30 +103,6 @@ export const projects: Project[] = [
 	},
 	{
 		name: '',
-		title: 'Watch first. Then book',
-		description:
-			'Making hotel discovery more engaging through video.',
-		background: 'card2',
-		variant: 'mobile',
-		href: '/work/videodiscovery',
-		image: videodiscoveryImage,
-		alt: 'Two phone screens: hotel search results led by video, and a full-screen hotel video feed',
-		imageClass: 'project-preview-image',
-	},
-	{
-		name: '',
-		title: 'Less typing. Same booking',
-		description:
-			'Simplifying how guest details are collected in hotel booking.',
-		background: 'card3',
-		variant: 'mobile',
-		href: '/work/guestinfo',
-		image: guestinfoImage,
-		alt: 'Two phone screens: a guest information pop-up for three guests, and the redesigned booking review page with the guest form inline',
-		imageClass: 'project-preview-image',
-	},
-	{
-		name: '',
 		title: 'Design first. Code next',
 		description:
 			'Bringing AI-generated frontend into the design-to-development handoff.',
@@ -87,30 +111,6 @@ export const projects: Project[] = [
 		href: '/work/designtocode',
 		image: designtocodeImage,
 		alt: 'A booking screen as a design frame, the same screen as a generated frontend in a browser, and on a phone',
-		imageClass: 'project-preview-image',
-	},
-	{
-		name: '',
-		title: 'Just walk. Listen. Explore',
-		description:
-			'A smart audioguide for better museum visits.',
-		background: 'card1',
-		variant: 'board',
-		href: '/work/audioguide',
-		image: boardspeakImage,
-		alt: 'Audio guide mobile app screens for a museum visit',
-		imageClass: 'project-preview-image',
-	},
-	{
-		name: '',
-		title: 'Less work. Better campaign',
-		description:
-			'Simplifying gaming campaign management with AI.',
-		background: 'card2',
-		variant: 'split',
-		href: '/work/dsp',
-		image: bcombsImage,
-		alt: 'Campaign management dashboard on a tablet',
 		imageClass: 'project-preview-image',
 	},
 	{
@@ -173,5 +173,4 @@ export const projects: Project[] = [
 		alt: 'Livlyt video streaming app screens',
 		imageClass: 'project-preview-image',
 	},
-	
 ];
