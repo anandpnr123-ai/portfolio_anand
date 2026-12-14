@@ -11,6 +11,10 @@ import sketches from '../../assets/case/dsp/sketches.webp';
 import wfDashboard from '../../assets/case/dsp/wf-dashboard.webp';
 import wfCampaign from '../../assets/case/dsp/wf-campaign.webp';
 import wfCreate from '../../assets/case/dsp/wf-create.webp';
+import uiOverview from '../../assets/case/dsp/ui-overview.webp';
+import uiCampaign from '../../assets/case/dsp/ui-campaign.webp';
+import uiCreate from '../../assets/case/dsp/ui-create.webp';
+import uiTemplates from '../../assets/case/dsp/ui-templates.webp';
 
 export const dsp: CaseStudy = {
 	slug: 'dsp',
@@ -22,7 +26,7 @@ export const dsp: CaseStudy = {
 	heroTone: '#e5eaf1',
 	facts: [
 		{ label: 'Role', value: 'UX/UI Designer' },
-		{ label: 'Type', value: 'Concept project · in progress' },
+		{ label: 'Type', value: 'Concept project' },
 		{ label: 'Industry', value: 'Gaming · Marketing' },
 		{ label: 'Year', value: '2025' },
 	],
@@ -32,7 +36,7 @@ export const dsp: CaseStudy = {
 		solution:
 			'A guided campaign setup plus a dashboard that explains performance in plain language and suggests next steps with AI.',
 		outcome:
-			'Research, personas, flows and wireframes for a desktop-first platform; high-fidelity design and testing are in progress.',
+			'A complete desktop-first concept, from research, personas and flows to wireframes and high-fidelity screens.',
 	},
 	blocks: [
 		{ type: 'chapter', number: '01', title: 'The problem' },
@@ -134,14 +138,56 @@ export const dsp: CaseStudy = {
 		{ type: 'image', src: wfCampaign, alt: 'Campaign dashboard wireframe', caption: 'Campaign dashboard with quick actions', tone: 'light' },
 		{ type: 'image', src: wfCreate, alt: 'Campaign creation wireframe', caption: 'Step-by-step campaign creation, with ready-made templates to start from', tone: 'light' },
 
-		{ type: 'chapter', number: '07', title: 'What’s next' },
+		{ type: 'chapter', number: '07', title: 'Final design' },
+		{
+			type: 'text',
+			label: 'Visual direction',
+			title: 'Calm by default, playful where it counts.',
+			body: [
+				'The interface stays quiet: white cards on a soft grey canvas, one violet accent for actions and AI, and a single colour per metric (installs, retention, ROAS and spend) that carries through every chart.',
+				'A touch of play comes from the game artwork and colour, a nod to the early “game, not spreadsheet” idea, without getting in the way of the numbers.',
+			],
+		},
+		{
+			type: 'text',
+			label: 'Overview',
+			title: 'The daily dashboard reads like a short briefing.',
+			body: [
+				'A one-line summary opens the page. Each key metric shows its value, a plain-language headline and an AI suggestion with a one-click action, so Allen knows what changed and what to do next without reading a chart.',
+				'Budget utilisation, alerts for creative fatigue or budget opportunities, and an “Ask Quest AI” box sit alongside, for the questions the summary doesn’t answer.',
+			],
+		},
+		{ type: 'image', src: uiOverview, alt: 'Overview dashboard with a plain-language summary, four key metrics with AI suggestions, budget utilisation, alerts, top campaigns, audience and creative performance', caption: 'Overview: a plain-language summary first, details on demand', tone: 'none' },
+		{
+			type: 'text',
+			label: 'Campaign',
+			title: 'Fix a live campaign in under two clicks.',
+			body: [
+				'Quick actions (increase budget, edit targeting, swap creative, duplicate) sit right under the campaign name. An AI summary explains how the campaign is doing against its goal and offers one suggestion to apply.',
+				'Every metric card ends with a recommendation, and creatives that are losing steam are flagged before they waste budget.',
+			],
+		},
+		{ type: 'image', src: uiCampaign, alt: 'Campaign dashboard with quick actions, an AI summary banner, metric cards with recommendations, creative performance, budget pacing and audience breakdown', caption: 'Campaign dashboard with quick actions and AI recommendations', tone: 'none' },
+		{
+			type: 'text',
+			label: 'Create',
+			title: 'Guided setup that explains itself.',
+			body: [
+				'Campaign creation is split into three steps with a progress rail. Each field uses plain wording, and inline AI hints explain the suggested defaults, such as the age range that drove past installs or a typical daily budget.',
+				'An estimate panel updates as you go, showing likely installs, cost per install and how strong the setup is, so first-time advertisers can launch with confidence.',
+			],
+		},
+		{ type: 'image', src: uiCreate, alt: 'Create campaign form with objective cards, audience targeting, budget and duration, inline AI hints and an estimated results panel', caption: 'Step 1 of campaign creation, with live estimates', tone: 'none' },
+		{ type: 'image', src: uiTemplates, alt: 'Template drawer listing Global Launch, Regional Boost, Retention Rescue, ROAS Maximiser and Soft Launch Test', caption: 'Templates give newcomers a proven starting point they can edit', tone: 'none' },
+
+		{ type: 'chapter', number: '08', title: 'Takeaways' },
 		{
 			type: 'cards',
 			columns: 3,
 			items: [
-				{ title: 'Design system', body: 'Building the component library for a desktop-first PWA.' },
-				{ title: 'High-fidelity prototype', body: 'Turning the wireframes into final screens.' },
-				{ title: 'Usability testing', body: 'Testing setup time and metric understanding against the goals above.' },
+				{ title: 'Explain, don’t just show', body: 'Pairing every number with a plain-language sentence turned the dashboard from data into decisions.' },
+				{ title: 'AI as a co-pilot', body: 'Suggestions are always visible, explained and one click away, but the user stays in control of every change.' },
+				{ title: 'Next: test it', body: 'Usability testing would measure setup time and metric understanding against the goals set in chapter 04.' },
 			],
 		},
 	],
