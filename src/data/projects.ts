@@ -10,6 +10,7 @@ import designsystemImage from '../assets/images/thumbs/designsystem.webp';
 import videodiscoveryImage from '../assets/images/thumbs/videodiscovery.webp';
 import guestinfoImage from '../assets/images/thumbs/guestinfo.webp';
 import designtocodeImage from '../assets/images/thumbs/designtocode.webp';
+import partnerecosystemImage from '../assets/images/thumbs/partnerecosystem.webp';
 
 
 export type Project = {
@@ -38,6 +39,18 @@ export const projects: Project[] = [
 		href: '/work/designsystem',
 		image: designsystemImage,
 		alt: 'One search component shown in three brand styles',
+		imageClass: 'project-preview-image',
+	},
+	{
+		name: '',
+		title: 'Their app. Our travel',
+		description:
+			'Designing travel discovery entry points inside partner platforms.',
+		background: 'card2',
+		variant: 'mobile',
+		href: '/work/partnerecosystem',
+		image: partnerecosystemImage,
+		alt: 'Three phone screens: travel discovery widgets inside the Etihad, Tawuniya and Emirates NBD apps and websites',
 		imageClass: 'project-preview-image',
 	},
 	{
