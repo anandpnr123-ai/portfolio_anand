@@ -210,11 +210,11 @@ const patterns = [
 					<p class="pe-row-label">In context</p>
 					<div class="pe-context-grid">
 						<figure class="reveal">
-							<div class="pe-browser"><Image quality={90} src={enbdCtxDesk} alt="The Emirates NBD deals page on desktop with filters on the left, the travel widget at the top of the content area and Featured Deals below" widths={[800, 1200, 1440]} sizes="(max-width: 960px) 100vw, 820px" /></div>
-							<figcaption><strong>Desktop</strong> The widget leads the deals page, above Featured Deals.</figcaption>
+							<div class="pe-browser"><Image quality={90} src={enbdCtxDesk} alt="The top of the Emirates NBD deals page on desktop: site header, filters on the left and the travel widget at the top of the content area" widths={[800, 1200, 1440]} sizes="(max-width: 960px) 100vw, 820px" /></div>
+							<figcaption><strong>Desktop</strong> The widget sits at the top of the deals page.</figcaption>
 						</figure>
 						<figure class="reveal">
-							<div class="phone phone-sm pe-scroll"><Image quality={90} src={enbdCtxMob} alt="The Emirates NBD deals page on mobile with category tabs and filters at the top, the travel widget below them and Featured Deals after it" widths={[390]} sizes={phoneSm} /></div>
+							<div class="phone phone-sm pe-scroll"><Image quality={90} src={enbdCtxMob} alt="The top of the Emirates NBD deals page on mobile: category tabs and filters, then the travel widget" widths={[390]} sizes={phoneSm} /></div>
 							<figcaption><strong>Mobile</strong> Below the page’s categories and filters.</figcaption>
 						</figure>
 					</div>
@@ -281,24 +281,32 @@ const patterns = [
 				</ul>
 			</section>
 
-			<!-- 09 · Measurement -->
+			<!-- 09 · Opportunity -->
 			<section class="pe-section" aria-labelledby="measure">
-				<h2 class="pe-chapter reveal" id="measure"><span>09</span>Measurement and iteration</h2>
+				<h2 class="pe-chapter reveal" id="measure"><span>09</span>Beyond launch</h2>
 				<div class="pe-split">
-					<h3 class="pe-h3">Learning which entry points work</h3>
+					<h3 class="pe-h3">An opportunity for continuous optimisation</h3>
 					<div class="pe-copy">
-						<p>Having several entry-point patterns live made it possible to compare how people engage with each and refine them over time.</p>
-						<p>I don’t have verified analytics for these placements, so I’m not claiming results. These are the measures I’d use to evaluate them:</p>
+						<p>With multiple entry-point variations across partner platforms, there is an opportunity to continuously evaluate how users interact with each experience.</p>
+						<p>By tracking impressions, click-through rates and downstream booking activity, different widget variations could be compared to identify which discovery patterns resonate better with users.</p>
+						<p>These insights could inform future design iterations, content adjustments and the selection of entry points for different partner platforms.</p>
 					</div>
 				</div>
-				<ul class="pe-chips reveal" aria-label="Proposed success measures">
-					<li>Impressions</li>
-					<li>Entry-point clicks</li>
-					<li>Click-through rate</li>
-					<li>Video interaction</li>
-					<li>Hotel searches started</li>
-					<li>Bookings from each entry point</li>
-				</ul>
+
+				<figure class="pe-cycle reveal">
+					<ol aria-label="Optimisation cycle">
+						<li><span>01</span><h4>Track</h4><p>Impressions, click-throughs and downstream bookings for each entry point.</p></li>
+						<li><span>02</span><h4>Compare</h4><p>See which discovery patterns resonate on each partner platform.</p></li>
+						<li><span>03</span><h4>Optimise</h4><p>Refine designs, content and placement, then track again.</p></li>
+					</ol>
+					<svg class="pe-cycle-loop" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+						<path d="M833 4 V34 Q833 52 815 52 H185 Q167 52 167 34 V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 6" vector-effect="non-scaling-stroke" />
+						<path d="M160 16 L167 6 L174 16" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+					</svg>
+					<figcaption>A proposed cycle for the future, not a completed experiment.</figcaption>
+				</figure>
+
+				<p class="pe-goal reveal"><strong>The goal</strong> Move beyond static placements towards a more adaptable, engagement-informed discovery experience.</p>
 			</section>
 
 			<!-- 10 · Reflection -->
@@ -670,11 +678,7 @@ const patterns = [
 
 	.pe-browser :global(img) { display: block; width: 100%; height: auto; }
 
-	.pe-scroll {
-		width: 15rem;
-		max-height: 32rem;
-		overflow: hidden;
-	}
+	.pe-scroll { width: 15rem; }
 
 	.pe-note {
 		margin: 2rem 0 0;
@@ -741,22 +745,88 @@ const patterns = [
 	.pe-launch strong { font-size: 1.2rem; letter-spacing: -0.02em; }
 	.pe-launch span { font-size: 0.92rem; color: rgba(255, 255, 255, 0.6); }
 
-	/* ---------- Measurement ---------- */
-	.pe-chips {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.6rem;
-		margin: 2.5rem 0 0;
+	/* ---------- Opportunity cycle ---------- */
+	.pe-cycle {
+		margin-top: 3rem;
+		padding: clamp(1.5rem, 4vw, 3rem);
+		border-radius: 1.75rem;
+		background: var(--muted);
+	}
+
+	.pe-cycle ol {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(2rem, 4vw, 3.5rem);
+		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.pe-chips li {
-		padding: 0.55rem 1rem;
-		border-radius: 999px;
-		border: 1px dashed var(--muted-foreground);
-		font-size: 0.95rem;
-		color: #4a4a4a;
+	.pe-cycle li {
+		position: relative;
+		padding: 1.5rem;
+		border-radius: 1.25rem;
+		background: #fff;
+		text-align: center;
+	}
+
+	.pe-cycle li:not(:last-child)::after {
+		content: '→';
+		position: absolute;
+		top: 50%;
+		right: calc(-1 * clamp(2rem, 4vw, 3.5rem) / 2);
+		transform: translate(50%, -50%);
+		font-size: 1.4rem;
+		color: var(--muted-foreground);
+	}
+
+	.pe-cycle span { font-size: 0.8rem; font-weight: 700; color: var(--muted-foreground); }
+
+	.pe-cycle h4 {
+		margin: 0.4rem 0 0.5rem;
+		font-size: 1.5rem;
+		font-weight: 700;
+		letter-spacing: -0.03em;
+	}
+
+	.pe-cycle li:nth-child(1) h4,
+	.pe-cycle li:nth-child(3) h4 {
+		background: var(--brand-gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.pe-cycle li p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: #4a4a4a; }
+
+	.pe-cycle-loop {
+		display: block;
+		width: 100%;
+		height: 3.5rem;
+		color: var(--muted-foreground);
+	}
+
+	.pe-cycle figcaption { margin-top: 0.25rem; text-align: center; }
+
+	.pe-goal {
+		margin: 2.5rem 0 0;
+		max-width: 46rem;
+		padding-left: 1.5rem;
+		border-left: 3px solid;
+		border-image: var(--brand-gradient) 1;
+		font-size: clamp(1.2rem, 2vw, 1.5rem);
+		font-weight: 600;
+		line-height: 1.4;
+		letter-spacing: -0.02em;
+	}
+
+	.pe-goal strong {
+		display: block;
+		margin-bottom: 0.3rem;
+		font-size: 0.8rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted-foreground);
 	}
 
 	/* ---------- Outcome ---------- */
@@ -820,9 +890,22 @@ const patterns = [
 
 		.pe-cards,
 		.pe-patterns,
-		.pe-launch {
+		.pe-launch,
+		.pe-cycle ol {
 			grid-template-columns: 1fr;
 		}
+
+		.pe-cycle li:not(:last-child)::after {
+			content: '↓';
+			top: auto;
+			right: 50%;
+			bottom: calc(-1 * clamp(2rem, 4vw, 3.5rem) / 2);
+			transform: translate(50%, 50%);
+		}
+
+		.pe-cycle-loop { display: none; }
+
+		.pe-cycle figcaption::before { content: '↻ Back to Track. '; }
 
 		.pe-context-grid > figure:last-child { justify-self: center; }
 	}
@@ -838,6 +921,6 @@ const patterns = [
 			grid-template-columns: 1fr;
 		}
 
-		.pe-scroll { width: 13rem; max-height: 28rem; }
+		.pe-scroll { width: 13rem; }
 	}
 </style>
