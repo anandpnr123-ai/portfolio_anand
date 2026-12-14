@@ -50,7 +50,7 @@ export const projects: Project[] = [
 		variant: 'mobile',
 		href: '/work/videodiscovery',
 		image: videodiscoveryImage,
-		alt: 'Two phone screens: hotel search results led by video, and a full-screen hotel video feed',
+		alt: 'A video-led hotel card lifting out of a conventional hotel list, with Top picks and rating chips',
 		imageClass: 'project-preview-image',
 	},
 	{
