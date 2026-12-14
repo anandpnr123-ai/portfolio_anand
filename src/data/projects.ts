@@ -17,7 +17,7 @@ export type Project = {
 	name: string;
 	title: string;
 	description: string;
-	background: 'card1' | 'card2' | 'card3' | 'card4' | 'card5';
+	background: 'card1' | 'card2' | 'card3' | 'card4' | 'card5' | 'card6';
 	variant: 'desktop' | 'split' | 'mobile' | 'board';
 	href: string;
 	image: ImageMetadata;
@@ -82,7 +82,7 @@ export const projects: Project[] = [
 		title: 'One foundation. Many brands',
 		description:
 			'A white-label design system for multiple client brands.',
-		background: 'card5',
+		background: 'card6',
 		variant: 'board',
 		href: '/work/designsystem',
 		image: designsystemImage,
