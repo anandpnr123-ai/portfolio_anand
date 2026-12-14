@@ -9,6 +9,7 @@ import livlytImage from '../assets/images/thumbs/livlyt.webp';
 import designsystemImage from '../assets/images/thumbs/designsystem.webp';
 import videodiscoveryImage from '../assets/images/thumbs/videodiscovery.webp';
 import guestinfoImage from '../assets/images/thumbs/guestinfo.webp';
+import designtocodeImage from '../assets/images/thumbs/designtocode.webp';
 
 
 export type Project = {
@@ -61,6 +62,18 @@ export const projects: Project[] = [
 		href: '/work/guestinfo',
 		image: guestinfoImage,
 		alt: 'Two phone screens: a guest information pop-up for three guests, and the redesigned booking review page with the guest form inline',
+		imageClass: 'project-preview-image',
+	},
+	{
+		name: '',
+		title: 'Design first. Code next',
+		description:
+			'Bringing AI-generated frontend into the design-to-development handoff.',
+		background: 'card2',
+		variant: 'desktop',
+		href: '/work/designtocode',
+		image: designtocodeImage,
+		alt: 'A booking screen as a design frame, the same screen as a generated frontend in a browser, and on a phone',
 		imageClass: 'project-preview-image',
 	},
 	{
