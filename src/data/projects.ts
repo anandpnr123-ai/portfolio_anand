@@ -82,7 +82,7 @@ export const projects: Project[] = [
 		title: 'One foundation. Many brands',
 		description:
 			'A white-label design system for multiple client brands.',
-		background: 'card3',
+		background: 'card5',
 		variant: 'board',
 		href: '/work/designsystem',
 		image: designsystemImage,
