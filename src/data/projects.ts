@@ -86,7 +86,7 @@ export const projects: Project[] = [
 		variant: 'board',
 		href: '/work/designsystem',
 		image: designsystemImage,
-		alt: 'One search component shown in three brand styles',
+		alt: 'One room card component shown in three brand modes, each with its own colour and corner radius tokens',
 		imageClass: 'project-preview-image',
 	},
 	{
