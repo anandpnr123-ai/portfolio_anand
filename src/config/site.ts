@@ -28,7 +28,7 @@ export const siteConfig: SiteConfig = {
 	name: 'Anand',
 	title: 'Anand | UI/UX Design Portfolio',
 	description:
-		'Portfolio of Anand, a UI/UX designer with 7+ years of experience. Selected case studies in product, mobile and web design.',
+		'Portfolio of Anand, a UI/UX designer with 5+ years of experience. Selected case studies in product, mobile and web design.',
 	// Set SITE_URL or PUBLIC_SITE_URL to keep canonicals, robots.txt, and the sitemap aligned in each environment.
 	siteUrl: normalizedSiteUrl,
 	email: 'anandpnr123@gmail.com',
