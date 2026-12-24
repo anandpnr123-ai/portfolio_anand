@@ -48,6 +48,7 @@ export const audioguide: CaseStudy = {
 			'A research-backed concept and high-fidelity prototype for a hands-free, white-label guide called SoundGuide.',
 	},
 	blocks: [
+		{ type: 'links', label: 'Interactive demo', title: 'Walk through the museum yourself before reading.', items: [{ label: 'Explore the demo', href: '/demo/audioguide/' }] },
 		{ type: 'image', src: gallery, alt: 'Visitors in a quiet museum gallery', tone: 'none' },
 
 		{ type: 'chapter', number: '01', title: 'The problem' },
@@ -220,6 +221,12 @@ export const audioguide: CaseStudy = {
 			],
 		},
 	],
+	demo: {
+		href: '/demo/audioguide/',
+		title: 'Take the tour yourself.',
+		body: 'Connect to the museum, walk from painting to painting and hear each story start by itself. Every flow from this case study is clickable.',
+		from: '06',
+	},
 	pdf: 'https://cdn.jsdelivr.net/gh/anandpnr123-ai/portfolio_anand@643ddc17cc15918f9f298f2f6b06bc032971c960/public/pdf/finalproject.pdf',
 	next: { title: 'Less work. Better campaign', href: '/work/dsp' },
 };
