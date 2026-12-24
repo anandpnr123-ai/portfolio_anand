@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questline · Interactive demo</title>
+<meta name="description" content="Interactive demo of Questline, an AI-assisted self-serve ad platform concept for indie mobile game developers, designed by Anand. All data is fictional.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon1.svg" type="image/svg+xml">
+<link rel="preload" href="inter-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a href="#main" class="btn primary sm" style="position:absolute;left:-9999px;top:8px;z-index:300" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to content</a>
+<div id="root"></div>
+<div id="ov"></div>
+<div id="tour"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="small-note" role="dialog" aria-label="Best on desktop">
+  <div class="card">
+    <span class="mark" style="width:48px;height:48px;border-radius:14px;margin:0 auto;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 5.5v13l11-6.5z" fill="#fff"/><circle cx="18.5" cy="5.5" r="2.2" fill="#FFD36B"/></svg></span>
+    <h2>Best on a larger screen</h2>
+    <p>Questline is a desktop-first tool (86% of the people I surveyed manage campaigns on a computer), so this demo is built for screens 1100px and wider.</p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+      <a class="btn ghost" href="/work/dsp">Back to case study</a>
+      <button class="btn primary" id="cont">Continue anyway</button>
+    </div>
+  </div>
+</div>
+<noscript><p style="padding:40px;font-family:sans-serif">This interactive demo needs JavaScript. <a href="/work/dsp">Back to the case study</a>.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
