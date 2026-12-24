@@ -143,7 +143,7 @@ function seedCampaigns(){ return [
 
 let S; // app state
 function freshState(){
-  S = { camps: seedCampaigns(), range:7, budgetBy:'app', audBy:'country', applied:{}, fixedFatigue:false, draft:null, step:1, answer:null, sort:{k:'status',dir:1}, filter:'all', q:'', crFilter:'all', tourClosed:false };
+  S = { camps: seedCampaigns(), range:7, budgetBy:'app', audBy:'country', applied:{}, fixedFatigue:false, draft:null, step:1, answer:null, sort:{k:'status',dir:1}, filter:'all', q:'', crFilter:'all', tourClosed:true };
   S.camps.forEach(genSeries);
 }
 
