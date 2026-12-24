@@ -10,7 +10,7 @@ export type Img = { src: ImageMetadata; alt: string; caption?: string };
 
 export type Block =
 	/** Big numbered chapter heading, e.g. "01 · The problem" */
-	| { type: 'chapter'; number: string; title: string }
+	| { type: 'chapter'; number: string; title: string; /** Light grey band behind this chapter, until the next one */ band?: boolean }
 	/** Label on the left, heading + paragraphs on the right */
 	| { type: 'text'; label?: string; title?: string; body: string[] }
 	/** Grid of cards (problems, principles, outcomes…) */
@@ -61,4 +61,6 @@ export type CaseStudy = {
 	blocks: Block[];
 	pdf?: string; // optional full document link
 	next?: { title: string; href: string };
+	/** Interactive demo: end-of-page card plus a sticky bar shown from chapter `from` onwards */
+	demo?: { href: string; title: string; body: string; from?: string };
 };

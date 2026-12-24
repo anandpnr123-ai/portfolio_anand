@@ -16,6 +16,19 @@ const { study } = Astro.props;
 const words = study.title.trim().split(' ');
 const lastWord = words.pop();
 const sizes = '(max-width: 900px) 100vw, 1152px';
+
+// Which blocks sit inside a grey band (a chapter with band: true, until the next chapter)
+let inBand = false;
+const bandOf = study.blocks.map((b) => {
+	if (b.type === 'chapter') inBand = !!b.band;
+	return inBand;
+});
+const bandPos = bandOf.map((v, i) => ({
+	on: v,
+	first: v && !bandOf[i - 1],
+	last: v && !bandOf[i + 1],
+}));
+const demoFrom = study.demo?.from;
 ---
 
 <Layout title={`${study.eyebrow.replace('Case study · ', '')} Case Study — Anand, UI/UX Designer`} description={study.summary}>
@@ -54,9 +67,11 @@ const sizes = '(max-width: 900px) 100vw, 1152px';
 			)}
 
 			<!-- Blocks -->
-			{study.blocks.map((b) => {
+			{study.blocks.map((b, i) => (
+				<div class:list={['cs-blk', bandPos[i].on && 'in-band', bandPos[i].first && 'band-first', bandPos[i].last && 'band-last']}>
+				{(() => {
 				if (b.type === 'chapter') return (
-					<h2 class="cs-chapter reveal"><span>{b.number}</span>{b.title}</h2>
+					<h2 class="cs-chapter reveal" id={demoFrom === b.number ? 'demo-start' : undefined}><span>{b.number}</span>{b.title}</h2>
 				);
 				if (b.type === 'text') return (
 					<section class="cs-row">
@@ -173,9 +188,20 @@ const sizes = '(max-width: 900px) 100vw, 1152px';
 					</section>
 				);
 				return null;
-			})}
+				})()}
+				</div>
+			))}
 
 			<!-- End -->
+			{study.demo && (
+				<section class="cs-demo" id="demo-cta" aria-labelledby="demo-cta-title">
+					<p class="cs-demo-eyebrow">Interactive demo</p>
+					<h2 id="demo-cta-title">{study.demo.title}</h2>
+					<p class="cs-demo-body">{study.demo.body}</p>
+					<a class="btn cs-demo-btn" href={study.demo.href} target="_blank" rel="noopener noreferrer">Explore the demo <span aria-hidden="true">↗</span></a>
+				</section>
+			)}
+
 			<nav class="cs-end" aria-label="More">
 				{study.pdf && (
 					<a class="cs-pdf" href={study.pdf} target="_blank" rel="noopener noreferrer">Read the full research document (PDF) <span aria-hidden="true">↗</span></a>
@@ -190,7 +216,38 @@ const sizes = '(max-width: 900px) 100vw, 1152px';
 		</main>
 	</div>
 
+	{study.demo && (
+		<aside class="cs-demobar" id="demo-bar" aria-label="Interactive demo" data-visible="false">
+			<span class="cs-demobar-text"><strong>Interactive demo</strong><span> · every screen is clickable</span></span>
+			<a class="btn cs-demo-btn" href={study.demo.href} target="_blank" rel="noopener noreferrer" tabindex="-1">Explore the demo <span aria-hidden="true">↗</span></a>
+		</aside>
+	)}
+
 </Layout>
+
+<script>
+	// Show the demo bar once the reader reaches the demo chapter; hide it again at the end-of-page demo card.
+	const bar = document.getElementById('demo-bar');
+	const start = document.getElementById('demo-start');
+	const cta = document.getElementById('demo-cta');
+	if (bar && start) {
+		const link = bar.querySelector('a');
+		let ticking = false;
+		const update = () => {
+			ticking = false;
+			const vh = window.innerHeight;
+			const reached = start.getBoundingClientRect().top < vh * 0.75;
+			const atEnd = cta ? cta.getBoundingClientRect().top < vh - 40 : false;
+			const show = reached && !atEnd;
+			bar.dataset.visible = String(show);
+			link?.setAttribute('tabindex', show ? '0' : '-1');
+		};
+		const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll);
+		update();
+	}
+</script>
 
 <style>
 	.cs-page {
@@ -654,6 +711,164 @@ const sizes = '(max-width: 900px) 100vw, 1152px';
 
 		.cs-steps {
 			grid-auto-columns: 78%;
+		}
+	}
+
+	/* Grey band behind a chapter (e.g. final UI screens) */
+	:global(body) {
+		overflow-x: clip;
+	}
+
+	.cs-blk {
+		display: contents;
+	}
+
+	.cs-blk.in-band {
+		display: flow-root;
+		position: relative;
+		isolation: isolate;
+	}
+
+	.cs-blk.in-band::before {
+		content: '';
+		position: absolute;
+		inset: 0 calc(50% - 50vw);
+		z-index: -1;
+		background: #eef0f4;
+	}
+
+	.cs-blk.band-first {
+		margin-top: clamp(5rem, 12vh, 7.5rem);
+	}
+
+	.cs-blk.band-first .cs-chapter {
+		margin-top: 0;
+		padding-top: clamp(3.5rem, 8vh, 5rem);
+		border-top: 0;
+	}
+
+	.cs-blk.band-last {
+		padding-bottom: clamp(3rem, 8vh, 5rem);
+	}
+
+	.in-band .tone-none .cs-frame {
+		box-shadow: 0 24px 60px rgba(20, 22, 37, 0.1), 0 2px 6px rgba(20, 22, 37, 0.05), 0 0 0 1px rgba(20, 22, 37, 0.05);
+	}
+
+	.in-band .tone-light .cs-frame {
+		border-color: transparent;
+	}
+
+	/* Demo card at the end of the page */
+	.cs-demo {
+		margin-top: clamp(5rem, 12vh, 7rem);
+		padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
+		border-radius: 1.75rem;
+		background: var(--brand-gradient);
+		color: #141414;
+		text-align: center;
+	}
+
+	.cs-demo-eyebrow {
+		margin: 0;
+		font-size: 0.82rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		opacity: 0.75;
+	}
+
+	.cs-demo h2 {
+		margin: 0.75rem auto 0;
+		max-width: 40rem;
+		font-size: clamp(2rem, 4.5vw, 3.25rem);
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		line-height: 1.05;
+	}
+
+	.cs-demo-body {
+		margin: 1rem auto 2rem;
+		max-width: 34rem;
+		font-size: 1.05rem;
+		line-height: 1.6;
+	}
+
+	.cs-demo-btn {
+		background: #111;
+		color: #fff;
+	}
+
+	.cs-demo-btn:hover {
+		background: #2c2c2c;
+	}
+
+	/* Sticky demo bar */
+	.cs-demobar {
+		position: fixed;
+		left: 50%;
+		bottom: 1.25rem;
+		z-index: 50;
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		width: max-content;
+		max-width: calc(100% - 2rem);
+		padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+		border-radius: 999px;
+		background: var(--brand-gradient);
+		color: #141414;
+		box-shadow: 0 18px 40px rgba(110, 80, 200, 0.28), 0 2px 8px rgba(20, 20, 20, 0.08);
+		transform: translate(-50%, 140%);
+		opacity: 0;
+		visibility: hidden;
+		transition: transform 300ms ease, opacity 300ms ease, visibility 0s linear 300ms;
+	}
+
+	.cs-demobar[data-visible='true'] {
+		transform: translate(-50%, 0);
+		opacity: 1;
+		visibility: visible;
+		transition: transform 300ms ease, opacity 300ms ease, visibility 0s;
+	}
+
+	.cs-demobar-text {
+		font-size: 0.98rem;
+	}
+
+	.cs-demobar .cs-demo-btn {
+		min-height: 44px;
+		white-space: nowrap;
+	}
+
+	.cs-demobar-text strong {
+		white-space: nowrap;
+	}
+
+	@media (max-width: 640px) {
+		.cs-demobar {
+			bottom: 0.75rem;
+			padding-left: 1.1rem;
+			gap: 0.75rem;
+		}
+
+		.cs-demobar-text > span {
+			display: none;
+		}
+
+		.cs-demobar-text {
+			font-size: 0.9rem;
+		}
+
+		.cs-demobar .cs-demo-btn {
+			padding: 0 1rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cs-demobar,
+		.cs-demobar[data-visible='true'] {
+			transition: none;
 		}
 	}
 </style>

@@ -39,7 +39,7 @@ export const dsp: CaseStudy = {
 			'A complete desktop-first concept, from research, personas and flows to high-fidelity screens and a working interactive demo.',
 	},
 	blocks: [
-		{ type: 'links', label: 'Interactive demo', title: 'Explore the platform yourself before reading.', items: [{ label: 'Open the interactive demo', href: '/demo/dsp/' }] },
+		{ type: 'links', label: 'Interactive demo', title: 'Explore the platform yourself before reading.', items: [{ label: 'Explore the demo', href: '/demo/dsp/' }] },
 		{ type: 'chapter', number: '01', title: 'The problem' },
 		{
 			type: 'text',
@@ -138,9 +138,8 @@ export const dsp: CaseStudy = {
 		{ type: 'image', src: wfDashboard, alt: 'Daily dashboard wireframe', tone: 'light' },
 		{ type: 'image', src: wfCampaign, alt: 'Campaign dashboard wireframe', caption: 'Campaign dashboard with quick actions', tone: 'light' },
 		{ type: 'image', src: wfCreate, alt: 'Campaign creation wireframe', caption: 'Step-by-step campaign creation, with ready-made templates to start from', tone: 'light' },
-		{ type: 'links', label: 'From wireframe to working', title: 'These wireframes became the screens in the demo.', items: [{ label: 'Open the interactive demo', href: '/demo/dsp/' }] },
 
-		{ type: 'chapter', number: '07', title: 'Final design' },
+		{ type: 'chapter', number: '07', title: 'Final design', band: true },
 		{
 			type: 'text',
 			label: 'Visual direction',
@@ -150,7 +149,6 @@ export const dsp: CaseStudy = {
 				'A touch of play comes from the game artwork and colour, a nod to the early “game, not spreadsheet” idea, without getting in the way of the numbers.',
 			],
 		},
-		{ type: 'links', label: 'Interactive demo', title: 'Every screen below is clickable, with fictional data that adds up.', items: [{ label: 'Open the interactive demo', href: '/demo/dsp/' }, { label: 'Start with the overview', href: '/demo/dsp/#/overview' }] },
 		{
 			type: 'text',
 			label: 'Overview',
@@ -161,7 +159,6 @@ export const dsp: CaseStudy = {
 			],
 		},
 		{ type: 'image', src: uiOverview, alt: 'Overview dashboard with a plain-language summary, four key metrics with AI suggestions, budget utilisation, alerts, top campaigns, audience and creative performance', caption: 'Overview: a plain-language summary first, details on demand', tone: 'none' },
-		{ type: 'links', label: 'Try it', title: 'Switch the date range, ask Quest AI a question or fix the fatigue alert.', items: [{ label: 'Try the overview', href: '/demo/dsp/#/overview' }] },
 		{
 			type: 'text',
 			label: 'Campaign',
@@ -172,7 +169,6 @@ export const dsp: CaseStudy = {
 			],
 		},
 		{ type: 'image', src: uiCampaign, alt: 'Campaign dashboard with quick actions, an AI summary banner, metric cards with recommendations, creative performance, budget pacing and audience breakdown', caption: 'Campaign dashboard with quick actions and AI recommendations', tone: 'none' },
-		{ type: 'links', label: 'Try it', title: 'Change the budget, pause the campaign or apply the AI suggestion.', items: [{ label: 'Try the campaign dashboard', href: '/demo/dsp/#/campaign/glb' }, { label: 'See all campaigns', href: '/demo/dsp/#/campaigns' }] },
 		{
 			type: 'text',
 			label: 'Create',
@@ -184,7 +180,6 @@ export const dsp: CaseStudy = {
 		},
 		{ type: 'image', src: uiCreate, alt: 'Create campaign form with objective cards, audience targeting, budget and duration, inline AI hints and an estimated results panel', caption: 'Step 1 of campaign creation, with live estimates', tone: 'none' },
 		{ type: 'image', src: uiTemplates, alt: 'Template drawer listing Global Launch, Regional Boost, Retention Rescue, ROAS Maximiser and Soft Launch Test', caption: 'Templates give newcomers a proven starting point they can edit', tone: 'none' },
-		{ type: 'links', label: 'Try it', title: 'Set up a campaign from scratch or from a template, and launch it.', items: [{ label: 'Create a campaign', href: '/demo/dsp/#/create' }, { label: 'Browse templates', href: '/demo/dsp/#/templates' }] },
 
 		{ type: 'chapter', number: '08', title: 'Takeaways' },
 		{
@@ -197,6 +192,12 @@ export const dsp: CaseStudy = {
 			],
 		},
 	],
+	demo: {
+		href: '/demo/dsp/',
+		title: 'See Questline in action.',
+		body: 'Every screen in this case study is clickable. Switch date ranges, ask Quest AI a question, fix an alert or launch a campaign, all with fictional data that adds up.',
+		from: '07',
+	},
 	pdf: '/pdf/dsp.pdf',
 	next: { title: 'Plan less. Shop smarter', href: '/work/sparly' },
 };
