@@ -11,6 +11,7 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import DestinationCarousel from '../../components/case/DestinationCarousel.astro';
+import BubbleMarquee from '../../components/case/BubbleMarquee.astro';
 
 import heroImg from '../../assets/images/thumbs/partnerecosystem.webp';
 import etihadCircles from '../../assets/case/partnerecosystem/etihad-circles.webp';
@@ -127,7 +128,7 @@ const patterns = [
 							<h4>“Dream. Explore. Fly.” video carousel</h4>
 							<p>A large carousel of overlapping, 3D-style destination cards. The card in front is the biggest and plays destination video; the cards behind it hint at what comes next.</p>
 							<p>Each card carries the destination name and an arrow into the experience, so inspiration and action stay together.</p>
-							<button type="button" class="pe-motion" data-dc-toggle="dc-etihad" aria-pressed="false">
+							<button type="button" class="pe-motion" data-motion-toggle="dc-etihad" aria-pressed="false">
 								<span class="pe-motion-icon" aria-hidden="true"></span><span data-label>Pause animation</span>
 							</button>
 						</div>
@@ -153,14 +154,17 @@ const patterns = [
 							<h4>Circular destinations with a promo card</h4>
 							<p>A lighter option: a row of round destination thumbnails, like stories, with a larger promotional card below for a featured deal.</p>
 							<p>It works for people who are just browsing, and also around a booked trip, where it sits below the upcoming flight.</p>
+							<button type="button" class="pe-motion" data-motion-toggle="bm-etihad" aria-pressed="false">
+								<span class="pe-motion-icon" aria-hidden="true"></span><span data-label>Pause animation</span>
+							</button>
 						</div>
 						<div class="pe-pair">
 							<figure class="reveal">
-								<div class="phone phone-sm"><Image quality={90} src={etihadCircles} alt="Etihad home screen with a row of circular destination thumbnails and a large Bali is calling promotional card" widths={[414]} sizes={phoneSm} /></div>
+								<div class="phone phone-sm"><BubbleMarquee top="27.679%" height="11.942%" start="santorini" group="bm-etihad"><Image quality={90} src={etihadCircles} alt="Etihad home screen with a row of circular destination thumbnails, drifting slowly to the left, and a large Bali is calling promotional card" widths={[414]} sizes={phoneSm} /></BubbleMarquee></div>
 								<figcaption><strong>Browsing</strong> Destinations first, offer card below.</figcaption>
 							</figure>
 							<figure class="reveal">
-								<div class="phone phone-sm"><Image quality={90} src={etihadTrip} alt="Etihad home screen with an upcoming trip card at the top, followed by the promotional card and the circular destination row" widths={[414]} sizes={phoneSm} /></div>
+								<div class="phone phone-sm"><BubbleMarquee top="70.65%" height="9.402%" start="krabi" group="bm-etihad"><Image quality={90} src={etihadTrip} alt="Etihad home screen with an upcoming trip card at the top, followed by the promotional card and the circular destination row, drifting slowly to the left" widths={[414]} sizes={phoneSm} /></BubbleMarquee></div>
 								<figcaption><strong>With a trip booked</strong> The same pattern, placed after the upcoming flight.</figcaption>
 							</figure>
 						</div>
@@ -174,7 +178,9 @@ const patterns = [
 				<div class="pe-feature">
 					<div class="pe-feature-stage reveal">
 						<div class="phone phone-lg">
-							<Image quality={90} src={tawuniya} alt="Tawuniya app home screen with a hotel widget: Enjoy up to 50% discount on top hotels, three benefits, a Book now button and a layered stack of destination cards" widths={[414]} sizes={phone} />
+							<DestinationCarousel id="dc-tawuniya" variant="tawuniya">
+								<Image quality={90} src={tawuniya} alt="Tawuniya app home screen with a hotel widget: Enjoy up to 50% discount on top hotels, three benefits, a Book now button and a layered stack of destination cards that rotates through destinations" widths={[414]} sizes={phone} />
+							</DestinationCarousel>
 						</div>
 					</div>
 					<div class="pe-feature-copy">
@@ -186,6 +192,9 @@ const patterns = [
 							<li><span>03</span>A layered stack of destination cards that brings in the travel imagery.</li>
 							<li><span>04</span>One “Book now” action, styled in Tawuniya’s own visual language.</li>
 						</ul>
+						<button type="button" class="pe-motion pe-motion-light" data-motion-toggle="dc-tawuniya" aria-pressed="false">
+							<span class="pe-motion-icon" aria-hidden="true"></span><span data-label>Pause animation</span>
+						</button>
 					</div>
 				</div>
 			</section>
@@ -208,7 +217,7 @@ const patterns = [
 						</DestinationCarousel>
 						<figcaption>
 							<strong>Desktop</strong> Message on the left, carousel on the right.
-							<button type="button" class="pe-motion pe-motion-light" data-dc-toggle="dc-enbd" aria-pressed="false">
+							<button type="button" class="pe-motion pe-motion-light" data-motion-toggle="dc-enbd" aria-pressed="false">
 								<span class="pe-motion-icon" aria-hidden="true"></span><span data-label>Pause animation</span>
 							</button>
 						</figcaption>

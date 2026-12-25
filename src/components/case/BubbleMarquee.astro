@@ -1,0 +1,137 @@
+---
+/*
+ * BubbleMarquee — a slow, continuous leftward drift of the circular
+ * destination thumbnails, laid over the thumbnail row of a static screen.
+ *
+ * Wrap the screen <Image> with this component. The overlay is decorative
+ * (aria-hidden). A button with data-motion-toggle="<group>" pauses / plays it.
+ * Starts as soon as the row scrolls into view; paused on hover, when the tab
+ * is hidden, and never moves for prefers-reduced-motion users.
+ */
+import santorini from '../../assets/case/partnerecosystem/bubbles/santorini.webp';
+import milan from '../../assets/case/partnerecosystem/bubbles/milan.webp';
+import london from '../../assets/case/partnerecosystem/bubbles/london.webp';
+import krabi from '../../assets/case/partnerecosystem/bubbles/krabi.webp';
+import taipei from '../../assets/case/partnerecosystem/bubbles/taipei.webp';
+import algiers from '../../assets/case/partnerecosystem/bubbles/algiers.webp';
+
+interface Props {
+	/** Row position inside the screen image, as % of the image height. */
+	top: string;
+	height: string;
+	/** Which thumbnail leads, so the first frame matches the static screen. */
+	start: 'santorini' | 'krabi';
+	group: string;
+}
+
+const { top, height, start, group } = Astro.props;
+
+const a = [
+	{ name: 'Santorini', img: santorini },
+	{ name: 'Milan', img: milan },
+	{ name: 'London', img: london },
+];
+const b = [
+	{ name: 'Krabi', img: krabi },
+	{ name: 'Taipei', img: taipei },
+	{ name: 'Algiers', img: algiers },
+];
+const set = start === 'santorini' ? [...a, ...b] : [...b, ...a];
+const items = [...set, ...set]; // two copies for a seamless loop
+---
+
+<div class="bm-host">
+	<slot />
+	<div class="bm" style={`--t:${top};--h:${height}`} data-motion-group={group} aria-hidden="true">
+		<div class="bm-track">
+			{items.map((it) => (
+				<img src={it.img.src} width={it.img.width} height={it.img.height} alt="" loading="lazy" decoding="async" />
+			))}
+		</div>
+	</div>
+</div>
+
+<style>
+	.bm-host { position: relative; }
+
+	.bm {
+		position: absolute;
+		left: 0;
+		top: var(--t);
+		width: 100%;
+		height: var(--h);
+		overflow: hidden;
+		background: rgb(27 41 50);
+		container-type: inline-size;
+	}
+
+	.bm-track {
+		display: flex;
+		width: max-content;
+		animation: bm-drift 26s linear infinite;
+		animation-play-state: paused;
+	}
+
+	.bm.is-running .bm-track { animation-play-state: running; }
+
+	/* Tiles are 96 px of a 414 px screen; the row starts 8 px in. */
+	.bm-track img {
+		display: block;
+		flex: none;
+		width: 23.188cqw;
+		height: auto;
+		max-width: none;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	@keyframes bm-drift {
+		from { transform: translateX(1.932cqw); }
+		to { transform: translateX(calc(-50% + 1.932cqw)); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.bm-track { animation: none; transform: translateX(1.932cqw); }
+	}
+</style>
+
+<script>
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	document.querySelectorAll<HTMLElement>('.bm').forEach((el) => {
+		if (el.dataset.ready) return;
+		el.dataset.ready = '1';
+
+		const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(`[data-motion-toggle="${el.dataset.motionGroup}"]`));
+		let visible = false;
+		let hovering = false;
+		let paused = reduce.matches;
+
+		const sync = () => {
+			el.classList.toggle('is-running', visible && !paused && !hovering && !document.hidden);
+			buttons.forEach((btn) => {
+				btn.setAttribute('aria-pressed', String(paused));
+				const label = btn.querySelector('[data-label]');
+				if (label) label.textContent = paused ? 'Play animation' : 'Pause animation';
+				btn.classList.toggle('is-paused', paused);
+			});
+		};
+
+		new IntersectionObserver(
+			(entries) => {
+				visible = entries[0].isIntersecting;
+				sync();
+			},
+			{ threshold: 0.25 },
+		).observe(el);
+
+		const host = el.parentElement;
+		host?.addEventListener('mouseenter', () => { hovering = true; sync(); });
+		host?.addEventListener('mouseleave', () => { hovering = false; sync(); });
+		document.addEventListener('visibilitychange', sync);
+		reduce.addEventListener('change', () => { paused = reduce.matches; sync(); });
+		buttons.forEach((btn) => btn.addEventListener('click', () => { paused = !paused; sync(); }));
+
+		sync();
+	});
+</script>

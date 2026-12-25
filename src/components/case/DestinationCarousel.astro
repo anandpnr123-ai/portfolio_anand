@@ -5,10 +5,11 @@
  *
  * Usage: wrap the screen <Image> with this component. The overlay is
  * decorative (aria-hidden); the wrapped image keeps the meaningful alt text.
- * A separate button with data-dc-toggle="<id>" pauses / plays it.
+ * A button with data-motion-toggle="<group>" pauses / plays it (group defaults to id).
  *
- * Motion: advances every ~2.8s only while on screen, pauses on hover and when
- * the tab is hidden, and never moves for prefers-reduced-motion users.
+ * Motion: first move ~0.5s after it scrolls into view, then every ~2.8s; only
+ * while on screen, paused on hover and when the tab is hidden, and never moves
+ * for prefers-reduced-motion users.
  */
 import abuDhabi from '../../assets/case/partnerecosystem/cards/abu-dhabi.webp';
 import santorini from '../../assets/case/partnerecosystem/cards/santorini.webp';
@@ -22,21 +23,35 @@ type Slot = { x: number; y: number; s: number; z: number; o: number; b: number }
 
 interface Props {
 	id: string;
-	variant: 'etihad' | 'enbd';
+	variant: 'etihad' | 'enbd' | 'tawuniya';
+	group?: string;
 }
 
-const { id, variant } = Astro.props;
+const { id, variant, group = id } = Astro.props;
 
 /* Order around the ring: front, then the right side outwards, then the left side inwards. */
-const cards = [
-	{ name: 'Abu Dhabi', img: abuDhabi },
-	{ name: 'Santorini', img: santorini },
-	{ name: 'Rome', img: rome },
-	{ name: 'London', img: london },
-	{ name: 'Maldives', img: maldives },
-	{ name: 'Venice', img: venice },
-	{ name: 'Istanbul', img: istanbul },
-];
+const ring = {
+	default: [
+		{ name: 'Abu Dhabi', img: abuDhabi },
+		{ name: 'Santorini', img: santorini },
+		{ name: 'Rome', img: rome },
+		{ name: 'London', img: london },
+		{ name: 'Maldives', img: maldives },
+		{ name: 'Venice', img: venice },
+		{ name: 'Istanbul', img: istanbul },
+	],
+	tawuniya: [
+		{ name: 'Maldives', img: maldives },
+		{ name: 'Santorini', img: santorini },
+		{ name: 'Rome', img: rome },
+		{ name: 'London', img: london },
+		{ name: 'Abu Dhabi', img: abuDhabi },
+		{ name: 'Venice', img: venice },
+		{ name: 'Istanbul', img: istanbul },
+	],
+};
+const cards = variant === 'tawuniya' ? ring.tawuniya : ring.default;
+const chevron = variant !== 'tawuniya';
 
 /*
  * Slot positions measured from the Figma components.
@@ -44,6 +59,23 @@ const cards = [
  * s: scale. Index 3 (far right) and 4 (far left) are where cards wrap around.
  */
 const layouts: Record<Props['variant'], { box: Record<string, string>; slots: Slot[] }> = {
+	tawuniya: {
+		// Layered card stack inside the 414 × 896 Tawuniya home screen
+		box: {
+			'--l': '49.517%', '--t': '57.088%', '--w': '45.894%', '--h': '21.094%', '--fx': '19.09%', '--fw': '60.526%',
+			'--bg': 'linear-gradient(90deg, rgb(241 240 252) 0%, rgb(248 247 253) 50%, rgb(254 254 254) 100%)',
+			'--cr': '8.7cqw', '--lf': '8.7cqw', '--lp': '7cqw', '--shadow': 'rgba(40, 30, 90, 0.28)',
+		},
+		slots: [
+			{ x: 0, y: 0, s: 1, z: 7, o: 1, b: 1 },
+			{ x: 0.502, y: 0.1513, s: 0.661, z: 6, o: 1, b: 0.94 },
+			{ x: 0.7616, y: 0.2803, s: 0.518, z: 5, o: 1, b: 0.88 },
+			{ x: 0.9, y: 0.33, s: 0.45, z: 4, o: 0, b: 0.85 },
+			{ x: -0.35, y: 0.33, s: 0.45, z: 4, o: 0, b: 0.85 },
+			{ x: -0.2776, y: 0.2908, s: 0.518, z: 5, o: 1, b: 0.88 },
+			{ x: -0.1589, y: 0.1513, s: 0.661, z: 6, o: 1, b: 0.94 },
+		],
+	},
 	etihad: {
 		// Carousel area inside the 414 × 1522 Etihad home screen
 		box: { '--l': '0%', '--t': '43.607%', '--w': '100%', '--h': '17.217%', '--fx': '27.524%', '--fw': '44.952%', '--bg': 'rgb(27 41 50)' },
@@ -80,14 +112,14 @@ const slotStyle = (s: Slot) =>
 
 <div class="dc-host">
 	<slot />
-	<div class:list={['dc', `dc-${variant}`]} id={id} style={boxStyle} data-slots={JSON.stringify(slots)} data-jump="4" aria-hidden="true">
+	<div class:list={['dc', `dc-${variant}`]} id={id} style={boxStyle} data-motion-group={group} data-slots={JSON.stringify(slots)} data-jump="4" aria-hidden="true">
 		{cards.map((c, i) => (
 			<div class:list={['dc-card', i === 0 && 'is-front']} data-off={i} style={slotStyle(slots[i])}>
 				<div class="dc-inner">
 					<img src={c.img.src} width={c.img.width} height={c.img.height} alt="" loading="lazy" decoding="async" />
 					<span class="dc-label">
 						{c.name}
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						{chevron && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>}
 					</span>
 				</div>
 			</div>
@@ -111,7 +143,8 @@ const slotStyle = (s: Slot) =>
 		pointer-events: auto;
 	}
 
-	.dc-enbd {
+	.dc-enbd,
+	.dc-tawuniya {
 		-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
 		mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
 	}
@@ -141,8 +174,8 @@ const slotStyle = (s: Slot) =>
 		width: 100%;
 		height: 100%;
 		overflow: hidden;
-		border-radius: 5cqw;
-		box-shadow: 0 6cqw 12cqw -6cqw rgba(0, 0, 0, 0.6);
+		border-radius: var(--cr, 5cqw);
+		box-shadow: 0 6cqw 12cqw -6cqw var(--shadow, rgba(0, 0, 0, 0.6));
 	}
 
 	/* Beat the page's figure/phone image rules */
@@ -167,14 +200,14 @@ const slotStyle = (s: Slot) =>
 
 	.dc-label {
 		position: absolute;
-		left: 8.6cqw;
+		left: var(--lp, 8.6cqw);
 		right: 6cqw;
-		bottom: 8.6cqw;
+		bottom: var(--lp, 8.6cqw);
 		z-index: 1;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		font-size: 8.2cqw;
+		font-size: var(--lf, 8.2cqw);
 		font-weight: 600;
 		line-height: 1;
 		color: #fff;
@@ -216,10 +249,11 @@ const slotStyle = (s: Slot) =>
 		const jump = Number(el.dataset.jump);
 		const cards = Array.from(el.querySelectorAll<HTMLElement>('.dc-card'));
 		const n = cards.length;
-		const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(`[data-dc-toggle="${el.id}"]`));
+		const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(`[data-motion-toggle="${el.dataset.motionGroup}"]`));
 
 		let active = 0;
 		let timer: number | undefined;
+		let kick: number | undefined;
 		let visible = false;
 		let hovering = false;
 		let paused = reduce.matches;
@@ -252,18 +286,26 @@ const slotStyle = (s: Slot) =>
 			});
 		};
 
+		const step = () => {
+			active = (active + 1) % n;
+			render();
+		};
+
 		const stop = () => {
+			if (kick) window.clearTimeout(kick);
 			if (timer) window.clearInterval(timer);
-			timer = undefined;
+			kick = timer = undefined;
 		};
 
 		const sync = () => {
 			const run = visible && !paused && !hovering && !document.hidden;
-			if (run && !timer) {
-				timer = window.setInterval(() => {
-					active = (active + 1) % n;
-					render();
-				}, 2800);
+			if (run && !timer && !kick) {
+				// First move almost straight away, so people scrolling past see it.
+				kick = window.setTimeout(() => {
+					kick = undefined;
+					step();
+					timer = window.setInterval(step, 2800);
+				}, 500);
 			} else if (!run) {
 				stop();
 			}
@@ -280,7 +322,7 @@ const slotStyle = (s: Slot) =>
 				visible = entries[0].isIntersecting;
 				sync();
 			},
-			{ threshold: 0.35 },
+			{ threshold: 0.25 },
 		).observe(el);
 
 		const host = el.parentElement;
