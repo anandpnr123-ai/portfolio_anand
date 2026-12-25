@@ -93,7 +93,7 @@ export const projects: Project[] = [
 		variant: 'mobile',
 		href: '/work/videodiscovery',
 		image: videodiscoveryImage,
-		alt: 'A phone looping through the three hotel result views: video-led Top picks, List and Map',
+		alt: 'A results widget looping through its three tabs: video-led Top picks, List and Map',
 		imageClass: 'project-preview-image',
 		live: 'videodiscovery',
 	},
