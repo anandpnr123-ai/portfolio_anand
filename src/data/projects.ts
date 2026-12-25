@@ -23,12 +23,49 @@ export type Project = {
 	image: ImageMetadata;
 	alt: string;
 	imageClass: string;
+	/** Shown in the smaller "Earlier work" section on the Work page. */
+	earlier?: boolean;
 };
 
 export const workPageSize = 50;
 
 export const projects: Project[] = [
-
+	{
+		name: '',
+		title: 'Their app. Our travel',
+		description:
+			'Designing travel discovery entry points inside partner platforms.',
+		background: 'card2',
+		variant: 'mobile',
+		href: '/work/partnerecosystem',
+		image: partnerecosystemImage,
+		alt: 'Three phone screens: travel discovery widgets inside the Etihad, Tawuniya and Emirates NBD apps and websites',
+		imageClass: 'project-preview-image',
+	},
+	{
+		name: '',
+		title: 'One foundation. Many brands',
+		description:
+			'A white-label design system for multiple client brands.',
+		background: 'card6',
+		variant: 'board',
+		href: '/work/designsystem',
+		image: designsystemImage,
+		alt: 'One room card component shown in three brand modes, each with its own colour and corner radius tokens',
+		imageClass: 'project-preview-image',
+	},
+	{
+		name: '',
+		title: 'Design first. Code next',
+		description:
+			'Bringing AI-generated frontend into the design-to-development handoff.',
+		background: 'card2',
+		variant: 'desktop',
+		href: '/work/designtocode',
+		image: designtocodeImage,
+		alt: 'A booking screen as a design frame, the same screen as a generated frontend in a browser, and on a phone',
+		imageClass: 'project-preview-image',
+	},
 	{
 		name: '',
 		title: 'Less work. Better campaign',
@@ -79,42 +116,6 @@ export const projects: Project[] = [
 	},
 	{
 		name: '',
-		title: 'One foundation. Many brands',
-		description:
-			'A white-label design system for multiple client brands.',
-		background: 'card6',
-		variant: 'board',
-		href: '/work/designsystem',
-		image: designsystemImage,
-		alt: 'One room card component shown in three brand modes, each with its own colour and corner radius tokens',
-		imageClass: 'project-preview-image',
-	},
-	{
-		name: '',
-		title: 'Their app. Our travel',
-		description:
-			'Designing travel discovery entry points inside partner platforms.',
-		background: 'card2',
-		variant: 'mobile',
-		href: '/work/partnerecosystem',
-		image: partnerecosystemImage,
-		alt: 'Three phone screens: travel discovery widgets inside the Etihad, Tawuniya and Emirates NBD apps and websites',
-		imageClass: 'project-preview-image',
-	},
-	{
-		name: '',
-		title: 'Design first. Code next',
-		description:
-			'Bringing AI-generated frontend into the design-to-development handoff.',
-		background: 'card2',
-		variant: 'desktop',
-		href: '/work/designtocode',
-		image: designtocodeImage,
-		alt: 'A booking screen as a design frame, the same screen as a generated frontend in a browser, and on a phone',
-		imageClass: 'project-preview-image',
-	},
-	{
-		name: '',
 		title: 'Plan less. Shop smarter',
 		description:
 			'Making grocery shopping smarter and cheaper.',
@@ -123,18 +124,6 @@ export const projects: Project[] = [
 		href: '/work/sparly',
 		image: sparlyimage,
 		alt: 'Sparly grocery shopping app on a phone',
-		imageClass: 'project-preview-image',
-	},
-	{
-		name: '',
-		title: 'Find the treasure',
-		description:
-			'A playful treasure-hunting game adventure.',
-		background: 'card4',
-		variant: 'mobile',
-		href: '/work/villagetreasure',
-		image: nestaraImage,
-		alt: 'Village Treasure game shown on a phone in landscape',
 		imageClass: 'project-preview-image',
 	},
 	{
@@ -148,6 +137,20 @@ export const projects: Project[] = [
 		image: pockeyImage,
 		alt: 'Pockey kids money app screens',
 		imageClass: 'project-preview-image',
+		earlier: true,
+	},
+	{
+		name: '',
+		title: 'Find the treasure',
+		description:
+			'A playful treasure-hunting game adventure.',
+		background: 'card4',
+		variant: 'mobile',
+		href: '/work/villagetreasure',
+		image: nestaraImage,
+		alt: 'Village Treasure game shown on a phone in landscape',
+		imageClass: 'project-preview-image',
+		earlier: true,
 	},
 	{
 		name: '',
@@ -160,6 +163,7 @@ export const projects: Project[] = [
 		image: passImage,
 		alt: 'Digital travel pass screens in a mobile app',
 		imageClass: 'project-preview-image',
+		earlier: true,
 	},
 	{
 		name: '',
@@ -172,5 +176,6 @@ export const projects: Project[] = [
 		image: livlytImage,
 		alt: 'Livlyt video streaming app screens',
 		imageClass: 'project-preview-image',
+		earlier: true,
 	},
 ];

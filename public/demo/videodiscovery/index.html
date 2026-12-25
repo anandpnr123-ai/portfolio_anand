@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Video-led hotel discovery · Interactive demo</title>
+<meta name="description" content="Interactive demo of a video-led hotel discovery concept designed by Anand: a Top picks view in search results and an Inspiration-first video feed, on a white-label booking platform.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef0f4">
+<link rel="icon" href="/favicon1.svg" type="image/svg+xml">
+<link rel="preload" href="dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="backlink" href="/work/videodiscovery"><span aria-hidden="true">←</span> Case study</a>
+  <label class="flowsel"><span class="sr">Choose a flow</span><select id="flowsel"></select></label>
+</header>
+<div class="stage">
+  <aside class="left" aria-label="About this demo">
+    <a class="backlink" href="/work/videodiscovery"><span aria-hidden="true">←</span> Back to case study</a>
+    <h1>Video-led hotel discovery</h1>
+    <p class="lead">Tap through the phone, or jump to a flow. Every screen here comes from the case study.</p>
+    <ol id="flows"></ol>
+    <p class="fine">Screens restyled for this portfolio. Photos stand in for hotel videos. Hotel names are fictional.</p>
+  </aside>
+  <main class="fit" id="fit"><div class="phone A" id="phone">
+    <div id="app" tabindex="-1" aria-label="Hotel booking site, mobile"></div>
+    <div id="ovl"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <span class="island" aria-hidden="true"></span>
+  </div></main>
+  <aside class="right" aria-label="Demo guide">
+    <div class="card" aria-live="polite"><p class="eyebrow">What to notice</p><h2 id="nt"></h2><p id="nb"></p></div>
+    <div class="card"><p class="eyebrow">Partner brand</p><p class="small">The same components, re-skinned for a second partner.</p>
+      <div class="seg" role="group" aria-label="Partner brand"><button type="button" data-brand="A" aria-pressed="true">Brand A</button><button type="button" data-brand="B" aria-pressed="false">Brand B</button></div></div>
+  </aside>
+</div>
+<noscript><p style="padding:40px;font-family:sans-serif">This interactive demo needs JavaScript. <a href="/work/videodiscovery">Back to the case study</a>.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
