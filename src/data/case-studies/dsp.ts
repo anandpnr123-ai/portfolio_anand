@@ -22,7 +22,7 @@ export const dsp: CaseStudy = {
 	title: 'An AI-driven ad platform for indie mobile game developers.',
 	summary:
 		'A self-serve DSP (demand-side platform) concept that lets indie developers and small marketers launch and optimise ad campaigns without getting lost in jargon and raw data.',
-	heroImage: { src: hero, alt: 'Campaign dashboard with an AI insight card' },
+	heroImage: { src: hero, alt: 'Questline dashboard widgets for installs, budget, ROAS and retention' },
 	heroTone: '#e5eaf1',
 	facts: [
 		{ label: 'Role', value: 'UX/UI Designer' },

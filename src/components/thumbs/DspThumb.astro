@@ -1,0 +1,145 @@
+---
+/*
+ * Live thumbnail for the AI-driven DSP case study.
+ * Four dashboard widgets from the Questline concept stay on screen; each one
+ * changes in place (range toggle, counting numbers, reshaping charts, donut
+ * re-splitting by app or campaign), one after another, in a ~10s loop.
+ * Motion only runs while the card is on screen and never for reduced-motion
+ * users (they see the first state).
+ */
+interface Props {
+	alt: string;
+}
+const { alt } = Astro.props;
+---
+<div class="dt-tmb" id="tmb" role="img" aria-label={alt} data-dsp-thumb><div aria-hidden="true">
+  <div class="dt-cl" style="left:calc(-80 * var(--u));top:calc(-60 * var(--u));width:calc(360 * var(--u));height:calc(220 * var(--u));background:#ffffffcc"></div>
+  <div class="dt-cl" style="right:calc(-60 * var(--u));top:calc(40 * var(--u));width:calc(300 * var(--u));height:calc(200 * var(--u));background:#ffffffaa"></div>
+  <div class="dt-cl" style="left:calc(-40 * var(--u));bottom:calc(-60 * var(--u));width:calc(380 * var(--u));height:calc(220 * var(--u));background:#ffffffd0"></div>
+  <div class="dt-cl" style="right:calc(-100 * var(--u));bottom:calc(-80 * var(--u));width:calc(420 * var(--u));height:calc(260 * var(--u));background:#FBE3D3aa"></div>
+  <div class="dt-cl" style="left:calc(300 * var(--u));top:calc(-120 * var(--u));width:calc(260 * var(--u));height:calc(180 * var(--u));background:#CFE0F2"></div>
+  <div class="dt-grid">
+    <div class="dt-card"><div class="dt-hd"><i style="background:#14B8D4"></i>Installs<div class="dt-seg" id="seg1"><b></b><span>7D</span><span>30D</span><span>90D</span></div></div>
+      <div class="dt-v"><span id="v1">3,375</span><span class="dt-pill dt-up" id="p1"></span></div>
+      <div class="dt-chart"><svg style="width:calc(328 * var(--u));height:calc(104 * var(--u))" id="c1" viewBox="0 0 328 104"><defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#14B8D4" stop-opacity=".22"/><stop offset="1" stop-color="#14B8D4" stop-opacity="0"/></linearGradient></defs><path fill="url(#g1)"/><path fill="none" stroke="#14B8D4" stroke-width="2.4" stroke-linecap="round"/><circle r="4.5" fill="#fff" stroke="#14B8D4" stroke-width="2.4"/></svg></div>
+    </div>
+    <div class="dt-card" style="grid-row:span 2;display:flex;flex-direction:column"><div class="dt-hd"><i style="background:#5B4BFF"></i>Budget<div class="dt-seg" id="seg2"><b></b><span>App</span><span>Campaign</span></div></div>
+      <div class="dt-dwrap"><svg style="width:calc(156 * var(--u));height:calc(156 * var(--u))" id="dn" viewBox="0 0 156 156"></svg><div class="dt-dc"><div><b id="v2">$3,080</b><small>of $4,000</small></div></div></div>
+      <div class="dt-leg" id="leg"></div>
+      <div style="margin:auto 0 0;border-top:calc(1 * var(--u)) solid #F0F1F5;padding-top:calc(14 * var(--u));font-size:calc(12 * var(--u));color:#8A8FA6;display:flex;justify-content:space-between">Forecast<b style="color:#141625;font-weight:600" id="v5">$3,829</b></div>
+      <div style="margin-top:calc(10 * var(--u));height:calc(6 * var(--u));border-radius:calc(6 * var(--u));background:#F0F1F5;overflow:hidden"><span id="bar5" style="display:block;height:100%;border-radius:calc(6 * var(--u));background:linear-gradient(90deg,#7B6DFF,#5B4BFF)"></span></div>
+    </div>
+    <div class="dt-card" style="display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0">
+      <div style="padding:calc(18 * var(--u)) calc(22 * var(--u));position:relative;border-right:calc(1 * var(--u)) solid #F0F1F5"><div class="dt-hd"><i style="background:#F0508C"></i>ROAS</div><div class="dt-v dt-sm"><span id="v3">1.8x</span></div><div class="dt-bars" id="bars" style="right:calc(18 * var(--u));bottom:calc(18 * var(--u))"></div></div>
+      <div style="padding:calc(18 * var(--u)) calc(22 * var(--u));position:relative"><div class="dt-hd"><i style="background:#9B6BFF"></i>Retention</div><div class="dt-v dt-sm"><span id="v4">10.2%</span></div><svg class="dt-spark" id="c4" viewBox="0 0 92 46" style="width:calc(92 * var(--u));height:calc(46 * var(--u));right:calc(18 * var(--u));bottom:calc(18 * var(--u))"><path fill="none" stroke="#9B6BFF" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    </div>
+  </div>
+</div></div>
+<style is:global>
+.dt-tmb{--u:calc(100cqw / 800);position:absolute;inset:0;container-type:inline-size;overflow:hidden;font-family:"Manrope Variable","Manrope",Inter,system-ui,sans-serif;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;background:linear-gradient(170deg,#D4E5F5 0%,#E4EEF7 48%,#F6E9DF 100%)}
+.dt-cl{position:absolute;border-radius:50%;filter:blur(calc(38 * var(--u)))}
+.dt-grid{position:absolute;left:50%;top:50%;width:calc(620 * var(--u));margin-left:calc(-310 * var(--u));margin-top:calc(-196 * var(--u));display:grid;grid-template-columns:calc(372 * var(--u)) calc(232 * var(--u));grid-template-rows:calc(236 * var(--u)) calc(140 * var(--u));gap:calc(16 * var(--u))}
+.dt-card{position:relative;background:#fff;border-radius:calc(20 * var(--u));box-shadow:0 calc(24 * var(--u)) calc(56 * var(--u)) rgba(40,70,110,.14),0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(40,70,110,.06);padding:calc(20 * var(--u)) calc(22 * var(--u));box-sizing:border-box;overflow:hidden}
+.dt-hd{display:flex;align-items:center;gap:calc(8 * var(--u));font-size:calc(13 * var(--u));font-weight:500;color:#4A4F66;height:calc(22 * var(--u))}
+.dt-hd i{width:calc(9 * var(--u));height:calc(9 * var(--u));border-radius:calc(3 * var(--u));display:inline-block}
+.dt-seg{margin-left:auto;position:relative;display:flex;background:#F4F5F9;border-radius:calc(9 * var(--u));padding:calc(3 * var(--u));font-size:calc(11.5 * var(--u));font-weight:600}
+.dt-seg span{position:relative;z-index:1;padding:calc(3 * var(--u)) calc(9 * var(--u));color:#8A8FA6;white-space:nowrap;transition:none}
+.dt-seg b{position:absolute;top:calc(3 * var(--u));bottom:calc(3 * var(--u));left:0;background:#fff;border-radius:calc(7 * var(--u));box-shadow:0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(20,22,37,.1)}
+.dt-v{font-size:calc(34 * var(--u));font-weight:700;letter-spacing:-.03em;color:#141625;line-height:1;margin-top:calc(12 * var(--u));display:flex;align-items:center;gap:calc(10 * var(--u));white-space:nowrap}
+.dt-v.dt-sm{font-size:calc(26 * var(--u));margin-top:calc(10 * var(--u))}
+.dt-pill{font-size:calc(11.5 * var(--u));font-weight:600;padding:calc(3 * var(--u)) calc(7 * var(--u));border-radius:calc(7 * var(--u));letter-spacing:0;position:relative;display:inline-block;overflow:hidden;height:calc(15 * var(--u));min-width:calc(56 * var(--u));text-align:center}
+.dt-pill span{position:absolute;left:0;right:0;top:calc(3 * var(--u));white-space:nowrap}
+.dt-up{color:#14A06B;background:#E6F6EF}
+.dt-chart{position:absolute;left:calc(22 * var(--u));right:calc(22 * var(--u));bottom:calc(18 * var(--u))}
+.dt-chart svg{display:block;overflow:visible}
+.dt-ax{display:flex;justify-content:space-between;font-size:calc(10.5 * var(--u));color:#B4B8C9;margin-top:calc(6 * var(--u))}
+.dt-dwrap{position:relative;width:calc(156 * var(--u));height:calc(156 * var(--u));margin:calc(26 * var(--u)) auto 0}
+.dt-dc{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.dt-dc b{font-size:calc(23 * var(--u));font-weight:700;letter-spacing:-.02em;color:#141625;display:block}
+.dt-dc small{font-size:calc(10.5 * var(--u));color:#8A8FA6}
+.dt-leg{display:flex;justify-content:center;gap:calc(10 * var(--u));margin-top:calc(20 * var(--u));font-size:calc(11 * var(--u));color:#4A4F66}
+.dt-leg i{display:inline-block;width:calc(8 * var(--u));height:calc(8 * var(--u));border-radius:calc(3 * var(--u));margin-right:calc(5 * var(--u));vertical-align:0}
+.dt-bars{position:absolute;right:calc(22 * var(--u));bottom:calc(22 * var(--u));display:flex;align-items:flex-end;gap:calc(6 * var(--u));height:calc(56 * var(--u))}
+.dt-bars i{width:calc(12 * var(--u));border-radius:calc(4 * var(--u)) calc(4 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u));background:#F0508C;display:block}
+.dt-bars i:last-child{background:#F0508C}
+.dt-spark{position:absolute;right:calc(22 * var(--u));bottom:calc(22 * var(--u))}
+
+</style>
+<script>
+(() => {
+
+// three states, cycled; each widget changes a moment after the previous one
+const ST = [
+  {seg1:0, inst:3375,  p1:'↑ 4.2%',  c1:[48,52,50,57,55,61,64,60,66,70,68,74], seg2:0, d:[[1553,'#5B4BFF'],[878,'#14B8D4'],[649,'#F08A3C'],[0,'#F0508C'],[0,'#9B6BFF']], spent:3080, fc:3829, roas:1.8, bars:[40,52,46,60,55,68,72], ret:10.2, c4:[42,38,50,46,58,54,64]},
+  {seg1:1, inst:12854, p1:'↑ 17.3%', c1:[30,36,34,42,47,45,54,60,58,68,75,84], seg2:1, d:[[523,'#5B4BFF'],[495,'#14B8D4'],[432,'#F08A3C'],[356,'#F0508C'],[326,'#9B6BFF']], spent:3080, fc:3829, roas:2.1, bars:[46,58,55,66,72,78,88], ret:15.0, c4:[30,40,48,44,62,70,84]},
+  {seg1:2, inst:36210, p1:'↑ 28.6%', c1:[20,26,31,30,38,44,49,47,58,64,72,80], seg2:0, d:[[1553,'#5B4BFF'],[878,'#14B8D4'],[649,'#F08A3C'],[0,'#F0508C'],[0,'#9B6BFF']], spent:3080, fc:3829, roas:1.6, bars:[62,54,58,48,52,44,50], ret:12.4, c4:[66,56,62,48,56,44,52]},
+];
+// make the budget state vary a little too
+ST[1].spent=3080; ST[2].spent=3080;
+const HOLD=2400, TR=900, STEP=HOLD+TR, T=STEP*ST.length, STAG=[0,220,380,520];
+const ROOT=document.querySelector('[data-dsp-thumb]'); if(!ROOT) return;
+const $=id=>ROOT.querySelector('#'+id);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, lerp=(a,b,p)=>a+(b-a)*p;
+function smooth(pts){let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`;}return d;}
+const pts=(d,w,h,pad=5)=>d.map((v,i)=>[pad+i*(w-2*pad)/(d.length-1), pad+(h-2*pad)*(1-v/100)]);
+// static bits
+const seg1=$('seg1'), seg2=$('seg2');
+const segPos = seg => [...seg.querySelectorAll('span')].map(s=>[s.offsetLeft, s.offsetWidth]);
+let sp1, sp2;
+$('bars').innerHTML = '<i></i>'.repeat(7);
+const barEls=[...$('bars').children];
+const R=66, TH=16, C=2*Math.PI*R;
+$('dn').innerHTML = `<circle cx="78" cy="78" r="${R}" fill="none" stroke="#EEF0F5" stroke-width="${TH}"/>` + ST[1].d.map(x=>`<circle cx="78" cy="78" r="${R}" fill="none" stroke="${x[1]}" stroke-width="${TH}" transform="rotate(-90 78 78)"/>`).join('');
+const segs=[...$('dn').querySelectorAll('circle')].slice(1);
+const LEG=[[['#5B4BFF','Fruit'],['#14B8D4','Star'],['#F08A3C','Tile']],[['#5B4BFF','SEA'],['#14B8D4','N. Am'],['#F08A3C','EU'],['#F0508C','Brazil']]];
+const p1=$('p1'); p1.innerHTML = ST.map((s,i)=>`<span data-i="${i}">${s.p1}</span>`).join('');
+const p1s=[...p1.children];
+const leg=$('leg'); leg.style.position='relative'; leg.style.height='14px';
+leg.innerHTML = LEG.map((L,i)=>`<div data-i="${i}" style="position:absolute;left:0;right:0;display:flex;justify-content:center;gap:10px">${L.map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`).join('');
+const legs=[...leg.children];
+const fmt={inst:v=>Math.round(v).toLocaleString('en-US'), spent:v=>'$'+Math.round(v).toLocaleString('en-US'), roas:v=>v.toFixed(1)+'x', ret:v=>v.toFixed(1)+'%'};
+function prog(t, k){ // for widget k: [from state, to state, progress]
+  const tt = ((t - STAG[k]) % T + T) % T; const i = Math.floor(tt/STEP), local = tt - i*STEP;
+  return [ST[i], ST[(i+1)%ST.length], local<HOLD?0:ease((local-HOLD)/TR), i];
+}
+function slideSet(els, i, p){ els.forEach(e=>{ const j=+e.dataset.i; let o=0,y=0; if(j===i){o=1-clamp(p*2); y=-10*p;} else if(j===(i+1)%els.length){const q=clamp((p-.4)/.6); o=q; y=10*(1-q);} e.style.opacity=o; e.style.transform=`translateY(${y}px)`; }); }
+function render(t){
+  t=((t%T)+T)%T;
+  if(!sp1){ sp1=segPos(seg1); sp2=segPos(seg2); }
+  // 1) installs card
+  { const [a,b,p,i]=prog(t,0);
+    const x=lerp(sp1[a.seg1][0],sp1[b.seg1][0],p), w=lerp(sp1[a.seg1][1],sp1[b.seg1][1],p);
+    const hl=seg1.querySelector('b'); hl.style.left=x+'px'; hl.style.width=w+'px';
+    [...seg1.querySelectorAll('span')].forEach((s,j)=>s.style.color = j===(p<.5?a.seg1:b.seg1)?'#141625':'#8A8FA6');
+    $('v1').textContent=fmt.inst(lerp(a.inst,b.inst,p));
+    slideSet(p1s, i, p);
+    const P=pts(a.c1,328,104).map((q,k)=>[q[0], lerp(q[1], pts(b.c1,328,104)[k][1], p)]);
+    const d=smooth(P), ps=$('c1').querySelectorAll('path'); ps[1].setAttribute('d',d); ps[0].setAttribute('d',`${d} L${P.at(-1)[0]},104 L${P[0][0]},104 Z`);
+    const c=$('c1').querySelector('circle'); c.setAttribute('cx',P.at(-1)[0]); c.setAttribute('cy',P.at(-1)[1]); }
+  // 2) budget donut
+  { const [a,b,p,i]=prog(t,1);
+    const x=lerp(sp2[a.seg2][0],sp2[b.seg2][0],p), w=lerp(sp2[a.seg2][1],sp2[b.seg2][1],p);
+    const hl=seg2.querySelector('b'); hl.style.left=x+'px'; hl.style.width=w+'px';
+    [...seg2.querySelectorAll('span')].forEach((s,j)=>s.style.color = j===(p<.5?a.seg2:b.seg2)?'#141625':'#8A8FA6');
+    let off=0; segs.forEach((s,j)=>{ const L=C*lerp(a.d[j][0],b.d[j][0],p)/4000; s.setAttribute('stroke-dasharray',`${Math.max(L-(L>0.5?2:0),0)} ${C}`); s.setAttribute('stroke-dashoffset',-off); off+=L; });
+    $('v2').textContent=fmt.spent(lerp(a.spent,b.spent,p));
+    // legend: which legend for state
+    const li = s=>s.seg2; legs.forEach(e=>{ const j=+e.dataset.i; const from=li(a), to=li(b); let o=0,y=0; if(from===to){o=j===from?1:0;} else { if(j===from){o=1-clamp(p*2); y=-8*p;} if(j===to){const q=clamp((p-.4)/.6); o=q; y=8*(1-q);} } e.style.opacity=o; e.style.transform=`translateY(${y}px)`; });
+    $('v5').textContent='$'+Math.round(lerp(a.fc,b.fc,p)).toLocaleString('en-US'); $('bar5').style.width=(lerp(a.spent,b.spent,p)/4000*100)+'%'; }
+  // 3) ROAS bars
+  { const [a,b,p]=prog(t,2); $('v3').textContent=fmt.roas(lerp(a.roas,b.roas,p)); barEls.forEach((e,k)=>{ e.style.height=`calc(${(lerp(a.bars[k],b.bars[k],p)*0.56).toFixed(2)} * var(--u))`; e.style.opacity = k===6?1:.35+k*0.08; }); }
+  // 4) retention sparkline
+  { const [a,b,p]=prog(t,3); $('v4').textContent=fmt.ret(lerp(a.ret,b.ret,p)); const P=pts(a.c4,92,46,3).map((q,k)=>[q[0], lerp(q[1], pts(b.c4,92,46,3)[k][1], p)]); $('c4').querySelector('path').setAttribute('d', smooth(P)); }
+}
+new ResizeObserver(()=>{ sp1=sp2=null; render(last); }).observe(ROOT);
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+const OFF=600; let last=OFF, raf=0, t0=0, playing=false;
+const tick=n=>{ last=n-t0; render(last); raf=requestAnimationFrame(tick); };
+const play=()=>{ if(playing||reduce.matches) return; playing=true; t0=performance.now()-last; raf=requestAnimationFrame(tick); };
+const pause=()=>{ playing=false; cancelAnimationFrame(raf); };
+document.fonts.ready.then(()=>{ sp1=sp2=null; render(last);
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play():pause()),{threshold:0.25}).observe(ROOT); });
+reduce.addEventListener('change',()=>{ if(reduce.matches){ pause(); last=OFF; render(last); } });
+render(last);
+})();
+</script>

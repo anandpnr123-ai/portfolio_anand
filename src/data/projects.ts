@@ -26,7 +26,7 @@ export type Project = {
 	/** Shown in the smaller "Earlier work" section on the Work page. */
 	earlier?: boolean;
 	/** Use a live, animated thumbnail instead of the static image. */
-	live?: 'partnerecosystem' | 'designsystem' | 'designtocode';
+	live?: 'partnerecosystem' | 'designsystem' | 'designtocode' | 'dsp';
 };
 
 export const workPageSize = 50;
@@ -78,9 +78,10 @@ export const projects: Project[] = [
 			'Simplifying gaming campaign management with AI.',
 		background: 'card2',
 		variant: 'split',
+		live: 'dsp',
 		href: '/work/dsp',
 		image: bcombsImage,
-		alt: 'Campaign management dashboard with an AI insight card',
+		alt: 'Questline dashboard widgets for installs, budget, ROAS and retention, changing as the date range and budget view switch',
 		imageClass: 'project-preview-image',
 	},
 	{
