@@ -1,7 +1,7 @@
 ---
 /*
  * Live thumbnail for the Partner ecosystem case study:
- * just the 3D destination carousel, centred on a soft gradient.
+ * the 3D destination carousel on a frosted white panel, over a soft gradient.
  * Runs only while the card is on screen; still for reduced-motion users.
  */
 import DestinationCarousel from '../case/DestinationCarousel.astro';
@@ -14,6 +14,7 @@ const { alt } = Astro.props;
 ---
 
 <div class="pt" role="img" aria-label={alt}>
+	<div class="pt-panel" aria-hidden="true"></div>
 	<div class="pt-stage" aria-hidden="true">
 		<DestinationCarousel id="thumb-pe" variant="solo" delay={500} hoverPause={false}>
 			<div class="pt-size"></div>
@@ -25,6 +26,7 @@ const { alt } = Astro.props;
 	.pt {
 		position: absolute;
 		inset: 0;
+		container-type: inline-size;
 		background:
 			radial-gradient(ellipse 55% 50% at 50% 46%, rgba(255, 255, 255, 0.5), transparent 70%),
 			radial-gradient(ellipse 60% 55% at 8% 6%, rgba(206, 190, 250, 0.55), transparent 70%),
@@ -32,11 +34,29 @@ const { alt } = Astro.props;
 			linear-gradient(125deg, rgb(236 229 253) 0%, rgb(230 235 251) 50%, rgb(222 238 248) 100%);
 	}
 
+	/* Frosted white panel behind the carousel */
+	.pt-panel {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 84%;
+		height: 76%;
+		transform: translate(-50%, -50%);
+		border-radius: 4.2cqw;
+		background: rgba(255, 255, 255, 0.55);
+		-webkit-backdrop-filter: blur(14px);
+		backdrop-filter: blur(14px);
+		border: 1px solid rgba(255, 255, 255, 0.8);
+		box-shadow:
+			0 3.2cqw 6cqw -1.5cqw rgba(40, 44, 90, 0.18),
+			0 0.6cqw 1.4cqw rgba(40, 44, 90, 0.06);
+	}
+
 	.pt-stage {
 		position: absolute;
 		left: 50%;
 		top: 52%;
-		width: 80%;
+		width: 74%;
 		transform: translate(-50%, -50%);
 	}
 

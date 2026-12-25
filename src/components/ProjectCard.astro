@@ -5,6 +5,7 @@ import PartnerEcosystemThumb from './thumbs/PartnerEcosystemThumb.astro';
 import DesignSystemThumb from './thumbs/DesignSystemThumb.astro';
 import DesignToCodeThumb from './thumbs/DesignToCodeThumb.astro';
 import DspThumb from './thumbs/DspThumb.astro';
+import VideoDiscoveryThumb from './thumbs/VideoDiscoveryThumb.astro';
 
 interface Props {
 	project: Project;
@@ -30,6 +31,8 @@ const isPdf = project.href.endsWith('.pdf');
 			<div class="pcard-live"><DesignToCodeThumb alt={project.alt} /></div>
 		) : project.live === 'dsp' ? (
 			<div class="pcard-live"><DspThumb alt={project.alt} /></div>
+		) : project.live === 'videodiscovery' ? (
+			<div class="pcard-live"><VideoDiscoveryThumb alt={project.alt} /></div>
 		) : (
 			<Image
 				src={project.image}

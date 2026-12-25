@@ -1,0 +1,50 @@
+---
+/*
+ * Live thumbnail for the video-led hotel discovery case study.
+ * A short muted video loops through the three result views: Top picks, List and Map.
+ * It only plays while the card is on screen. Reduced-motion users see the still poster.
+ */
+import poster from '../../assets/images/thumbs/videodiscovery.webp';
+
+interface Props {
+	alt: string;
+}
+const { alt } = Astro.props;
+---
+<div class="vdt-tmb" data-vd-thumb>
+	<video
+		class="vdt-video"
+		src="/video/videodiscovery-thumb.mp4"
+		poster={poster.src}
+		muted
+		loop
+		playsinline
+		preload="none"
+		aria-label={alt}
+		role="img"
+	></video>
+</div>
+
+<style is:global>
+	.vdt-tmb { position: absolute; inset: 0; overflow: hidden; background: #efeff2; }
+	.vdt-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+</style>
+
+<script>
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	document.querySelectorAll<HTMLElement>('[data-vd-thumb]').forEach((el) => {
+		const video = el.querySelector('video');
+		if (!video || reduce || !('IntersectionObserver' in window)) return;
+		const io = new IntersectionObserver((entries) => {
+			entries.forEach((entry) => {
+				if (entry.isIntersecting) {
+					video.preload = 'auto';
+					video.play().catch(() => {});
+				} else {
+					video.pause();
+				}
+			});
+		}, { threshold: 0.25 });
+		io.observe(el);
+	});
+</script>

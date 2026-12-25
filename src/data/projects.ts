@@ -26,7 +26,7 @@ export type Project = {
 	/** Shown in the smaller "Earlier work" section on the Work page. */
 	earlier?: boolean;
 	/** Use a live, animated thumbnail instead of the static image. */
-	live?: 'partnerecosystem' | 'designsystem' | 'designtocode' | 'dsp';
+	live?: 'partnerecosystem' | 'designsystem' | 'designtocode' | 'dsp' | 'videodiscovery';
 };
 
 export const workPageSize = 50;
@@ -93,8 +93,9 @@ export const projects: Project[] = [
 		variant: 'mobile',
 		href: '/work/videodiscovery',
 		image: videodiscoveryImage,
-		alt: 'A video-led hotel card lifting out of a conventional hotel list, with Top picks and rating chips',
+		alt: 'A phone looping through the three hotel result views: video-led Top picks, List and Map',
 		imageClass: 'project-preview-image',
+		live: 'videodiscovery',
 	},
 	{
 		name: '',
