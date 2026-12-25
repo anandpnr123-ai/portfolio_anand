@@ -1,5 +1,5 @@
 import type { CaseStudy } from '../caseStudyTypes';
-import hero from '../../assets/images/thumbs/dsp.webp';
+import hero from '../../assets/case/dsp/hero.webp';
 import thematic from '../../assets/case/dsp/thematic.webp';
 import survey from '../../assets/case/dsp/survey.webp';
 import empathy from '../../assets/case/dsp/empathy.webp';
@@ -22,7 +22,7 @@ export const dsp: CaseStudy = {
 	title: 'An AI-driven ad platform for indie mobile game developers.',
 	summary:
 		'A self-serve DSP (demand-side platform) concept that lets indie developers and small marketers launch and optimise ad campaigns without getting lost in jargon and raw data.',
-	heroImage: { src: hero, alt: 'Questline dashboard widgets for installs, budget, ROAS and retention' },
+	heroImage: { src: hero, alt: 'Questline overview dashboard with a plain-language summary, AI suggestions, budget, alerts and campaign performance' },
 	heroTone: '#e5eaf1',
 	facts: [
 		{ label: 'Role', value: 'UX/UI Designer' },
