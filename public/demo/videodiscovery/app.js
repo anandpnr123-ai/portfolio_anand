@@ -177,12 +177,12 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.ovl) closeOvl(); });
 
 /* ---------- setup ---------- */
-$('#flows').innerHTML = FLOWS.map(([k, t, s]) => `<li><button type="button" data-flow="${k}"><b>${t}</b><span>${s}</span></button></li>`).join('');
+$('#flows').innerHTML = FLOWS.map(([k, t, s], i) => `<li><button type="button" data-flow="${k}"><i>0${i + 1}</i><b>${t}</b><span>${s}</span></button></li>`).join('');
 $('#flowsel').innerHTML = FLOWS.map(([k, t]) => `<option value="${k}">${t}</option>`).join('');
 $('#flowsel').addEventListener('change', e => flow(e.target.value));
 function fit() {
   const narrow = innerWidth <= 980; const pad = 32;
-  const k = Math.min(1, (innerHeight - (narrow ? 64 + 24 : 40) - pad) / 896, (innerWidth - (narrow ? 24 : 700)) / 414 || 1);
+  const k = Math.min(1, (innerHeight - (narrow ? 76 + 90 : 72 + 24) - pad) / 896, (innerWidth - (narrow ? 24 : 680)) / 414 || 1);
   const kk = Math.max(.45, k);
   phone.style.setProperty('--k', kk); $('#fit').style.setProperty('--fw', 414 * kk + 'px'); $('#fit').style.setProperty('--fh', 896 * kk + 'px');
 }

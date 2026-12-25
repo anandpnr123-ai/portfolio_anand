@@ -2,42 +2,52 @@
 @font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dmsans.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:#eef0f4;color:#141414;font:15px/1.55 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{background:#021320;color:#fff;font:15px/1.55 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;
+  background-image:radial-gradient(60vw 60vw at 18% 70%,rgba(37,71,196,.38),transparent 60%),radial-gradient(40vw 40vw at 85% 10%,rgba(255,205,182,.12),transparent 60%)}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;text-align:left}
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-:focus-visible{outline:2px solid #2547c4;outline-offset:2px}
+:focus-visible{outline:2px solid #FFCDB6;outline-offset:3px}
 #app:focus{outline:0}
 
-/* page around the phone */
-.stage{height:100dvh;display:grid;grid-template-columns:minmax(240px,300px) auto minmax(240px,300px);justify-content:center;align-items:center;gap:clamp(28px,5vw,88px);padding:20px 28px}
-.topbar{display:none}
-.backlink{font-weight:600;text-decoration:none;color:#555}
-.backlink:hover{color:#141414}
-.left h1{margin-top:28px;font-size:32px;letter-spacing:-.04em;line-height:1.1}
-.lead{margin:10px 0 24px;color:#555}
-#flows{list-style:none;display:grid;gap:8px}
-#flows button{width:100%;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid #e3e5ea}
-#flows button b{display:block;font-weight:650}
-#flows button span{color:#666;font-size:13px}
-#flows button:hover{border-color:#b9bdc8}
-#flows button[aria-current=true]{background:#021320;color:#fff;border-color:#021320}
-#flows button[aria-current=true] span{color:#b9c0cc}
-.fine{margin-top:20px;font-size:12.5px;color:#666}
-.right{display:grid;gap:14px}
-.card{background:#fff;border-radius:18px;padding:20px;border:1px solid #e3e5ea}
-.eyebrow{font-size:13px;font-weight:650;color:#2547c4}
-.card h2{font-size:18px;letter-spacing:-.02em;margin:6px 0 4px;line-height:1.3}
-.card p:not(.eyebrow){color:#555;font-size:14px}
-.seg{display:flex;gap:6px;margin-top:12px;padding:4px;border-radius:12px;background:#f1f1f3}
-.seg button{flex:1;text-align:center;padding:8px;border-radius:9px;font-weight:600;font-size:14px;color:#555}
-.seg button[aria-pressed=true]{background:#fff;color:#141414;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* top bar */
+.topbar{position:fixed;inset:0 0 auto;height:64px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px)}
+.backlink{font-weight:600;text-decoration:none;color:rgba(255,255,255,.7);font-size:14px}
+.backlink:hover{color:#fff}
+.crumb{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFCDB6}
+.seg{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+.seglabel{font-size:12px;color:rgba(255,255,255,.55);padding:0 8px 0 10px}
+.seg button{padding:6px 14px;border-radius:999px;font-weight:600;font-size:13px;color:rgba(255,255,255,.7)}
+.seg button[aria-pressed=true]{background:#fff;color:#021320}
 
-/* phone: iPhone Pro-style frame */
+/* stage: phone + editorial side */
+.stage{height:100dvh;display:grid;grid-template-columns:auto minmax(300px,440px);justify-content:center;align-items:center;gap:clamp(64px,9vw,150px);padding:72px clamp(16px,4vw,48px) 24px}
+.panel h1{font-size:clamp(38px,4.2vw,58px);line-height:1.02;letter-spacing:-.045em;font-weight:700}
+.panel h1 em{font-style:normal;background:linear-gradient(90deg,#FFCDB6,#F8D3E6 45%,#9fb2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{margin:28px 0 26px;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.16);min-height:150px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFCDB6}
+.note h2{font-size:22px;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.25}
+.note p:not(.eyebrow){color:rgba(255,255,255,.72);font-size:15px}
+#flows{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#flows button{width:100%;height:100%;padding:14px 16px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.14);display:grid;gap:2px;transition:border-color .2s,background .2s}
+#flows button i{font-style:normal;font-size:12px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.06em}
+#flows button b{font-weight:650;font-size:15px}
+#flows button span{color:rgba(255,255,255,.55);font-size:12.5px;line-height:1.4}
+#flows button:hover{border-color:rgba(255,255,255,.4)}
+#flows button[aria-current=true]{background:linear-gradient(135deg,#0F1B4D,#2547C4);border-color:transparent}
+#flows button[aria-current=true] i{color:#FFCDB6}
+#flows button[aria-current=true] span{color:rgba(255,255,255,.8)}
+.flowsel{display:none}
+.fine{margin-top:22px;font-size:12px;color:rgba(255,255,255,.45)}
+
+/* phone + ring */
 .fit{position:relative;width:var(--fw,414px);height:var(--fh,896px)}
+.halo{position:absolute;left:50%;top:50%;width:calc(var(--fw,414px) * 1.62);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 210deg,rgba(255,255,255,.9),rgba(255,255,255,.05) 35%,rgba(159,178,255,.6) 60%,rgba(255,205,182,.7) 85%,rgba(255,255,255,.9));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));opacity:.55}
 .phone{position:absolute;left:0;top:0;width:414px;height:896px;transform:scale(var(--k,1));transform-origin:0 0;border-radius:56px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:14px;line-height:1.4;
-  box-shadow:0 0 0 11px #050506,0 0 0 12.5px #2b2c30,0 0 0 14px #a9acb3,0 0 0 15.5px #5d6066,0 0 0 16px #1c1d20,0 40px 80px rgba(2,19,32,.28);user-select:none;-webkit-user-select:none}
+  box-shadow:0 0 0 11px #050506,0 0 0 12.5px #2b2c30,0 0 0 14px #a9acb3,0 0 0 15.5px #5d6066,0 0 0 16px #1c1d20,0 50px 100px rgba(0,0,0,.55);user-select:none;-webkit-user-select:none}
 .phone img{display:block;-webkit-user-drag:none}
 .island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:122px;height:34px;border-radius:20px;background:#000;z-index:90;pointer-events:none}
 #app{position:absolute;inset:0}
@@ -48,6 +58,7 @@ a{color:inherit}
 .scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 .phone button{text-align:inherit}
+.phone :focus-visible{outline-color:#2547c4}
 
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -304,12 +315,15 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 .endcard .btn{width:100%}
 @media (prefers-reduced-motion:reduce){.vcard.playing .media,.slide.playing .media{animation:none}.scr,#ovl .sheet,#ovl .dim{animation:none}}
 
-/* narrow screens: phone only, flows in a select */
+/* narrow screens: phone first, flows in a select */
 @media (max-width:980px){
-  .stage{grid-template-columns:1fr;padding:64px 12px 12px;gap:0;justify-items:center}
-  .left,.right{display:none}
-  .topbar{display:flex;position:fixed;top:0;left:0;right:0;height:52px;z-index:10;align-items:center;justify-content:space-between;padding:0 16px;background:#eef0f4}
-  .flowsel select{padding:6px 10px;border-radius:10px;border:1px solid #d6d8de;background:#fff;font-weight:600}
+  body{overflow:auto}
+  .crumb{display:none}
+  .stage{height:auto;min-height:100dvh;grid-template-columns:1fr;justify-items:center;gap:20px;padding:76px 12px 28px}
+  .panel{max-width:440px;width:100%;text-align:left}
+  .panel h1,.note,#flows,.fine{display:none}
+  .flowsel{display:block}
+  .flowsel select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:#0b1f33;color:#fff;font-weight:600}
+  .seglabel{display:none}
 }
-
 @keyframes spin{to{transform:rotate(360deg)}}
