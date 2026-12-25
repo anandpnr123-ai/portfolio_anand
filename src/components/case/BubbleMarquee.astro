@@ -22,9 +22,11 @@ interface Props {
 	/** Which thumbnail leads, so the first frame matches the static screen. */
 	start: 'santorini' | 'krabi';
 	group: string;
+	/** pause while the pointer is over it (off for thumbnails) */
+	hoverPause?: boolean;
 }
 
-const { top, height, start, group } = Astro.props;
+const { top, height, start, group, hoverPause = true } = Astro.props;
 
 const a = [
 	{ name: 'Santorini', img: santorini },
@@ -42,7 +44,7 @@ const items = [...set, ...set]; // two copies for a seamless loop
 
 <div class="bm-host">
 	<slot />
-	<div class="bm" style={`--t:${top};--h:${height}`} data-motion-group={group} aria-hidden="true">
+	<div class="bm" style={`--t:${top};--h:${height}`} data-motion-group={group} data-hoverpause={String(hoverPause)} aria-hidden="true">
 		<div class="bm-track">
 			{items.map((it) => (
 				<img src={it.img.src} width={it.img.width} height={it.img.height} alt="" loading="lazy" decoding="async" />
@@ -126,8 +128,10 @@ const items = [...set, ...set]; // two copies for a seamless loop
 		).observe(el);
 
 		const host = el.parentElement;
-		host?.addEventListener('mouseenter', () => { hovering = true; sync(); });
-		host?.addEventListener('mouseleave', () => { hovering = false; sync(); });
+		if (el.dataset.hoverpause !== 'false') {
+			host?.addEventListener('mouseenter', () => { hovering = true; sync(); });
+			host?.addEventListener('mouseleave', () => { hovering = false; sync(); });
+		}
 		document.addEventListener('visibilitychange', sync);
 		reduce.addEventListener('change', () => { paused = reduce.matches; sync(); });
 		buttons.forEach((btn) => btn.addEventListener('click', () => { paused = !paused; sync(); }));

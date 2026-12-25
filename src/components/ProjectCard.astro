@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { Project } from '../data/projects';
+import PartnerEcosystemThumb from './thumbs/PartnerEcosystemThumb.astro';
 
 interface Props {
 	project: Project;
@@ -18,14 +19,18 @@ const isPdf = project.href.endsWith('.pdf');
 	rel={isPdf ? 'noopener noreferrer' : undefined}
 >
 	<div class={`pcard-media tint-${project.background}`}>
-		<Image
-			src={project.image}
-			alt={project.alt}
-			loading={eager ? 'eager' : 'lazy'}
-			decoding="async"
-			widths={[480, 720, 960, 1280]}
-			sizes="(max-width: 860px) 100vw, 50vw"
-		/>
+		{project.live === 'partnerecosystem' ? (
+			<div class="pcard-live"><PartnerEcosystemThumb alt={project.alt} /></div>
+		) : (
+			<Image
+				src={project.image}
+				alt={project.alt}
+				loading={eager ? 'eager' : 'lazy'}
+				decoding="async"
+				widths={[480, 720, 960, 1280]}
+				sizes="(max-width: 860px) 100vw, 50vw"
+			/>
+		)}
 	</div>
 	<div class="pcard-copy">
 		<div>
@@ -56,7 +61,8 @@ const isPdf = project.href.endsWith('.pdf');
 		transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
 	}
 
-	.pcard-media :global(img) {
+	.pcard-media > :global(img),
+	.pcard-live {
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
@@ -64,8 +70,12 @@ const isPdf = project.href.endsWith('.pdf');
 		transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
 	}
 
-	.pcard:hover .pcard-media :global(img),
-	.pcard:focus-visible .pcard-media :global(img) {
+	.pcard-live { position: relative; }
+
+	.pcard:hover .pcard-media > :global(img),
+	.pcard:focus-visible .pcard-media > :global(img),
+	.pcard:hover .pcard-live,
+	.pcard:focus-visible .pcard-live {
 		transform: scale(1.07);
 	}
 

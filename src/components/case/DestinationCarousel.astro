@@ -23,11 +23,15 @@ type Slot = { x: number; y: number; s: number; z: number; o: number; b: number }
 
 interface Props {
 	id: string;
-	variant: 'etihad' | 'enbd' | 'tawuniya';
+	variant: 'etihad' | 'enbd' | 'enbd-mobile' | 'tawuniya';
 	group?: string;
+	/** ms before the first move once in view */
+	delay?: number;
+	/** pause while the pointer is over it (off for thumbnails) */
+	hoverPause?: boolean;
 }
 
-const { id, variant, group = id } = Astro.props;
+const { id, variant, group = id, delay = 500, hoverPause = true } = Astro.props;
 
 /* Order around the ring: front, then the right side outwards, then the left side inwards. */
 const ring = {
@@ -89,6 +93,19 @@ const layouts: Record<Props['variant'], { box: Record<string, string>; slots: Sl
 			{ x: -0.3986, y: 0.124, s: 0.7485, z: 6, o: 1, b: 0.8 },
 		],
 	},
+	'enbd-mobile': {
+		// Carousel area inside the 390 × 1022 Emirates NBD mobile deals page
+		box: { '--l': '6.154%', '--t': '44.031%', '--w': '87.436%', '--h': '26.419%', '--fx': '21.868%', '--fw': '56.237%', '--bg': 'rgb(7 36 71)' },
+		slots: [
+			{ x: 0, y: 0, s: 1, z: 7, o: 1, b: 1 },
+			{ x: 0.5845, y: 0.1897, s: 0.6174, z: 6, o: 1, b: 0.8 },
+			{ x: 0.8285, y: 0.2451, s: 0.5065, z: 5, o: 1, b: 0.66 },
+			{ x: 0.9955, y: 0.3, s: 0.4218, z: 4, o: 0.85, b: 0.55 },
+			{ x: -0.389, y: 0.3011, s: 0.4218, z: 4, o: 0.85, b: 0.55 },
+			{ x: -0.3261, y: 0.2451, s: 0.5065, z: 5, o: 1, b: 0.66 },
+			{ x: -0.1997, y: 0.1897, s: 0.6174, z: 6, o: 1, b: 0.8 },
+		],
+	},
 	enbd: {
 		// Carousel area inside the 1004 × 501 Emirates NBD desktop widget
 		box: { '--l': '42.934%', '--t': '9.199%', '--w': '52.285%', '--h': '81.6%', '--fx': '22.345%', '--fw': '55.31%', '--bg': 'rgb(7 36 71)' },
@@ -112,7 +129,7 @@ const slotStyle = (s: Slot) =>
 
 <div class="dc-host">
 	<slot />
-	<div class:list={['dc', `dc-${variant}`]} id={id} style={boxStyle} data-motion-group={group} data-slots={JSON.stringify(slots)} data-jump="4" aria-hidden="true">
+	<div class:list={['dc', `dc-${variant}`]} id={id} style={boxStyle} data-motion-group={group} data-delay={delay} data-hoverpause={String(hoverPause)} data-slots={JSON.stringify(slots)} data-jump="4" aria-hidden="true">
 		{cards.map((c, i) => (
 			<div class:list={['dc-card', i === 0 && 'is-front']} data-off={i} style={slotStyle(slots[i])}>
 				<div class="dc-inner">
@@ -144,6 +161,7 @@ const slotStyle = (s: Slot) =>
 	}
 
 	.dc-enbd,
+	.dc-enbd-mobile,
 	.dc-tawuniya {
 		-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
 		mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
@@ -305,7 +323,7 @@ const slotStyle = (s: Slot) =>
 					kick = undefined;
 					step();
 					timer = window.setInterval(step, 2800);
-				}, 500);
+				}, Number(el.dataset.delay || 500));
 			} else if (!run) {
 				stop();
 			}
@@ -326,8 +344,10 @@ const slotStyle = (s: Slot) =>
 		).observe(el);
 
 		const host = el.parentElement;
-		host?.addEventListener('mouseenter', () => { hovering = true; sync(); });
-		host?.addEventListener('mouseleave', () => { hovering = false; sync(); });
+		if (el.dataset.hoverpause !== 'false') {
+			host?.addEventListener('mouseenter', () => { hovering = true; sync(); });
+			host?.addEventListener('mouseleave', () => { hovering = false; sync(); });
+		}
 		document.addEventListener('visibilitychange', sync);
 		reduce.addEventListener('change', () => { paused = reduce.matches; sync(); });
 

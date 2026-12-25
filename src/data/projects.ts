@@ -25,6 +25,8 @@ export type Project = {
 	imageClass: string;
 	/** Shown in the smaller "Earlier work" section on the Work page. */
 	earlier?: boolean;
+	/** Use a live, animated thumbnail instead of the static image. */
+	live?: 'partnerecosystem';
 };
 
 export const workPageSize = 50;
@@ -39,6 +41,7 @@ export const projects: Project[] = [
 		variant: 'mobile',
 		href: '/work/partnerecosystem',
 		image: partnerecosystemImage,
+		live: 'partnerecosystem',
 		alt: 'Three phone screens: travel discovery widgets inside the Etihad, Tawuniya and Emirates NBD apps and websites',
 		imageClass: 'project-preview-image',
 	},
