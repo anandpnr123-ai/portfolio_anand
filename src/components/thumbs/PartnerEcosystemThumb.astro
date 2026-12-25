@@ -1,43 +1,23 @@
 ---
 /*
- * Live thumbnail for the Partner ecosystem case study.
- * Same layout as the static thumbnail (three screens on a soft gradient),
- * but the screens run the case study's own motion: the Etihad bubbles drift,
- * and the Tawuniya and Emirates NBD carousels rotate (staggered).
- * Motion only runs while the card is on screen and never for reduced-motion users.
+ * Live thumbnail for the Partner ecosystem case study:
+ * just the 3D destination carousel, centred on a soft gradient.
+ * Runs only while the card is on screen; still for reduced-motion users.
  */
-import { Image } from 'astro:assets';
-import BubbleMarquee from '../case/BubbleMarquee.astro';
 import DestinationCarousel from '../case/DestinationCarousel.astro';
-import etihadCircles from '../../assets/case/partnerecosystem/etihad-circles.webp';
-import tawuniya from '../../assets/case/partnerecosystem/tawuniya-home.webp';
-import enbdPage from '../../assets/case/partnerecosystem/enbd-in-context-mobile.webp';
 
 interface Props {
 	alt: string;
 }
 
 const { alt } = Astro.props;
-const sizes = '(max-width: 860px) 24vw, 12vw';
 ---
 
 <div class="pt" role="img" aria-label={alt}>
-	<div class="pt-screen pt-left" aria-hidden="true">
-		<BubbleMarquee top="27.679%" height="11.942%" start="santorini" group="thumb-pe" hoverPause={false}>
-			<Image src={etihadCircles} alt="" widths={[414]} sizes={sizes} loading="lazy" decoding="async" />
-		</BubbleMarquee>
-	</div>
-	<div class="pt-screen pt-mid" aria-hidden="true">
-		<DestinationCarousel id="thumb-pe-tw" group="thumb-pe" variant="tawuniya" delay={500} hoverPause={false}>
-			<Image src={tawuniya} alt="" widths={[414]} sizes={sizes} loading="lazy" decoding="async" />
+	<div class="pt-stage" aria-hidden="true">
+		<DestinationCarousel id="thumb-pe" variant="solo" delay={500} hoverPause={false}>
+			<div class="pt-size"></div>
 		</DestinationCarousel>
-	</div>
-	<div class="pt-screen pt-right" aria-hidden="true">
-		<div class="pt-shift">
-			<DestinationCarousel id="thumb-pe-enbd" group="thumb-pe" variant="enbd-mobile" delay={1900} hoverPause={false}>
-				<Image src={enbdPage} alt="" widths={[390]} sizes={sizes} loading="lazy" decoding="async" />
-			</DestinationCarousel>
-		</div>
 	</div>
 </div>
 
@@ -45,37 +25,21 @@ const sizes = '(max-width: 860px) 24vw, 12vw';
 	.pt {
 		position: absolute;
 		inset: 0;
-		container-type: inline-size;
 		background:
-			radial-gradient(ellipse 55% 50% at 50% 45%, rgba(255, 255, 255, 0.4), transparent 70%),
-			linear-gradient(125deg, rgb(240 236 252) 0%, rgb(234 238 250) 50%, rgb(228 240 248) 100%);
+			radial-gradient(ellipse 55% 50% at 50% 46%, rgba(255, 255, 255, 0.5), transparent 70%),
+			radial-gradient(ellipse 60% 55% at 8% 6%, rgba(206, 190, 250, 0.55), transparent 70%),
+			radial-gradient(ellipse 60% 55% at 96% 96%, rgba(178, 222, 242, 0.55), transparent 70%),
+			linear-gradient(125deg, rgb(236 229 253) 0%, rgb(230 235 251) 50%, rgb(222 238 248) 100%);
 	}
 
-	/* Positions from the 1600 × 1200 static thumbnail */
-	.pt-screen {
+	.pt-stage {
 		position: absolute;
-		width: 21.735%;
-		aspect-ratio: 414 / 896;
-		overflow: hidden;
-		border-radius: 11.5% / 5.31%;
-		background: #fff;
-		box-shadow:
-			0 2.5cqw 4.4cqw -0.6cqw rgba(40, 44, 60, 0.16),
-			0 0.6cqw 1.1cqw rgba(40, 44, 60, 0.06);
-		transform: translateZ(0);
+		left: 50%;
+		top: 52%;
+		width: 80%;
+		transform: translate(-50%, -50%);
 	}
 
-	.pt-left { left: 13.125%; top: 20.417%; }
-	.pt-mid { left: 39.125%; top: 15.417%; z-index: 1; box-shadow: 0 3.2cqw 5.4cqw -0.6cqw rgba(40, 44, 60, 0.2), 0 0.7cqw 1.3cqw rgba(40, 44, 60, 0.07); }
-	.pt-right { left: 65.125%; top: 20.417%; }
-
-	/* ENBD page screen starts 126 px down the 390 px wide page */
-	.pt-shift { margin-top: -32.308%; }
-
-	.pt-screen :global(.dc-host > img),
-	.pt-screen :global(.bm-host > img) {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
+	/* Figma proportions (414 × 262), plus room below for the card shadow */
+	.pt-size { aspect-ratio: 414 / 310; }
 </style>

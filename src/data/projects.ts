@@ -26,7 +26,7 @@ export type Project = {
 	/** Shown in the smaller "Earlier work" section on the Work page. */
 	earlier?: boolean;
 	/** Use a live, animated thumbnail instead of the static image. */
-	live?: 'partnerecosystem';
+	live?: 'partnerecosystem' | 'designsystem' | 'designtocode';
 };
 
 export const workPageSize = 50;
@@ -54,8 +54,9 @@ export const projects: Project[] = [
 		variant: 'board',
 		href: '/work/designsystem',
 		image: designsystemImage,
-		alt: 'One room card component shown in three brand modes, each with its own colour and corner radius tokens',
+		alt: 'One room card component switching between four brand modes, each with its own colour, font and corner radius',
 		imageClass: 'project-preview-image',
+		live: 'designsystem',
 	},
 	{
 		name: '',
@@ -68,6 +69,7 @@ export const projects: Project[] = [
 		image: designtocodeImage,
 		alt: 'A booking screen as a design frame, the same screen as a generated frontend in a browser, and on a phone',
 		imageClass: 'project-preview-image',
+		live: 'designtocode',
 	},
 	{
 		name: '',

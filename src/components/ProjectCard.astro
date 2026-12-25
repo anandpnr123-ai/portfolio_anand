@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import type { Project } from '../data/projects';
 import PartnerEcosystemThumb from './thumbs/PartnerEcosystemThumb.astro';
+import DesignSystemThumb from './thumbs/DesignSystemThumb.astro';
+import DesignToCodeThumb from './thumbs/DesignToCodeThumb.astro';
 
 interface Props {
 	project: Project;
@@ -21,6 +23,10 @@ const isPdf = project.href.endsWith('.pdf');
 	<div class={`pcard-media tint-${project.background}`}>
 		{project.live === 'partnerecosystem' ? (
 			<div class="pcard-live"><PartnerEcosystemThumb alt={project.alt} /></div>
+		) : project.live === 'designsystem' ? (
+			<div class="pcard-live"><DesignSystemThumb alt={project.alt} /></div>
+		) : project.live === 'designtocode' ? (
+			<div class="pcard-live"><DesignToCodeThumb alt={project.alt} /></div>
 		) : (
 			<Image
 				src={project.image}

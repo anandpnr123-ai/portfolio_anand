@@ -1,0 +1,305 @@
+---
+/*
+ * Live thumbnail for the Design system case study.
+ * One room card component that keeps switching brand mode: colour, font and
+ * corner radius all change, with a light sweep across the card on each switch.
+ * Brands are illustrative, not client values.
+ * Motion only runs while the card is on screen and never for reduced-motion users.
+ */
+interface Props {
+	alt: string;
+}
+
+const { alt } = Astro.props;
+---
+
+<div class="dt" role="img" aria-label={alt} data-ds-thumb>
+	<div class="dt-stack" aria-hidden="true">
+		<div class="dt-switch">
+			<div class="dt-ind"></div>
+			<span class="is-on">Brand A</span><span>Brand B</span><span>Brand C</span><span>Brand D</span>
+		</div>
+
+		<div class="dt-card">
+			<div class="dt-panel">
+				<div class="dt-f dt-title">Deluxe King Room</div>
+				<div class="dt-f dt-sub">City view · 1 king bed · 32 m²</div>
+				<span class="dt-f dt-chip">Free cancellation</span>
+				<div class="dt-price">
+					<span class="dt-f dt-off">15% off</span>
+					<span class="dt-f dt-was">$1,636</span>
+					<div class="dt-f dt-now">$1,391 <span>/ night</span></div>
+				</div>
+			</div>
+			<div class="dt-f dt-btn">Book now</div>
+			<div class="dt-sweep"></div>
+		</div>
+
+		<div class="dt-token">
+			<span class="dt-dot"></span>
+			<span class="dt-k">action/primary</span><span class="dt-v" data-v="c">#6B47F5</span>
+			<span class="dt-k">font</span><span class="dt-v" data-v="f">Manrope</span>
+			<span class="dt-k">radius</span><span class="dt-v" data-v="r">50</span>
+		</div>
+	</div>
+</div>
+
+<style>
+	@font-face {
+		font-family: 'DS Space Grotesk';
+		src: url('/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+		font-weight: 300 700;
+		font-display: swap;
+	}
+	@font-face {
+		font-family: 'DS Playfair';
+		src: url('/fonts/playfair-display-latin-wght-normal.woff2') format('woff2-variations');
+		font-weight: 400 900;
+		font-display: swap;
+	}
+	@font-face { font-family: 'DS Poppins'; src: url('/fonts/poppins-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+	@font-face { font-family: 'DS Poppins'; src: url('/fonts/poppins-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+	@font-face { font-family: 'DS Poppins'; src: url('/fonts/poppins-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+	/* --u = one pixel of the 680 × 510 design, so everything scales with the card */
+	.dt {
+		--u: calc(100cqw / 680);
+		position: absolute;
+		inset: 0;
+		container-type: inline-size;
+		display: grid;
+		place-items: center;
+		color: #141414;
+		font-family: 'Manrope Variable', 'Manrope', sans-serif;
+		background:
+			radial-gradient(ellipse 45% 55% at 12% 78%, rgba(214, 200, 255, 0.55), transparent 70%),
+			radial-gradient(ellipse 45% 50% at 88% 18%, rgba(190, 220, 250, 0.5), transparent 70%),
+			radial-gradient(ellipse 40% 45% at 82% 88%, rgba(250, 214, 226, 0.45), transparent 70%),
+			#f5f3fa;
+	}
+
+	.dt-stack {
+		--c: #6b47f5;
+		--soft: #eee9fe;
+		--ra: calc(24 * var(--u));
+		--rc: calc(14 * var(--u));
+		--rk: calc(26 * var(--u));
+		--f: 'Manrope Variable', 'Manrope';
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: calc(16 * var(--u));
+	}
+
+	.dt-switch {
+		position: relative;
+		display: flex;
+		padding: calc(4 * var(--u));
+		background: #fff;
+		border-radius: 999px;
+		box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(40, 30, 90, 0.1);
+	}
+
+	.dt-switch span {
+		position: relative;
+		z-index: 1;
+		width: calc(80 * var(--u));
+		padding: calc(7 * var(--u)) 0;
+		text-align: center;
+		font-size: calc(12 * var(--u));
+		font-weight: 600;
+		color: #6b6b6b;
+		transition: color 0.5s;
+	}
+
+	.dt-switch span.is-on { color: #fff; }
+
+	.dt-ind {
+		position: absolute;
+		top: calc(4 * var(--u));
+		left: calc(4 * var(--u));
+		width: calc(80 * var(--u));
+		height: calc(100% - 8 * var(--u));
+		border-radius: 999px;
+		background: var(--c);
+		transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1), background 0.6s;
+	}
+
+	.dt-card {
+		position: relative;
+		width: calc(296 * var(--u));
+		padding: calc(18 * var(--u));
+		background: #fff;
+		border-radius: var(--rk);
+		box-shadow:
+			0 calc(22 * var(--u)) calc(50 * var(--u)) rgba(40, 30, 90, 0.14),
+			0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(40, 30, 90, 0.05);
+		overflow: hidden;
+		transition: border-radius 0.6s;
+	}
+
+	.dt-f { font-family: var(--f), sans-serif; }
+
+	.dt-panel {
+		padding: calc(14 * var(--u));
+		background: var(--soft);
+		border-radius: var(--rc);
+		transition: background 0.6s, border-radius 0.6s;
+	}
+
+	.dt-title { font-size: calc(18 * var(--u)); font-weight: 600; line-height: 1.25; }
+	.dt-sub { margin: calc(3 * var(--u)) 0 calc(10 * var(--u)); font-size: calc(11 * var(--u)); color: #55565a; }
+
+	.dt-chip {
+		display: inline-block;
+		padding: calc(5 * var(--u)) calc(10 * var(--u));
+		font-size: calc(11 * var(--u));
+		font-weight: 500;
+		color: var(--c);
+		background: #fff;
+		border-radius: var(--ra);
+		transition: color 0.6s, border-radius 0.6s;
+	}
+
+	.dt-price { margin-top: calc(12 * var(--u)); }
+	.dt-was { font-size: calc(11 * var(--u)); color: #8a8b8d; text-decoration: line-through; }
+	.dt-now { font-size: calc(24 * var(--u)); font-weight: 600; line-height: 1.2; }
+	.dt-now span { font-size: calc(11 * var(--u)); font-weight: 400; color: #55565a; }
+
+	.dt-off {
+		float: right;
+		padding: calc(4 * var(--u)) calc(7 * var(--u));
+		font-size: calc(11 * var(--u));
+		font-weight: 600;
+		color: #fff;
+		background: var(--c);
+		border-radius: calc(var(--rc) / 2);
+		transition: background 0.6s, border-radius 0.6s;
+	}
+
+	.dt-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: calc(46 * var(--u));
+		margin-top: calc(14 * var(--u));
+		font-size: calc(15 * var(--u));
+		font-weight: 600;
+		color: #fff;
+		background: var(--c);
+		border-radius: var(--ra);
+		transition: background 0.6s cubic-bezier(0.65, 0, 0.35, 1), border-radius 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+	}
+
+	.dt-sweep {
+		position: absolute;
+		top: -20%;
+		bottom: -20%;
+		left: -60%;
+		z-index: 3;
+		width: 45%;
+		background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+		transform: skewX(-14deg);
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.dt-sweep.is-go { animation: dt-sweep 0.8s ease-out; }
+
+	@keyframes dt-sweep {
+		from { left: -60%; opacity: 1; }
+		to { left: 120%; opacity: 1; }
+	}
+
+	.dt-token {
+		display: flex;
+		align-items: center;
+		gap: calc(9 * var(--u));
+		padding: calc(8 * var(--u)) calc(14 * var(--u));
+		font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+		font-size: calc(11.5 * var(--u));
+		background: #fff;
+		border-radius: 999px;
+		box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(40, 30, 90, 0.1);
+	}
+
+	.dt-dot {
+		width: calc(12 * var(--u));
+		height: calc(12 * var(--u));
+		border-radius: 50%;
+		background: var(--c);
+		transition: background 0.6s;
+	}
+
+	.dt-k { color: #6b6b6b; }
+	.dt-v { display: inline-block; font-weight: 600; }
+	.dt-v.is-flip { animation: dt-flip 0.45s ease; }
+
+	@keyframes dt-flip {
+		0% { transform: translateY(0); opacity: 1; }
+		45% { transform: translateY(calc(-8 * var(--u))); opacity: 0; }
+		55% { transform: translateY(calc(8 * var(--u))); opacity: 0; }
+		100% { transform: translateY(0); opacity: 1; }
+	}
+</style>
+
+<script>
+	const BRANDS = [
+		{ c: '#6B47F5', soft: '#EEE9FE', ra: 24, rc: 14, rk: 26, f: "'Manrope Variable', 'Manrope'", name: 'Manrope', r: '50' },
+		{ c: '#0E8A7E', soft: '#E3F4F1', ra: 4, rc: 4, rk: 8, f: "'DS Space Grotesk'", name: 'Space Grotesk', r: '4' },
+		{ c: '#E2611B', soft: '#FDEEE4', ra: 12, rc: 12, rk: 18, f: "'DS Poppins'", name: 'Poppins', r: '12' },
+		{ c: '#B3204A', soft: '#FBE8EE', ra: 0, rc: 0, rk: 2, f: "'DS Playfair'", name: 'Playfair', r: '0' },
+	];
+
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	document.querySelectorAll<HTMLElement>('[data-ds-thumb]').forEach((root) => {
+		const stack = root.querySelector<HTMLElement>('.dt-stack')!;
+		const ind = root.querySelector<HTMLElement>('.dt-ind')!;
+		const tabs = [...root.querySelectorAll<HTMLElement>('.dt-switch span')];
+		const sweep = root.querySelector<HTMLElement>('.dt-sweep')!;
+		const vals = [...root.querySelectorAll<HTMLElement>('.dt-v')];
+		let i = 0;
+		let timer: number | undefined;
+
+		const restart = (el: HTMLElement, cls: string) => {
+			el.classList.remove(cls);
+			void el.offsetWidth;
+			el.classList.add(cls);
+		};
+
+		const step = () => {
+			i = (i + 1) % BRANDS.length;
+			const b = BRANDS[i];
+			restart(sweep, 'is-go');
+			vals.forEach((v) => restart(v, 'is-flip'));
+			window.setTimeout(() => {
+				stack.style.setProperty('--c', b.c);
+				stack.style.setProperty('--soft', b.soft);
+				stack.style.setProperty('--ra', `calc(${b.ra} * var(--u))`);
+				stack.style.setProperty('--rc', `calc(${b.rc} * var(--u))`);
+				stack.style.setProperty('--rk', `calc(${b.rk} * var(--u))`);
+				stack.style.setProperty('--f', b.f);
+				ind.style.transform = `translateX(${i * 100}%)`;
+				tabs.forEach((t, k) => t.classList.toggle('is-on', k === i));
+				vals.forEach((v) => {
+					const key = v.dataset.v;
+					v.textContent = key === 'c' ? b.c : key === 'f' ? b.name : b.r;
+				});
+			}, 230);
+		};
+
+		const start = () => {
+			if (timer === undefined && !reduce.matches) timer = window.setInterval(step, 2600);
+		};
+		const stop = () => {
+			window.clearInterval(timer);
+			timer = undefined;
+		};
+
+		new IntersectionObserver((entries) => {
+			entries.forEach((e) => (e.isIntersecting ? start() : stop()));
+		}).observe(root);
+		reduce.addEventListener('change', () => (reduce.matches ? stop() : null));
+	});
+</script>

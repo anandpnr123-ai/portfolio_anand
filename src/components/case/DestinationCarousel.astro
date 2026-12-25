@@ -23,7 +23,7 @@ type Slot = { x: number; y: number; s: number; z: number; o: number; b: number }
 
 interface Props {
 	id: string;
-	variant: 'etihad' | 'enbd' | 'enbd-mobile' | 'tawuniya';
+	variant: 'etihad' | 'enbd' | 'enbd-mobile' | 'tawuniya' | 'solo';
 	group?: string;
 	/** ms before the first move once in view */
 	delay?: number;
@@ -93,6 +93,19 @@ const layouts: Record<Props['variant'], { box: Record<string, string>; slots: Sl
 			{ x: -0.3986, y: 0.124, s: 0.7485, z: 6, o: 1, b: 0.8 },
 		],
 	},
+	solo: {
+		// The carousel on its own (Etihad geometry), filling its host — used for thumbnails
+		box: { '--l': '0%', '--t': '0%', '--w': '100%', '--h': '100%', '--fx': '27.524%', '--fw': '44.952%', '--bg': 'transparent', '--ch': '84.5%', '--ct': '3%' },
+		slots: [
+			{ x: 0, y: 0, s: 1, z: 7, o: 1, b: 1 },
+			{ x: 0.6533, y: 0.124, s: 0.7485, z: 6, o: 1, b: 0.8 },
+			{ x: 0.949, y: 0.1912, s: 0.614, z: 5, o: 1, b: 0.66 },
+			{ x: 1.139, y: 0.259, s: 0.5114, z: 4, o: 0.85, b: 0.55 },
+			{ x: -0.6126, y: 0.259, s: 0.5114, z: 4, o: 0.85, b: 0.55 },
+			{ x: -0.5518, y: 0.1912, s: 0.614, z: 5, o: 1, b: 0.66 },
+			{ x: -0.3986, y: 0.124, s: 0.7485, z: 6, o: 1, b: 0.8 },
+		],
+	},
 	'enbd-mobile': {
 		// Carousel area inside the 390 × 1022 Emirates NBD mobile deals page
 		box: { '--l': '6.154%', '--t': '44.031%', '--w': '87.436%', '--h': '26.419%', '--fx': '21.868%', '--fw': '56.237%', '--bg': 'rgb(7 36 71)' },
@@ -124,7 +137,7 @@ const layouts: Record<Props['variant'], { box: Record<string, string>; slots: Sl
 const { box, slots } = layouts[variant];
 const boxStyle = Object.entries(box).map(([k, v]) => `${k}:${v}`).join(';');
 const slotStyle = (s: Slot) =>
-	`left:calc(var(--fx) + ${s.x} * var(--fw));top:${s.y * 100}%;transform:scale(${s.s});z-index:${s.z};opacity:${s.o};filter:brightness(${s.b})`;
+	`left:calc(var(--fx) + ${s.x} * var(--fw));top:calc(var(--ct, 0%) + ${s.y} * var(--ch, 100%));transform:scale(${s.s});z-index:${s.z};opacity:${s.o};filter:brightness(${s.b})`;
 ---
 
 <div class="dc-host">
@@ -162,6 +175,7 @@ const slotStyle = (s: Slot) =>
 
 	.dc-enbd,
 	.dc-enbd-mobile,
+	.dc-solo,
 	.dc-tawuniya {
 		-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
 		mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
@@ -170,7 +184,7 @@ const slotStyle = (s: Slot) =>
 	.dc-card {
 		position: absolute;
 		width: var(--fw);
-		height: 100%;
+		height: var(--ch, 100%);
 		transform-origin: 0 0;
 		container-type: inline-size;
 		transition:
@@ -279,7 +293,7 @@ const slotStyle = (s: Slot) =>
 		const place = (card: HTMLElement, off: number) => {
 			const s = slots[off];
 			card.style.left = `calc(var(--fx) + ${s.x} * var(--fw))`;
-			card.style.top = `${s.y * 100}%`;
+			card.style.top = `calc(var(--ct, 0%) + ${s.y} * var(--ch, 100%))`;
 			card.style.transform = `scale(${s.s})`;
 			card.style.zIndex = String(s.z);
 			card.style.opacity = String(s.o);
