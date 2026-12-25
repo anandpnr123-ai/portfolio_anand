@@ -10,6 +10,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
+import DestinationCarousel from '../../components/case/DestinationCarousel.astro';
 
 import heroImg from '../../assets/images/thumbs/partnerecosystem.webp';
 import etihadCircles from '../../assets/case/partnerecosystem/etihad-circles.webp';
@@ -126,10 +127,15 @@ const patterns = [
 							<h4>“Dream. Explore. Fly.” video carousel</h4>
 							<p>A large carousel of overlapping, 3D-style destination cards. The card in front is the biggest and plays destination video; the cards behind it hint at what comes next.</p>
 							<p>Each card carries the destination name and an arrow into the experience, so inspiration and action stay together.</p>
+							<button type="button" class="pe-motion" data-dc-toggle="dc-etihad" aria-pressed="false">
+								<span class="pe-motion-icon" aria-hidden="true"></span><span data-label>Pause animation</span>
+							</button>
 						</div>
 						<div class="pe-direction-stage reveal">
 							<div class="phone phone-lg">
-								<Image quality={90} src={etihadDream} alt="Etihad app home screen with the Dream. Explore. Fly. section: a large Abu Dhabi destination card in front of smaller overlapping city cards" widths={[414]} sizes={phone} />
+								<DestinationCarousel id="dc-etihad" variant="etihad">
+									<Image quality={90} src={etihadDream} alt="Etihad app home screen with the Dream. Explore. Fly. section: a large Abu Dhabi destination card in front of smaller overlapping city cards, which rotate to bring the next destination forward" widths={[414]} sizes={phone} />
+								</DestinationCarousel>
 							</div>
 						</div>
 					</div>
@@ -197,8 +203,15 @@ const patterns = [
 
 				<div class="pe-widgets reveal">
 					<figure class="pe-widget-desk">
-						<Image quality={90} src={enbdDesk} alt="Desktop travel widget: Emirates NBD and Unravel bring you irresistible travel offers, three benefits and a Book now button, with the destination carousel on the right" widths={[1004]} sizes="(max-width: 960px) 100vw, 700px" />
-						<figcaption><strong>Desktop</strong> Message on the left, carousel on the right.</figcaption>
+						<DestinationCarousel id="dc-enbd" variant="enbd">
+							<Image quality={90} src={enbdDesk} alt="Desktop travel widget: Emirates NBD and Unravel bring you irresistible travel offers, three benefits and a Book now button, with the destination carousel on the right rotating through destinations" widths={[1004]} sizes="(max-width: 960px) 100vw, 700px" />
+						</DestinationCarousel>
+						<figcaption>
+							<strong>Desktop</strong> Message on the left, carousel on the right.
+							<button type="button" class="pe-motion pe-motion-light" data-dc-toggle="dc-enbd" aria-pressed="false">
+								<span class="pe-motion-icon" aria-hidden="true"></span><span data-label>Pause animation</span>
+							</button>
+						</figcaption>
 					</figure>
 					<figure class="pe-widget-mob">
 						<Image quality={90} src={enbdMob} alt="Mobile travel widget: the destination carousel on top, followed by the headline, benefits and Book now button" widths={[390]} sizes="(max-width: 960px) 70vw, 300px" />
@@ -873,6 +886,56 @@ const patterns = [
 		-webkit-background-clip: text;
 		background-clip: text;
 		color: transparent;
+	}
+
+	/* ---------- Carousel motion toggle ---------- */
+	.pe-motion {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 0.5rem;
+		padding: 0.45rem 0.85rem;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		border-radius: 999px;
+		background: transparent;
+		color: rgba(255, 255, 255, 0.75);
+		font: inherit;
+		font-size: 0.85rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.pe-motion:hover { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+
+	.pe-motion:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+	.pe-motion-light {
+		margin-top: 0.75rem;
+		border-color: var(--border);
+		color: var(--muted-foreground);
+	}
+
+	.pe-motion-light:hover { color: var(--foreground); border-color: var(--muted-foreground); }
+	.pe-motion-light:focus-visible { outline-color: var(--foreground); }
+
+	/* Pause icon (two bars) / play icon (triangle) */
+	.pe-motion-icon {
+		width: 0.6rem;
+		height: 0.7rem;
+		border-left: 0.2rem solid currentColor;
+		border-right: 0.2rem solid currentColor;
+	}
+
+	.pe-motion.is-paused .pe-motion-icon {
+		width: 0;
+		height: 0;
+		border-style: solid;
+		border-width: 0.35rem 0 0.35rem 0.6rem;
+		border-color: transparent transparent transparent currentColor;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pe-motion { display: none; }
 	}
 
 	/* ---------- Responsive ---------- */

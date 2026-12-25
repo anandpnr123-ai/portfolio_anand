@@ -1,0 +1,301 @@
+---
+/*
+ * DestinationCarousel — a live, looping version of the 3D destination
+ * carousel, laid exactly over the carousel area of a static screen image.
+ *
+ * Usage: wrap the screen <Image> with this component. The overlay is
+ * decorative (aria-hidden); the wrapped image keeps the meaningful alt text.
+ * A separate button with data-dc-toggle="<id>" pauses / plays it.
+ *
+ * Motion: advances every ~2.8s only while on screen, pauses on hover and when
+ * the tab is hidden, and never moves for prefers-reduced-motion users.
+ */
+import abuDhabi from '../../assets/case/partnerecosystem/cards/abu-dhabi.webp';
+import santorini from '../../assets/case/partnerecosystem/cards/santorini.webp';
+import rome from '../../assets/case/partnerecosystem/cards/rome.webp';
+import london from '../../assets/case/partnerecosystem/cards/london.webp';
+import maldives from '../../assets/case/partnerecosystem/cards/maldives.webp';
+import venice from '../../assets/case/partnerecosystem/cards/venice.webp';
+import istanbul from '../../assets/case/partnerecosystem/cards/istanbul.webp';
+
+type Slot = { x: number; y: number; s: number; z: number; o: number; b: number };
+
+interface Props {
+	id: string;
+	variant: 'etihad' | 'enbd';
+}
+
+const { id, variant } = Astro.props;
+
+/* Order around the ring: front, then the right side outwards, then the left side inwards. */
+const cards = [
+	{ name: 'Abu Dhabi', img: abuDhabi },
+	{ name: 'Santorini', img: santorini },
+	{ name: 'Rome', img: rome },
+	{ name: 'London', img: london },
+	{ name: 'Maldives', img: maldives },
+	{ name: 'Venice', img: venice },
+	{ name: 'Istanbul', img: istanbul },
+];
+
+/*
+ * Slot positions measured from the Figma components.
+ * x / y: offset from the front card, as a fraction of the front card's width / height.
+ * s: scale. Index 3 (far right) and 4 (far left) are where cards wrap around.
+ */
+const layouts: Record<Props['variant'], { box: Record<string, string>; slots: Slot[] }> = {
+	etihad: {
+		// Carousel area inside the 414 × 1522 Etihad home screen
+		box: { '--l': '0%', '--t': '43.607%', '--w': '100%', '--h': '17.217%', '--fx': '27.524%', '--fw': '44.952%', '--bg': 'rgb(27 41 50)' },
+		slots: [
+			{ x: 0, y: 0, s: 1, z: 7, o: 1, b: 1 },
+			{ x: 0.6533, y: 0.124, s: 0.7485, z: 6, o: 1, b: 0.8 },
+			{ x: 0.949, y: 0.1912, s: 0.614, z: 5, o: 1, b: 0.66 },
+			{ x: 1.139, y: 0.259, s: 0.5114, z: 4, o: 0.85, b: 0.55 },
+			{ x: -0.6126, y: 0.259, s: 0.5114, z: 4, o: 0.85, b: 0.55 },
+			{ x: -0.5518, y: 0.1912, s: 0.614, z: 5, o: 1, b: 0.66 },
+			{ x: -0.3986, y: 0.124, s: 0.7485, z: 6, o: 1, b: 0.8 },
+		],
+	},
+	enbd: {
+		// Carousel area inside the 1004 × 501 Emirates NBD desktop widget
+		box: { '--l': '42.934%', '--t': '9.199%', '--w': '52.285%', '--h': '81.6%', '--fx': '22.345%', '--fw': '55.31%', '--bg': 'rgb(7 36 71)' },
+		slots: [
+			{ x: 0, y: 0, s: 1, z: 7, o: 1, b: 1 },
+			{ x: 0.5186, y: 0.1239, s: 0.748, z: 6, o: 1, b: 0.8 },
+			{ x: 0.793, y: 0.1911, s: 0.6137, z: 5, o: 1, b: 0.66 },
+			{ x: 0.95, y: 0.26, s: 0.5, z: 4, o: 0, b: 0.55 },
+			{ x: -0.45, y: 0.26, s: 0.5, z: 4, o: 0, b: 0.55 },
+			{ x: -0.3942, y: 0.1911, s: 0.6137, z: 5, o: 1, b: 0.66 },
+			{ x: -0.2622, y: 0.1239, s: 0.748, z: 6, o: 1, b: 0.8 },
+		],
+	},
+};
+
+const { box, slots } = layouts[variant];
+const boxStyle = Object.entries(box).map(([k, v]) => `${k}:${v}`).join(';');
+const slotStyle = (s: Slot) =>
+	`left:calc(var(--fx) + ${s.x} * var(--fw));top:${s.y * 100}%;transform:scale(${s.s});z-index:${s.z};opacity:${s.o};filter:brightness(${s.b})`;
+---
+
+<div class="dc-host">
+	<slot />
+	<div class:list={['dc', `dc-${variant}`]} id={id} style={boxStyle} data-slots={JSON.stringify(slots)} data-jump="4" aria-hidden="true">
+		{cards.map((c, i) => (
+			<div class:list={['dc-card', i === 0 && 'is-front']} data-off={i} style={slotStyle(slots[i])}>
+				<div class="dc-inner">
+					<img src={c.img.src} width={c.img.width} height={c.img.height} alt="" loading="lazy" decoding="async" />
+					<span class="dc-label">
+						{c.name}
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					</span>
+				</div>
+			</div>
+		))}
+	</div>
+</div>
+
+<style>
+	.dc-host {
+		position: relative;
+	}
+
+	.dc {
+		position: absolute;
+		left: var(--l);
+		top: var(--t);
+		width: var(--w);
+		height: var(--h);
+		background: var(--bg);
+		overflow: hidden;
+		pointer-events: auto;
+	}
+
+	.dc-enbd {
+		-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+		mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+	}
+
+	.dc-card {
+		position: absolute;
+		width: var(--fw);
+		height: 100%;
+		transform-origin: 0 0;
+		container-type: inline-size;
+		transition:
+			left 800ms cubic-bezier(0.45, 0, 0.2, 1),
+			top 800ms cubic-bezier(0.45, 0, 0.2, 1),
+			transform 800ms cubic-bezier(0.45, 0, 0.2, 1),
+			opacity 600ms ease,
+			filter 800ms ease;
+		will-change: transform;
+	}
+
+	.dc-card.dc-jump {
+		transition: none;
+		opacity: 0 !important;
+	}
+
+	.dc-inner {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		border-radius: 5cqw;
+		box-shadow: 0 6cqw 12cqw -6cqw rgba(0, 0, 0, 0.6);
+	}
+
+	/* Beat the page's figure/phone image rules */
+	.dc-card .dc-inner img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		object-fit: cover;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.dc-inner::after {
+		content: '';
+		position: absolute;
+		inset: 55% 0 0;
+		background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.55));
+		opacity: 0;
+		transition: opacity 500ms ease;
+	}
+
+	.dc-label {
+		position: absolute;
+		left: 8.6cqw;
+		right: 6cqw;
+		bottom: 8.6cqw;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 8.2cqw;
+		font-weight: 600;
+		line-height: 1;
+		color: #fff;
+		opacity: 0;
+		transform: translateY(3cqw);
+		transition: opacity 450ms ease, transform 450ms ease;
+	}
+
+	.dc-label svg {
+		width: 10cqw;
+		height: 10cqw;
+	}
+
+	.is-front .dc-inner::after { opacity: 1; }
+
+	.is-front .dc-label {
+		opacity: 1;
+		transform: none;
+		transition-delay: 350ms;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.dc-card,
+		.dc-label,
+		.dc-inner::after {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	document.querySelectorAll<HTMLElement>('.dc').forEach((el) => {
+		if (el.dataset.ready) return;
+		el.dataset.ready = '1';
+
+		const slots = JSON.parse(el.dataset.slots || '[]');
+		const jump = Number(el.dataset.jump);
+		const cards = Array.from(el.querySelectorAll<HTMLElement>('.dc-card'));
+		const n = cards.length;
+		const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(`[data-dc-toggle="${el.id}"]`));
+
+		let active = 0;
+		let timer: number | undefined;
+		let visible = false;
+		let hovering = false;
+		let paused = reduce.matches;
+
+		const place = (card: HTMLElement, off: number) => {
+			const s = slots[off];
+			card.style.left = `calc(var(--fx) + ${s.x} * var(--fw))`;
+			card.style.top = `${s.y * 100}%`;
+			card.style.transform = `scale(${s.s})`;
+			card.style.zIndex = String(s.z);
+			card.style.opacity = String(s.o);
+			card.style.filter = `brightness(${s.b})`;
+			card.dataset.off = String(off);
+			card.classList.toggle('is-front', off === 0);
+		};
+
+		const render = () => {
+			cards.forEach((card, i) => {
+				const off = (((i - active) % n) + n) % n;
+				const prev = Number(card.dataset.off);
+				if (prev === jump && off === jump - 1) {
+					// Wrapping from far left to far right: move without travelling across.
+					card.classList.add('dc-jump');
+					place(card, off);
+					void card.offsetWidth;
+					requestAnimationFrame(() => card.classList.remove('dc-jump'));
+				} else {
+					place(card, off);
+				}
+			});
+		};
+
+		const stop = () => {
+			if (timer) window.clearInterval(timer);
+			timer = undefined;
+		};
+
+		const sync = () => {
+			const run = visible && !paused && !hovering && !document.hidden;
+			if (run && !timer) {
+				timer = window.setInterval(() => {
+					active = (active + 1) % n;
+					render();
+				}, 2800);
+			} else if (!run) {
+				stop();
+			}
+			buttons.forEach((b) => {
+				b.setAttribute('aria-pressed', String(paused));
+				const label = b.querySelector('[data-label]');
+				if (label) label.textContent = paused ? 'Play animation' : 'Pause animation';
+				b.classList.toggle('is-paused', paused);
+			});
+		};
+
+		new IntersectionObserver(
+			(entries) => {
+				visible = entries[0].isIntersecting;
+				sync();
+			},
+			{ threshold: 0.35 },
+		).observe(el);
+
+		const host = el.parentElement;
+		host?.addEventListener('mouseenter', () => { hovering = true; sync(); });
+		host?.addEventListener('mouseleave', () => { hovering = false; sync(); });
+		document.addEventListener('visibilitychange', sync);
+		reduce.addEventListener('change', () => { paused = reduce.matches; sync(); });
+
+		buttons.forEach((b) =>
+			b.addEventListener('click', () => {
+				paused = !paused;
+				sync();
+			}),
+		);
+
+		sync();
+	});
+</script>
