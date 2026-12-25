@@ -1,54 +1,60 @@
 ---
 /*
  * Live thumbnail for the Design to code case study.
- * A simple block version of the Review booking screen: a lime line sweeps across
- * the Figma frame and turns it into the generated frontend, holds, then resets.
- * Pure HTML/CSS, no images. Motion only runs while the card is on screen and
+ * The Review booking screen: a lime line sweeps across the Figma frame and turns
+ * it into the generated frontend, holds, then resets. Both screens are the
+ * restyled, anonymised versions used on the case study page. Motion only runs while the card is on screen and
  * never for reduced-motion users (they see the generated frontend).
  */
+import { getImage } from 'astro:assets';
+import designReview from '../../assets/case/designtocode/design-review.webp';
+import generatedReview from '../../assets/case/designtocode/generated-review.webp';
+
 interface Props {
 	alt: string;
 }
 
 const { alt } = Astro.props;
+
+const [design, generated] = await Promise.all([
+	getImage({ src: designReview, width: 1600, format: 'avif', quality: 82 }),
+	getImage({ src: generatedReview, width: 1600, format: 'avif', quality: 82 }),
+]);
 ---
 
 <div class="dc" role="img" aria-label={alt} data-dc-thumb>
 	<div class="dc-win" aria-hidden="true">
 		<div class="dc-ly dc-fig">
-			<div class="dc-lbl">Figma · Review booking</div>
-			<div class="dc-frame is-wire">
-				<span class="dc-h" style="left:calc(-12.5 * var(--u));top:calc(-12.5 * var(--u))"></span>
-				<span class="dc-h" style="right:calc(-12.5 * var(--u));top:calc(-12.5 * var(--u))"></span>
-				<span class="dc-h" style="left:calc(-12.5 * var(--u));bottom:calc(-12.5 * var(--u))"></span>
-				<span class="dc-h" style="right:calc(-12.5 * var(--u));bottom:calc(-12.5 * var(--u))"></span>
-				<div class="dc-grid">
-					<div>
-						<div class="dc-c"><div class="dc-t"></div><div class="dc-two"><div class="dc-f"></div><div class="dc-f"></div><div class="dc-f"></div><div class="dc-f"></div></div></div>
-						<div class="dc-c dc-gap"><div class="dc-t" style="width:55%"></div><div class="dc-f"></div><div class="dc-f"></div><div class="dc-f"></div></div>
-						<div class="dc-btn"></div>
-					</div>
-					<div>
-						<div class="dc-c"><div class="dc-t"></div><div class="dc-pitch"></div><div class="dc-f"></div></div>
-						<div class="dc-c dc-gap"><div class="dc-t" style="width:60%"></div><div class="dc-f"></div></div>
-					</div>
+			<div class="fg-bar">
+				<span class="fg-menu"><i></i><i></i><i></i></span>
+				<span class="fg-tools"><span class="fg-tool is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6 2-3 6z"/></svg></span><span class="fg-tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg></span><span class="fg-tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1"/></svg></span><span class="fg-tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 7-7 11-7-11z"/><circle cx="12" cy="11" r="1.5"/></svg></span><span class="fg-tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14M12 5v14"/></svg></span></span>
+				<span class="fg-file">Sports booking / <b>Review booking</b></span>
+				<span class="fg-right"><span class="fg-av"></span><span class="fg-share">Share</span><span class="fg-zoom">50%</span></span>
+			</div>
+			<div class="fg-left">
+				<div class="fg-tabs"><b>Layers</b><span>Assets</span></div>
+				<div class="fg-row is-sel" style="padding-left:calc(16 * var(--u))"><span class="fg-ico is-frame"></span>Review booking</div><div class="fg-row" style="padding-left:calc(38 * var(--u))"><span class="fg-ico"></span>Header</div><div class="fg-row" style="padding-left:calc(38 * var(--u))"><span class="fg-ico"></span>Progress steps</div><div class="fg-row" style="padding-left:calc(38 * var(--u))"><span class="fg-ico"></span>Your details</div><div class="fg-row" style="padding-left:calc(38 * var(--u))"><span class="fg-ico"></span>Attendee information</div><div class="fg-row" style="padding-left:calc(38 * var(--u))"><span class="fg-ico"></span>Ticket coverage</div><div class="fg-row" style="padding-left:calc(38 * var(--u))"><span class="fg-ico"></span>Go to payment</div><div class="fg-row" style="padding-left:calc(38 * var(--u))"><span class="fg-ico"></span>Booking summary</div><div class="fg-row" style="padding-left:calc(38 * var(--u))"><span class="fg-ico"></span>Price break-up</div><div class="fg-row" style="padding-left:calc(38 * var(--u))"><span class="fg-ico"></span>Side navigation</div>
+			</div>
+			<div class="fg-right-panel">
+				<div class="fg-tabs"><b>Design</b><span>Prototype</span></div>
+				<div class="fg-sec"><div class="fg-h">Frame</div><div class="fg-kv"><span>W</span>1440</div><div class="fg-kv"><span>H</span>1474</div></div>
+				<div class="fg-sec"><div class="fg-h">Fill</div><div class="fg-sw"><i style="background:#F4F1EA"></i>F4F1EA</div></div>
+				<div class="fg-sec"><div class="fg-h">Auto layout</div><div class="fg-kv"><span>Gap</span>24</div><div class="fg-kv"><span>Pad</span>40</div></div>
+				<div class="fg-sec"><div class="fg-h">Corner radius</div><div class="fg-kv"><span>R</span>6</div></div>
+			</div>
+			<div class="fg-canvas">
+				<div class="fg-flabel">Review booking</div>
+				<div class="dc-shot fg-frame">
+					<img src={design.src} alt="" decoding="async" loading="lazy" />
+					<span class="dc-h" style="left:0;top:0"></span>
+					<span class="dc-h" style="right:0;top:0"></span>
 				</div>
 			</div>
 		</div>
 
 		<div class="dc-ly dc-code">
-			<div class="dc-bar"><i></i><i></i><i></i><span>Generated frontend · preview</span></div>
-			<div class="dc-grid dc-grid-code">
-				<div>
-					<div class="dc-c"><div class="dc-t"></div><div class="dc-two"><div class="dc-f"></div><div class="dc-f"></div><div class="dc-f"></div><div class="dc-f"></div></div></div>
-					<div class="dc-c dc-gap"><div class="dc-t" style="width:55%"></div><div class="dc-f"></div><div class="dc-f"></div><div class="dc-f"></div></div>
-					<div class="dc-btn"></div>
-				</div>
-				<div>
-					<div class="dc-c"><div class="dc-t"></div><div class="dc-pitch"></div><div class="dc-f"></div></div>
-					<div class="dc-c dc-gap"><div class="dc-t" style="width:60%"></div><div class="dc-f dc-lime"></div></div>
-				</div>
-			</div>
+			<div class="dc-top dc-bar"><i></i><i></i><i></i><span>Generated frontend · preview</span></div>
+			<div class="dc-shot"><img src={generated.src} alt="" decoding="async" loading="lazy" /></div>
 		</div>
 
 		<div class="dc-line"></div>
@@ -84,107 +90,65 @@ const { alt } = Astro.props;
 		overflow: hidden;
 	}
 
-	/* Design layer */
-	.dc-fig {
-		background: #d9d5cc;
-		padding: calc(55 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u));
-	}
-
-	.dc-lbl {
+	/* Top band: Figma canvas label on one layer, browser bar on the other */
+	.dc-top {
+		height: calc(65 * var(--u));
+		display: flex;
+		align-items: center;
+		gap: calc(14 * var(--u));
+		padding: 0 calc(28 * var(--u));
 		font-family: 'DM Sans', 'Manrope Variable', 'Manrope', sans-serif;
-		font-size: calc(27 * var(--u));
+		font-size: calc(26 * var(--u));
 		line-height: 1;
 		color: #6b7078;
-		margin-bottom: calc(15 * var(--u));
 	}
 
-	.dc-frame {
+	.dc-top b {
+		width: calc(18 * var(--u));
+		height: calc(18 * var(--u));
+		border: calc(2.5 * var(--u)) solid #6b7078;
+		border-radius: calc(4 * var(--u));
+	}
+
+	.dc-fig { background: #d9d5cc; }
+
+	.dc-shot {
 		position: relative;
-		height: calc(740 * var(--u));
-		background: var(--paper);
-		outline: calc(5 * var(--u)) solid #2f6bff;
+		height: calc(810 * var(--u));
+		overflow: hidden;
+	}
+
+	.dc-shot img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	/* Figma selection box around the frame */
+	.dc-sel {
+		position: absolute;
+		inset: calc(6 * var(--u)) calc(6 * var(--u)) calc(-20 * var(--u));
+		border: calc(5 * var(--u)) solid #2f6bff;
+		pointer-events: none;
 	}
 
 	.dc-h {
 		position: absolute;
-		width: calc(20 * var(--u));
-		height: calc(20 * var(--u));
+		width: calc(22 * var(--u));
+		height: calc(22 * var(--u));
+		margin: calc(-2 * var(--u));
 		background: #fff;
 		border: calc(5 * var(--u)) solid #2f6bff;
 	}
 
-	/* Screen blocks, shared by both layers */
-	.dc-grid {
-		display: grid;
-		grid-template-columns: 1fr calc(325 * var(--u));
-		gap: calc(20 * var(--u));
-		padding: calc(25 * var(--u));
-	}
+	.dc-h[style*='bottom'] { display: none; }
 
-	.dc-grid-code { padding: calc(57 * var(--u)) calc(65 * var(--u)); }
-
-	.dc-c {
-		background: #fff;
-		border-radius: calc(12 * var(--u));
-		padding: calc(20 * var(--u));
-	}
-
-	.dc-gap { margin-top: calc(20 * var(--u)); }
-
-	.dc-t {
-		height: calc(15 * var(--u));
-		width: 40%;
-		border-radius: calc(8 * var(--u));
-		background: var(--ink);
-		margin-bottom: calc(20 * var(--u));
-	}
-
-	.dc-two {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		column-gap: calc(15 * var(--u));
-	}
-
-	.dc-f {
-		height: calc(35 * var(--u));
-		border-radius: calc(10 * var(--u));
-		background: var(--paper);
-		margin-bottom: calc(15 * var(--u));
-	}
-
-	.dc-pitch {
-		height: calc(100 * var(--u));
-		border-radius: calc(10 * var(--u));
-		background: #2f6b40;
-		margin-bottom: calc(15 * var(--u));
-	}
-
-	.dc-btn {
-		height: calc(55 * var(--u));
-		border-radius: calc(12 * var(--u));
-		background: var(--ink);
-		margin-top: calc(20 * var(--u));
-	}
-
-	.dc-lime { background: #d4ff3a; }
-
-	/* Wireframe look for the design layer */
-	.is-wire .dc-c { background: transparent; border: calc(3.5 * var(--u)) solid var(--line); }
-	.is-wire .dc-t { background: #9a9ea5; }
-	.is-wire .dc-f { background: transparent; border: calc(2.5 * var(--u)) solid #c9ccd1; }
-	.is-wire .dc-btn { background: #c9ccd1; }
-	.is-wire .dc-pitch { background: transparent; border: calc(3.5 * var(--u)) dashed var(--line); }
-
-	/* Code layer */
-	.dc-code { background: var(--paper); }
+	.dc-code { background: #f4f1ea; }
 
 	.dc-bar {
-		height: calc(65 * var(--u));
-		background: var(--ink);
-		display: flex;
-		align-items: center;
+		background: #101418;
 		gap: calc(15 * var(--u));
-		padding: 0 calc(25 * var(--u));
+		color: #aeb4bc;
 	}
 
 	.dc-bar i {
@@ -196,12 +160,65 @@ const { alt } = Astro.props;
 
 	.dc-bar span {
 		margin-left: calc(20 * var(--u));
-		font-family: 'DM Sans', 'Manrope Variable', 'Manrope', sans-serif;
-		font-size: calc(27 * var(--u));
-		line-height: 1;
-		color: #aeb4bc;
 		white-space: nowrap;
 	}
+
+	.dc-win { box-shadow: 0 calc(50 * var(--u)) calc(90 * var(--u)) calc(-40 * var(--u)) rgba(16, 20, 24, 0.35); border-radius: calc(25 * var(--u)); }
+
+
+	/* ---------- Figma-like editor (generic UI, no logo) ---------- */
+	.dc-fig { background: #e6e6e6; font-family: 'Inter', 'DM Sans', 'Manrope Variable', sans-serif; color: #333; }
+
+	.fg-bar {
+		position: absolute; left: 0; right: 0; top: 0;
+		height: calc(65 * var(--u));
+		background: #2c2c2c;
+		display: flex; align-items: center; gap: calc(18 * var(--u));
+		padding: 0 calc(20 * var(--u));
+		color: #e6e6e6;
+		font-size: calc(19 * var(--u));
+	}
+
+	.fg-menu { display: grid; gap: calc(4 * var(--u)); width: calc(22 * var(--u)); }
+	.fg-menu i { height: calc(3 * var(--u)); background: #bdbdbd; border-radius: 2px; }
+	.fg-tools { display: flex; gap: calc(6 * var(--u)); }
+	.fg-tool { width: calc(42 * var(--u)); height: calc(42 * var(--u)); border-radius: calc(6 * var(--u)); display: grid; place-items: center; color: #d0d0d0; }
+	.fg-tool svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+	.fg-tool.is-on { background: #3b82f6; color: #fff; }
+	.fg-file { margin: 0 auto; color: #a8a8a8; white-space: nowrap; }
+	.fg-file b { color: #fff; font-weight: 500; }
+	.fg-right { display: flex; align-items: center; gap: calc(14 * var(--u)); }
+	.fg-av { width: calc(30 * var(--u)); height: calc(30 * var(--u)); border-radius: 50%; background: #d4ff3a; }
+	.fg-share { background: #3b82f6; color: #fff; border-radius: calc(6 * var(--u)); padding: calc(7 * var(--u)) calc(16 * var(--u)); font-weight: 500; }
+	.fg-zoom { color: #bdbdbd; }
+
+	.fg-left, .fg-right-panel {
+		position: absolute; top: calc(65 * var(--u)); bottom: 0;
+		background: #fff;
+		font-size: calc(17 * var(--u));
+	}
+	.fg-left { left: 0; width: calc(230 * var(--u)); border-right: 1px solid #e3e3e3; }
+	.fg-right-panel { right: 0; width: calc(220 * var(--u)); border-left: 1px solid #e3e3e3; }
+
+	.fg-tabs { display: flex; gap: calc(18 * var(--u)); padding: calc(18 * var(--u)) calc(16 * var(--u)); border-bottom: 1px solid #ececec; color: #999; }
+	.fg-tabs b { color: #222; font-weight: 600; }
+
+	.fg-row { display: flex; align-items: center; gap: calc(10 * var(--u)); height: calc(36 * var(--u)); padding-right: calc(10 * var(--u)); white-space: nowrap; overflow: hidden; color: #444; }
+	.fg-row.is-sel { background: #e5efff; color: #1e5fd8; font-weight: 600; }
+	.fg-ico { flex: none; width: calc(14 * var(--u)); height: calc(14 * var(--u)); border: calc(2 * var(--u)) solid #9a9a9a; border-radius: calc(3 * var(--u)); }
+	.fg-ico.is-frame { border: 0; background: linear-gradient(currentColor, currentColor) 30% 0 / calc(2 * var(--u)) 100% no-repeat, linear-gradient(currentColor, currentColor) 70% 0 / calc(2 * var(--u)) 100% no-repeat, linear-gradient(currentColor, currentColor) 0 30% / 100% calc(2 * var(--u)) no-repeat, linear-gradient(currentColor, currentColor) 0 70% / 100% calc(2 * var(--u)) no-repeat; }
+
+	.fg-sec { padding: calc(14 * var(--u)) calc(16 * var(--u)); border-bottom: 1px solid #ececec; }
+	.fg-h { font-weight: 600; color: #222; margin-bottom: calc(10 * var(--u)); }
+	.fg-kv { display: inline-flex; gap: calc(8 * var(--u)); width: 46%; background: #f3f3f3; border-radius: calc(5 * var(--u)); padding: calc(6 * var(--u)) calc(8 * var(--u)); margin: 0 2% calc(6 * var(--u)) 0; color: #333; }
+	.fg-kv span { color: #999; }
+	.fg-sw { display: flex; align-items: center; gap: calc(10 * var(--u)); color: #333; }
+	.fg-sw i { width: calc(22 * var(--u)); height: calc(22 * var(--u)); border-radius: calc(4 * var(--u)); border: 1px solid #ddd; }
+
+	.fg-canvas { position: absolute; top: calc(65 * var(--u)); bottom: 0; left: calc(230 * var(--u)); right: calc(220 * var(--u)); overflow: hidden; }
+	.fg-flabel { position: absolute; left: calc(46 * var(--u)); top: calc(34 * var(--u)); font-size: calc(16 * var(--u)); color: #3b82f6; font-weight: 500; }
+	.fg-frame { position: absolute !important; left: calc(46 * var(--u)); right: calc(46 * var(--u)); top: calc(60 * var(--u)); height: auto !important; outline: calc(4 * var(--u)) solid #3b82f6; overflow: visible !important; box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(0,0,0,.08); }
+	.fg-frame .dc-h { border-color: #3b82f6; margin: calc(-11 * var(--u)); }
 
 	/* The wipe */
 	.dc-line {
