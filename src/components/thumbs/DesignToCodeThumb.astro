@@ -1,320 +1,247 @@
 ---
 /*
  * Live thumbnail for the Design to code case study.
- * The Figma frame stays as the design. In the browser and on the phone, the
- * generated screen starts as a wireframe and its blocks fill in one by one,
- * then it resets and loops.
- * Screens are restyled and anonymised. Motion only runs while the card is on
- * screen and never for reduced-motion users (they see the finished screens).
+ * A simple block version of the Review booking screen: a lime line sweeps across
+ * the Figma frame and turns it into the generated frontend, holds, then resets.
+ * Pure HTML/CSS, no images. Motion only runs while the card is on screen and
+ * never for reduced-motion users (they see the generated frontend).
  */
-import { getImage } from 'astro:assets';
-import designFrame from '../../assets/case/designtocode/design-review.webp';
-import deskFinal from '../../assets/case/designtocode/thumb/desk-final.webp';
-import deskWire from '../../assets/case/designtocode/thumb/desk-wire.webp';
-import mobFinal from '../../assets/case/designtocode/thumb/mob-final.webp';
-import mobWire from '../../assets/case/designtocode/thumb/mob-wire.webp';
-
 interface Props {
 	alt: string;
 }
 
 const { alt } = Astro.props;
-
-const q = 82;
-const [figma, dFinal, dWire, mFinal, mWire] = await Promise.all([
-	getImage({ src: designFrame, width: 1200, format: 'avif', quality: q }),
-	getImage({ src: deskFinal, width: 1400, format: 'avif', quality: q }),
-	getImage({ src: deskWire, width: 1400, format: 'avif', quality: q }),
-	getImage({ src: mobFinal, width: 520, format: 'avif', quality: q }),
-	getImage({ src: mobWire, width: 520, format: 'avif', quality: q }),
-]);
-
-/* One loop: wireframe → blocks fill in → hold → back to wireframe */
-const T = 7;
-const OUT = 6;
-const pct = (t: number) => `${((t / T) * 100).toFixed(3)}%`;
-
-/* Blocks in screen pixels: [name, x, y, w, h] — desktop screen is 1440 wide, phone 390 */
-const desk: [string, number, number, number, number][] = [
-	['side', 0, 0, 72, 1454],
-	['head', 72, 0, 1368, 56],
-	['prog', 112, 66, 1288, 32],
-	['c1', 112, 108, 751, 466],
-	['r1', 890, 108, 510, 286],
-	['c2', 112, 598, 751, 448],
-	['r2', 890, 406, 510, 195],
-	['c3', 112, 1070, 751, 234],
-	['btn', 112, 1344, 751, 70],
-];
-const mob: [string, number, number, number, number][] = [
-	['head', 0, 0, 390, 56],
-	['prog', 0, 56, 390, 54],
-	['sum', 20, 110, 350, 286],
-	['price', 20, 412, 350, 195],
-	['det', 20, 623, 350, 127],
-	['bar', 0, 750, 390, 94],
-];
-
-const PAD = 3;
-const block = (screenW: number, [n, x, y, w, h]: [string, number, number, number, number], start: number, prefix: string) => {
-	const x0 = Math.max(0, x - PAD);
-	const y0 = Math.max(0, y - PAD);
-	const k = (v: number) => `${((v / screenW) * 100).toFixed(4)}cqw`;
-	return {
-		name: `${prefix}${n}`,
-		start,
-		style: [
-			`left:${k(x0)}`,
-			`top:${k(y0)}`,
-			`width:${k(w + PAD * 2)}`,
-			`height:${k(h + PAD * 2)}`,
-			`background-position:${k(-x0)} ${k(-y0)}`,
-			`animation-name:${prefix}${n}`,
-		].join(';'),
-	};
-};
-
-const deskBlocks = desk.map((b, i) => block(1440, b, 0.9 + i * 0.22, 'dtcd-'));
-const mobBlocks = mob.map((b, i) => block(390, b, 2.3 + i * 0.2, 'dtcm-'));
-
-const keyframes = [...deskBlocks, ...mobBlocks]
-	.map(
-		(b) =>
-			`@keyframes ${b.name}{0%,${pct(b.start)}{opacity:0;transform:translateY(calc(6 * var(--u)))}${pct(b.start + 0.45)},${pct(OUT)}{opacity:1;transform:none}${pct(OUT + 0.55)},100%{opacity:0;transform:none}}`,
-	)
-	.join('');
 ---
 
 <div class="dc" role="img" aria-label={alt} data-dc-thumb>
-	<div class="dc-stage" aria-hidden="true">
-		<div class="dc-pill"><span class="dc-sq"><i></i><i></i><i></i></span>design<span class="dc-arrow">→</span>code</div>
-
-		<div class="dc-canvas">
-			<div class="dc-lbl"><b></b>Review booking</div>
-			<div class="dc-frame">
-				<img src={figma.src} alt="" decoding="async" loading="lazy" />
-				<span class="dc-h" style="left:calc(-8 * var(--u));top:calc(-8 * var(--u))"></span>
-				<span class="dc-h" style="right:calc(-8 * var(--u));top:calc(-8 * var(--u))"></span>
+	<div class="dc-win" aria-hidden="true">
+		<div class="dc-ly dc-fig">
+			<div class="dc-lbl">Figma · Review booking</div>
+			<div class="dc-frame is-wire">
+				<span class="dc-h" style="left:calc(-12.5 * var(--u));top:calc(-12.5 * var(--u))"></span>
+				<span class="dc-h" style="right:calc(-12.5 * var(--u));top:calc(-12.5 * var(--u))"></span>
+				<span class="dc-h" style="left:calc(-12.5 * var(--u));bottom:calc(-12.5 * var(--u))"></span>
+				<span class="dc-h" style="right:calc(-12.5 * var(--u));bottom:calc(-12.5 * var(--u))"></span>
+				<div class="dc-grid">
+					<div>
+						<div class="dc-c"><div class="dc-t"></div><div class="dc-two"><div class="dc-f"></div><div class="dc-f"></div><div class="dc-f"></div><div class="dc-f"></div></div></div>
+						<div class="dc-c dc-gap"><div class="dc-t" style="width:55%"></div><div class="dc-f"></div><div class="dc-f"></div><div class="dc-f"></div></div>
+						<div class="dc-btn"></div>
+					</div>
+					<div>
+						<div class="dc-c"><div class="dc-t"></div><div class="dc-pitch"></div><div class="dc-f"></div></div>
+						<div class="dc-c dc-gap"><div class="dc-t" style="width:60%"></div><div class="dc-f"></div></div>
+					</div>
+				</div>
 			</div>
 		</div>
 
-		<div class="dc-browser">
+		<div class="dc-ly dc-code">
 			<div class="dc-bar"><i></i><i></i><i></i><span>Generated frontend · preview</span></div>
-			<div class="dc-scr" style={`--img:url(${dFinal.src})`}>
-				<img src={dWire.src} alt="" decoding="async" loading="lazy" />
-				{deskBlocks.map((b) => <div class="dc-ov" style={b.style}></div>)}
+			<div class="dc-grid dc-grid-code">
+				<div>
+					<div class="dc-c"><div class="dc-t"></div><div class="dc-two"><div class="dc-f"></div><div class="dc-f"></div><div class="dc-f"></div><div class="dc-f"></div></div></div>
+					<div class="dc-c dc-gap"><div class="dc-t" style="width:55%"></div><div class="dc-f"></div><div class="dc-f"></div><div class="dc-f"></div></div>
+					<div class="dc-btn"></div>
+				</div>
+				<div>
+					<div class="dc-c"><div class="dc-t"></div><div class="dc-pitch"></div><div class="dc-f"></div></div>
+					<div class="dc-c dc-gap"><div class="dc-t" style="width:60%"></div><div class="dc-f dc-lime"></div></div>
+				</div>
 			</div>
 		</div>
 
-		<div class="dc-phone">
-			<div class="dc-scr dc-scr-m" style={`--img:url(${mFinal.src})`}>
-				<img src={mWire.src} alt="" decoding="async" loading="lazy" />
-				{mobBlocks.map((b) => <div class="dc-ov" style={b.style}></div>)}
-			</div>
-		</div>
+		<div class="dc-line"></div>
 	</div>
 </div>
 
-<style is:global set:html={keyframes}></style>
-
 <style>
-	/* --u = one pixel of the 1600 × 1200 design, so everything scales with the card */
+	/* --u = one pixel of a 1600 × 1200 card, so everything scales with the card */
 	.dc {
 		--u: calc(100cqw / 1600);
+		--ink: #101418;
+		--paper: #f4f1ea;
+		--line: #b6b9be;
 		position: absolute;
 		inset: 0;
 		container-type: inline-size;
 		overflow: hidden;
-		font-family: 'DM Sans', 'Manrope Variable', 'Manrope', sans-serif;
-		background:
-			radial-gradient(120% 90% at 100% 0%, #e6f3b8 0%, rgba(230, 243, 184, 0) 55%),
-			linear-gradient(160deg, #f1efe9 0%, #e9e6de 100%);
+		background: #ece9e1;
 	}
 
-	.dc-stage {
+	.dc-win {
+		position: absolute;
+		left: calc(150 * var(--u));
+		top: calc(162 * var(--u));
+		width: calc(1300 * var(--u));
+		height: calc(875 * var(--u));
+	}
+
+	.dc-ly {
 		position: absolute;
 		inset: 0;
+		border-radius: calc(25 * var(--u));
+		overflow: hidden;
 	}
 
-	.dc-pill {
-		position: absolute;
-		left: calc(96 * var(--u));
-		top: calc(96 * var(--u));
-		height: calc(80 * var(--u));
-		padding: 0 calc(34 * var(--u)) 0 calc(26 * var(--u));
-		border-radius: calc(40 * var(--u));
-		background: #fff;
-		display: flex;
-		align-items: center;
-		gap: calc(18 * var(--u));
-		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-		font-size: calc(30 * var(--u));
-		color: #101418;
-		box-shadow: 0 calc(18 * var(--u)) calc(40 * var(--u)) calc(-18 * var(--u)) rgba(16, 20, 24, 0.25);
-	}
-
-	.dc-sq {
-		display: flex;
-		gap: calc(6 * var(--u));
-	}
-
-	.dc-sq i {
-		width: calc(16 * var(--u));
-		height: calc(16 * var(--u));
-		border-radius: calc(4 * var(--u));
-		background: #101418;
-	}
-
-	.dc-sq i:nth-child(2) { background: #d4ff3a; }
-	.dc-sq i:nth-child(3) { background: #9a9ea5; }
-	.dc-arrow { color: #7c8a2a; }
-
-	.dc-canvas {
-		position: absolute;
-		left: calc(96 * var(--u));
-		top: calc(250 * var(--u));
-		width: calc(860 * var(--u));
-		height: calc(1100 * var(--u));
-		padding: calc(46 * var(--u)) calc(40 * var(--u));
-		border-radius: calc(22 * var(--u));
-		background: #e3e0d8;
+	/* Design layer */
+	.dc-fig {
+		background: #d9d5cc;
+		padding: calc(55 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u));
 	}
 
 	.dc-lbl {
-		display: flex;
-		align-items: center;
-		gap: calc(10 * var(--u));
-		margin-bottom: calc(12 * var(--u));
-		font-size: calc(20 * var(--u));
+		font-family: 'DM Sans', 'Manrope Variable', 'Manrope', sans-serif;
+		font-size: calc(27 * var(--u));
+		line-height: 1;
 		color: #6b7078;
-	}
-
-	.dc-lbl b {
-		width: calc(14 * var(--u));
-		height: calc(14 * var(--u));
-		border: calc(2 * var(--u)) solid #6b7078;
-		border-radius: calc(3 * var(--u));
+		margin-bottom: calc(15 * var(--u));
 	}
 
 	.dc-frame {
 		position: relative;
-		outline: calc(3 * var(--u)) solid #2f6bff;
-	}
-
-	.dc-frame img {
-		display: block;
-		width: calc(780 * var(--u));
-		height: auto;
+		height: calc(740 * var(--u));
+		background: var(--paper);
+		outline: calc(5 * var(--u)) solid #2f6bff;
 	}
 
 	.dc-h {
 		position: absolute;
-		width: calc(14 * var(--u));
-		height: calc(14 * var(--u));
+		width: calc(20 * var(--u));
+		height: calc(20 * var(--u));
 		background: #fff;
-		border: calc(3 * var(--u)) solid #2f6bff;
+		border: calc(5 * var(--u)) solid #2f6bff;
 	}
 
-	.dc-browser {
-		position: absolute;
-		left: calc(640 * var(--u));
-		top: calc(360 * var(--u));
-		width: calc(880 * var(--u));
-		border-radius: calc(18 * var(--u));
-		overflow: hidden;
-		background: #fff;
-		box-shadow: 0 calc(50 * var(--u)) calc(90 * var(--u)) calc(-30 * var(--u)) rgba(16, 20, 24, 0.45), 0 0 0 1px rgba(16, 20, 24, 0.08);
+	/* Screen blocks, shared by both layers */
+	.dc-grid {
+		display: grid;
+		grid-template-columns: 1fr calc(325 * var(--u));
+		gap: calc(20 * var(--u));
+		padding: calc(25 * var(--u));
 	}
+
+	.dc-grid-code { padding: calc(57 * var(--u)) calc(65 * var(--u)); }
+
+	.dc-c {
+		background: #fff;
+		border-radius: calc(12 * var(--u));
+		padding: calc(20 * var(--u));
+	}
+
+	.dc-gap { margin-top: calc(20 * var(--u)); }
+
+	.dc-t {
+		height: calc(15 * var(--u));
+		width: 40%;
+		border-radius: calc(8 * var(--u));
+		background: var(--ink);
+		margin-bottom: calc(20 * var(--u));
+	}
+
+	.dc-two {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: calc(15 * var(--u));
+	}
+
+	.dc-f {
+		height: calc(35 * var(--u));
+		border-radius: calc(10 * var(--u));
+		background: var(--paper);
+		margin-bottom: calc(15 * var(--u));
+	}
+
+	.dc-pitch {
+		height: calc(100 * var(--u));
+		border-radius: calc(10 * var(--u));
+		background: #2f6b40;
+		margin-bottom: calc(15 * var(--u));
+	}
+
+	.dc-btn {
+		height: calc(55 * var(--u));
+		border-radius: calc(12 * var(--u));
+		background: var(--ink);
+		margin-top: calc(20 * var(--u));
+	}
+
+	.dc-lime { background: #d4ff3a; }
+
+	/* Wireframe look for the design layer */
+	.is-wire .dc-c { background: transparent; border: calc(3.5 * var(--u)) solid var(--line); }
+	.is-wire .dc-t { background: #9a9ea5; }
+	.is-wire .dc-f { background: transparent; border: calc(2.5 * var(--u)) solid #c9ccd1; }
+	.is-wire .dc-btn { background: #c9ccd1; }
+	.is-wire .dc-pitch { background: transparent; border: calc(3.5 * var(--u)) dashed var(--line); }
+
+	/* Code layer */
+	.dc-code { background: var(--paper); }
 
 	.dc-bar {
-		height: calc(46 * var(--u));
-		background: #101418;
+		height: calc(65 * var(--u));
+		background: var(--ink);
 		display: flex;
 		align-items: center;
-		gap: calc(9 * var(--u));
-		padding: 0 calc(18 * var(--u));
+		gap: calc(15 * var(--u));
+		padding: 0 calc(25 * var(--u));
 	}
 
 	.dc-bar i {
-		width: calc(12 * var(--u));
-		height: calc(12 * var(--u));
+		width: calc(17 * var(--u));
+		height: calc(17 * var(--u));
 		border-radius: 50%;
 		background: #3a424c;
 	}
 
 	.dc-bar span {
-		margin-left: calc(18 * var(--u));
-		height: calc(26 * var(--u));
-		flex: 1;
-		max-width: calc(420 * var(--u));
-		border-radius: calc(6 * var(--u));
-		background: #2a333d;
+		margin-left: calc(20 * var(--u));
+		font-family: 'DM Sans', 'Manrope Variable', 'Manrope', sans-serif;
+		font-size: calc(27 * var(--u));
+		line-height: 1;
 		color: #aeb4bc;
-		font-size: calc(14 * var(--u));
-		display: flex;
-		align-items: center;
-		padding: 0 calc(12 * var(--u));
+		white-space: nowrap;
 	}
 
-	.dc-phone {
+	/* The wipe */
+	.dc-line {
 		position: absolute;
-		left: calc(1330 * var(--u));
-		top: calc(610 * var(--u));
-		width: calc(250 * var(--u));
-		padding: calc(9 * var(--u));
-		border-radius: calc(40 * var(--u));
-		background: #101418;
-		box-shadow: 0 calc(40 * var(--u)) calc(80 * var(--u)) calc(-24 * var(--u)) rgba(16, 20, 24, 0.5);
+		top: calc(-15 * var(--u));
+		bottom: calc(-15 * var(--u));
+		left: 0;
+		width: calc(7 * var(--u));
+		margin-left: calc(-3.5 * var(--u));
+		border-radius: calc(4 * var(--u));
+		background: #d4ff3a;
+		opacity: 0;
 	}
 
-	/* A screen: wireframe image underneath, finished blocks on top */
-	.dc-scr {
-		position: relative;
-		container-type: inline-size;
+	.dc.is-play .dc-code { animation: dc-wipe 6s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+	.dc.is-play .dc-line { animation: dc-move 6s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+
+	@keyframes dc-wipe {
+		0%, 12% { clip-path: inset(0 100% 0 0); }
+		50%, 80% { clip-path: inset(0 0 0 0); }
+		95%, 100% { clip-path: inset(0 100% 0 0); }
 	}
 
-	.dc-scr-m {
-		border-radius: calc(32 * var(--u));
-		overflow: hidden;
-	}
-
-	.dc-scr img {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-
-	.dc-ov {
-		position: absolute;
-		background-image: var(--img);
-		background-repeat: no-repeat;
-		background-size: 100cqw auto;
-		animation-duration: 7s;
-		animation-timing-function: linear;
-		animation-iteration-count: infinite;
-		animation-play-state: paused;
-		animation-delay: 0s;
-		opacity: 1;
-	}
-
-	/* Not playing: show the finished screens */
-	.dc:not(.is-play) .dc-ov {
-		animation-name: none !important;
+	@keyframes dc-move {
+		0%, 12% { left: 0; opacity: 1; }
+		50% { left: 100%; opacity: 1; }
+		55%, 100% { left: 100%; opacity: 0; }
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.dc-ov { animation-name: none !important; }
+		.dc.is-play .dc-code,
+		.dc.is-play .dc-line { animation: none; }
 	}
-
-	.dc.is-play .dc-ov { animation-play-state: running; }
 </style>
 
 <script>
 	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 	document.querySelectorAll<HTMLElement>('[data-dc-thumb]').forEach((root) => {
 		const start = () => {
-			if (reduce.matches || root.classList.contains('is-play')) return;
-			root.classList.add('is-play');
+			if (!reduce.matches) root.classList.add('is-play');
 		};
 		const stop = () => root.classList.remove('is-play');
 		new IntersectionObserver((entries) => {
