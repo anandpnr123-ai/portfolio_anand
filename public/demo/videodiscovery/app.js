@@ -34,10 +34,9 @@ const FEED = [
 ];
 const GALLERY = ['street', 'pool', 'bath', 'room', 'sail', 'tower'];
 const FLOWS = [
-  ['search', 'Search to Top picks', 'Landing page, search, loading, results'],
-  ['top', 'Browse Top picks', 'Video cards, reviews, gallery, the end of the list'],
-  ['views', 'Switch views', 'Top picks, List and Map side by side'],
-  ['feed', 'Inspiration first', 'The Variant: open on a full-screen video feed'],
+  ['top', 'Browse Top picks', 'Video cards, reviews, gallery'],
+  ['views', 'Switch views', 'Top picks, List and Map'],
+  ['feed', 'Inspiration first', 'Full-screen video feed'],
 ];
 const NOTES = {
   explore: ['The existing landing page', 'This is the Control in the Inspiration-first experiment. Tap the search field to look for a stay, or Discover to see the video feed.'],
@@ -177,16 +176,16 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.ovl) closeOvl(); });
 
 /* ---------- setup ---------- */
-$('#flows').innerHTML = FLOWS.map(([k, t, s], i) => `<li><button type="button" data-flow="${k}"><i>0${i + 1}</i><b>${t}</b><span>${s}</span></button></li>`).join('');
+$('#flows').innerHTML = FLOWS.map(([k, t, s]) => `<li><button type="button" data-flow="${k}"><span class="tag"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2v7.6L8.6 5z" fill="currentColor"/></svg>${t}</span><span class="sub">${s}</span></button></li>`).join('');
 $('#flowsel').innerHTML = FLOWS.map(([k, t]) => `<option value="${k}">${t}</option>`).join('');
 $('#flowsel').addEventListener('change', e => flow(e.target.value));
 function fit() {
   const narrow = innerWidth <= 980; const pad = 32;
-  const k = Math.min(1, (innerHeight - (narrow ? 76 + 90 : 72 + 24) - pad) / 896, (innerWidth - (narrow ? 24 : 680)) / 414 || 1);
+  const k = Math.min(1, (innerHeight - (narrow ? 76 + 90 : 72 + 24) - pad) / 896, (innerWidth - (narrow ? 56 : 680)) / 414 || 1);
   const kk = Math.max(.45, k);
   phone.style.setProperty('--k', kk); $('#fit').style.setProperty('--fw', 414 * kk + 'px'); $('#fit').style.setProperty('--fh', 896 * kk + 'px');
 }
 addEventListener('resize', fit); fit();
-flow('search');
+flow('top');
 
 })();

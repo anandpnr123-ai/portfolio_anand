@@ -2,52 +2,53 @@
 @font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dmsans.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:#021320;color:#fff;font:15px/1.55 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;
-  background-image:radial-gradient(60vw 60vw at 18% 70%,rgba(37,71,196,.38),transparent 60%),radial-gradient(40vw 40vw at 85% 10%,rgba(255,205,182,.12),transparent 60%)}
+body{background:#f6f6f8;color:#021320;font:15px/1.55 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;
+  background-image:radial-gradient(55vw 55vw at 22% 75%,rgba(37,71,196,.10),transparent 60%),radial-gradient(40vw 40vw at 88% 8%,rgba(255,205,182,.35),transparent 60%)}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;text-align:left}
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-:focus-visible{outline:2px solid #FFCDB6;outline-offset:3px}
+:focus-visible{outline:2px solid #2547c4;outline-offset:3px}
 #app:focus{outline:0}
 
 /* top bar */
 .topbar{position:fixed;inset:0 0 auto;height:64px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px)}
-.backlink{font-weight:600;text-decoration:none;color:rgba(255,255,255,.7);font-size:14px}
-.backlink:hover{color:#fff}
-.crumb{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFCDB6}
-.seg{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
-.seglabel{font-size:12px;color:rgba(255,255,255,.55);padding:0 8px 0 10px}
-.seg button{padding:6px 14px;border-radius:999px;font-weight:600;font-size:13px;color:rgba(255,255,255,.7)}
-.seg button[aria-pressed=true]{background:#fff;color:#021320}
+.backlink{font-weight:600;text-decoration:none;color:#55606b;font-size:14px}
+.backlink:hover{color:#021320}
+.crumb{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2547c4}
+.seg{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:#fff;border:1px solid #e4e6ec}
+.seglabel{font-size:12px;color:#8a929c;padding:0 8px 0 10px}
+.seg button{padding:6px 14px;border-radius:999px;font-weight:600;font-size:13px;color:#55606b}
+.seg button[aria-pressed=true]{background:#021320;color:#fff}
 
 /* stage: phone + editorial side */
-.stage{height:100dvh;display:grid;grid-template-columns:auto minmax(300px,440px);justify-content:center;align-items:center;gap:clamp(64px,9vw,150px);padding:72px clamp(16px,4vw,48px) 24px}
-.panel h1{font-size:clamp(38px,4.2vw,58px);line-height:1.02;letter-spacing:-.045em;font-weight:700}
-.panel h1 em{font-style:normal;background:linear-gradient(90deg,#FFCDB6,#F8D3E6 45%,#9fb2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.note{margin:28px 0 26px;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.16);min-height:150px}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFCDB6}
-.note h2{font-size:22px;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.25}
-.note p:not(.eyebrow){color:rgba(255,255,255,.72);font-size:15px}
-#flows{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#flows button{width:100%;height:100%;padding:14px 16px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.14);display:grid;gap:2px;transition:border-color .2s,background .2s}
-#flows button i{font-style:normal;font-size:12px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.06em}
-#flows button b{font-weight:650;font-size:15px}
-#flows button span{color:rgba(255,255,255,.55);font-size:12.5px;line-height:1.4}
-#flows button:hover{border-color:rgba(255,255,255,.4)}
-#flows button[aria-current=true]{background:linear-gradient(135deg,#0F1B4D,#2547C4);border-color:transparent}
-#flows button[aria-current=true] i{color:#FFCDB6}
-#flows button[aria-current=true] span{color:rgba(255,255,255,.8)}
+.stage{height:100dvh;display:grid;grid-template-columns:auto minmax(300px,420px);justify-content:center;align-items:center;gap:clamp(64px,9vw,150px);padding:72px clamp(16px,4vw,48px) 24px}
+.panel h1{font-size:clamp(38px,4.2vw,56px);line-height:1.02;letter-spacing:-.045em;font-weight:700}
+.panel h1 em{font-style:normal;background:linear-gradient(90deg,#0F1B4D,#2547C4 60%,#7b8fe8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{margin:26px 0 30px;padding:18px 0 0;border-top:1px solid #e2e4ea;min-height:142px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2547c4}
+.note h2{font-size:21px;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.25}
+.note p:not(.eyebrow){color:#55606b;font-size:15px}
+
+/* flows: styled like prototype flow starting points */
+.flows .eyebrow{color:#8a929c;margin-bottom:12px}
+#flows{list-style:none;display:grid;gap:10px}
+#flows button{display:flex;align-items:center;gap:12px;padding:0;color:#021320}
+#flows .tag{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:7px;background:#fff;border:1.5px solid #2547c4;color:#2547c4;font-size:13.5px;font-weight:650;white-space:nowrap;transition:background .15s,color .15s}
+#flows .sub{font-size:13px;color:#8a929c}
+#flows button:hover .tag{background:#eef1fc}
+#flows button[aria-current=true] .tag{background:#2547c4;color:#fff}
+#flows button[aria-current=true] .sub{color:#021320}
 .flowsel{display:none}
-.fine{margin-top:22px;font-size:12px;color:rgba(255,255,255,.45)}
+.fine{margin-top:28px;font-size:12px;color:#8a929c}
 
 /* phone + ring */
 .fit{position:relative;width:var(--fw,414px);height:var(--fh,896px)}
 .halo{position:absolute;left:50%;top:50%;width:calc(var(--fw,414px) * 1.62);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
-  background:conic-gradient(from 210deg,rgba(255,255,255,.9),rgba(255,255,255,.05) 35%,rgba(159,178,255,.6) 60%,rgba(255,205,182,.7) 85%,rgba(255,255,255,.9));
+  background:conic-gradient(from 210deg,rgba(37,71,196,.55),rgba(37,71,196,.04) 35%,rgba(37,71,196,.35) 60%,rgba(255,170,140,.6) 85%,rgba(37,71,196,.55));
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));opacity:.55}
-.phone{position:absolute;left:0;top:0;width:414px;height:896px;transform:scale(var(--k,1));transform-origin:0 0;border-radius:56px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:14px;line-height:1.4;
-  box-shadow:0 0 0 11px #050506,0 0 0 12.5px #2b2c30,0 0 0 14px #a9acb3,0 0 0 15.5px #5d6066,0 0 0 16px #1c1d20,0 50px 100px rgba(0,0,0,.55);user-select:none;-webkit-user-select:none}
+.phone{position:absolute;left:0;top:0;width:414px;height:896px;zoom:var(--k,1);border-radius:56px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:14px;line-height:1.4;
+  box-shadow:0 0 0 11px #050506,0 0 0 12.5px #2b2c30,0 0 0 14px #a9acb3,0 0 0 15.5px #5d6066,0 0 0 16px #1c1d20,0 40px 80px rgba(2,19,32,.22);user-select:none;-webkit-user-select:none}
 .phone img{display:block;-webkit-user-drag:none}
 .island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:122px;height:34px;border-radius:20px;background:#000;z-index:90;pointer-events:none}
 #app{position:absolute;inset:0}
@@ -317,13 +318,18 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 
 /* narrow screens: phone first, flows in a select */
 @media (max-width:980px){
-  body{overflow:auto}
+  body{overflow-x:hidden;overflow-y:auto}
+  .stage{overflow:hidden}
   .crumb{display:none}
   .stage{height:auto;min-height:100dvh;grid-template-columns:1fr;justify-items:center;gap:20px;padding:76px 12px 28px}
   .panel{max-width:440px;width:100%;text-align:left}
   .panel h1,.note,#flows,.fine{display:none}
   .flowsel{display:block}
-  .flowsel select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:#0b1f33;color:#fff;font-weight:600}
+  .flowsel select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #d6d9e0;background:#fff;color:#021320;font-weight:600}
   .seglabel{display:none}
 }
 @keyframes spin{to{transform:rotate(360deg)}}
+/* keep the rounded screen corners crisp when the phone is scaled down */
+#app{clip-path:inset(0 round 56px)}
+#ovl{position:absolute;inset:0;clip-path:inset(0 round 56px);pointer-events:none;z-index:40}
+#ovl>*{pointer-events:auto}
