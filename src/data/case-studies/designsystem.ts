@@ -42,21 +42,21 @@ export const designsystem: CaseStudy = {
 		{ label: 'Platforms', value: 'Mobile · Web · Tablet' },
 	],
 	clients: {
-		title: 'Banks, airlines and telecoms, each with their own look.',
+		title: 'Banks, airlines and loyalty brands, each with their own look.',
 		body: 'The design system I started grew from 2 brands to 10 in 18 months. The first version took under a month.',
 		label: 'Clients I’ve designed for at Unravel',
-		// Larger, better-known brands first. Etihad, Etisalat and Scoot are not on this design system:
+		// Larger, better-known brands first. Etihad and Scoot are not on this design system:
 		// their ramps are built from public brand colours, not from our Figma file
 		items: [
 			{ name: 'Amex', swatches: ['#99C5EC', '#66A9E2', '#338CD9', '#006FCF', '#0059A6'] },
 			{ name: 'Etihad', swatches: ['#EBD9AE', '#DBBB6C', '#C4921B', '#8F6812', '#4A2E1C'] },
-			{ name: 'Etisalat', swatches: ['#F9B8B4', '#F0716A', '#E00800', '#A30600', '#5E0400'] },
 			{ name: 'Emirates NBD', swatches: ['#D1E4FA', '#2E83EA', '#1052A2', '#072447', '#062141'] },
 			{ name: 'DIB', swatches: ['#A1B2AE', '#738B86', '#44655D', '#153E35', '#11322A'] },
 			{ name: 'QIB', swatches: ['#99D2ED', '#66BBE4', '#33A4DB', '#0075B0', '#005D8C'] },
 			{ name: 'Nexi', swatches: ['#BCBDE4', '#9294D3', '#6467C0', '#2D32AA', '#272D86'] },
 			{ name: 'Scoot', swatches: ['#FFF9B8', '#FFF266', '#FFE900', '#C7B600', '#1D1D1B'] },
 			{ name: 'Tawuniya', swatches: ['#C4B5FB', '#A691F9', '#896CF7', '#6B47F5', '#5639C4'] },
+			{ name: 'Trust Bank', swatches: ['#99D7F2', '#66C3EC', '#33AFE6', '#009DDC', '#007EB0'] },
 			{ name: 'Smiles', swatches: ['#DDB6EE', '#CB91E3', '#B66BD6', '#8C42C6', '#7432A7'] },
 		],
 	},
@@ -407,7 +407,8 @@ export const designsystem: CaseStudy = {
 					brands: [
 						{ name: 'Nexi', swatches: ['#BCBDE4', '#9294D3', '#6467C0', '#2D32AA', '#272D86'] },
 						{ name: 'QIB', swatches: ['#99D2ED', '#66BBE4', '#33A4DB', '#0075B0', '#005D8C'] },
-						{ name: '+ 3 more brands', swatches: ['#DEDEDA', '#C9C9C4', '#B0B0AA', '#94948E', '#7C7C76'] },
+						{ name: 'Trust Bank', swatches: ['#99D7F2', '#66C3EC', '#33AFE6', '#009DDC', '#007EB0'] },
+						{ name: '+ 2 more brands', swatches: ['#DEDEDA', '#C9C9C4', '#B0B0AA', '#94948E', '#7C7C76'] },
 					],
 				},
 			],
