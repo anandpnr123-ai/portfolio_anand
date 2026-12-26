@@ -73,9 +73,14 @@ const growthStart = growthSteps[0]?.length ?? 0;
 							<a href="#impact">See the impact <span aria-hidden="true">↓</span></a>
 						</div>
 					</div>
-					<div class="cs-growth-ramps" aria-hidden="true">
-						{growthRamps.map((r) => <span>{r.swatches.map((c) => <i style={`background:${c}`}></i>)}</span>)}
-					</div>
+					<ul class="cs-growth-ramps">
+						{growthRamps.map((r) => (
+							<li>
+								<span aria-hidden="true">{r.swatches.map((c) => <i style={`background:${c}`}></i>)}</span>
+								{r.name}
+							</li>
+						))}
+					</ul>
 					<div class="cs-growth-axis" style={`grid-template-columns:${growthStart}fr ${growthRamps.length - growthStart}fr`}>
 						<span>{study.growth.start}</span>
 						<span>{study.growth.since}</span>
@@ -408,9 +413,15 @@ const growthStart = growthSteps[0]?.length ?? 0;
 		display: grid;
 		grid-template-columns: repeat(10, minmax(0, 1fr));
 		gap: clamp(0.25rem, 0.8vw, 0.6rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
+	.cs-growth-ramps li { font-size: 0.95rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
+
 	.cs-growth-ramps span {
+		margin-bottom: 0.7rem;
 		display: flex;
 		flex-direction: column;
 		height: clamp(9rem, 17vw, 13rem);
@@ -434,7 +445,11 @@ const growthStart = growthSteps[0]?.length ?? 0;
 
 	@media (max-width: 700px) {
 		.cs-growth-copy { grid-template-columns: 1fr; }
-		.cs-growth-axis { font-size: 0.8rem; }
+		/* Two rows of five, so the names stay readable. The timeline is in the impact section */
+		.cs-growth-ramps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem 0.4rem; }
+		.cs-growth-ramps li { font-size: 0.78rem; }
+		.cs-growth-ramps span { height: 7rem; margin-bottom: 0.5rem; }
+		.cs-growth-axis { display: none; }
 	}
 
 	#impact { scroll-margin-top: 6rem; }
