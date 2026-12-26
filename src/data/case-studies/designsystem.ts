@@ -45,7 +45,13 @@ export const designsystem: CaseStudy = {
 		title: 'From 2 brands to 10, on one system.',
 		body: 'The first version took under a month. In 2026, these brands’ platforms had 350K+ users.',
 		start: 'Mid-2025',
-		since: 'Added in the 18 months after',
+		since: 'Added in the 18 months after, with 3 more',
+		// Not on this design system. Ramps are built from each brand's public colours, not from our Figma file
+		also: [
+			{ name: 'Etihad', swatches: ['#EBD9AE', '#DBBB6C', '#C4921B', '#8F6812', '#4A2E1C'] },
+			{ name: 'Etisalat', swatches: ['#F9B8B4', '#F0716A', '#E00800', '#A30600', '#5E0400'] },
+			{ name: 'Scoot', swatches: ['#FFF9B8', '#FFF266', '#FFE900', '#C7B600', '#1D1D1B'] },
+		],
 	},
 	tldr: {
 		problem:
@@ -392,11 +398,9 @@ export const designsystem: CaseStudy = {
 					value: '10 brands',
 					when: 'End of 2026',
 					brands: [
-						{ name: 'Emirates Islamic', swatches: ['#B5A5BC', '#90789A', '#6B4B79', '#461E57', '#381846'] },
 						{ name: 'Nexi', swatches: ['#BCBDE4', '#9294D3', '#6467C0', '#2D32AA', '#272D86'] },
 						{ name: 'QIB', swatches: ['#99D2ED', '#66BBE4', '#33A4DB', '#0075B0', '#005D8C'] },
-						{ name: 'Trust Bank', swatches: ['#99D7F2', '#66C3EC', '#33AFE6', '#009DDC', '#007EB0'] },
-						{ name: 'qitaf by stc', swatches: ['#B999D1', '#9566BA', '#A54EE1', '#4F008C', '#3F0070'] },
+						{ name: '+ 3 more brands', swatches: ['#DEDEDA', '#C9C9C4', '#B0B0AA', '#94948E', '#7C7C76'], unnamed: true },
 					],
 				},
 			],

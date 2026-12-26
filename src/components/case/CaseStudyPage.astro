@@ -32,9 +32,10 @@ const demoFrom = study.demo?.from;
 
 // Brand ramps for the growth strip, in the order the brands joined
 const impact = study.blocks.find((b) => b.type === 'impact');
-const growthSteps = impact ? impact.timeline.map((t) => t.brands) : [];
+const growthSteps = impact ? impact.timeline.map((t) => t.brands.filter((b) => !b.unnamed)) : [];
 const growthRamps = growthSteps.flat();
 const growthStart = growthSteps[0]?.length ?? 0;
+const growthUnnamed = impact ? Number(impact.to) - growthRamps.length : 0;
 ---
 
 <Layout title={`${study.eyebrow.replace('Case study · ', '')} Case Study — Anand, UI/UX Designer`} description={study.summary} theme={study.theme}>
@@ -73,17 +74,36 @@ const growthStart = growthSteps[0]?.length ?? 0;
 							<a href="#impact">See the impact <span aria-hidden="true">↓</span></a>
 						</div>
 					</div>
-					<ul class="cs-growth-ramps">
-						{growthRamps.map((r) => (
-							<li>
-								<span aria-hidden="true">{r.swatches.map((c) => <i style={`background:${c}`}></i>)}</span>
-								{r.name}
-							</li>
-						))}
-					</ul>
-					<div class="cs-growth-axis" style={`grid-template-columns:${growthStart}fr ${growthRamps.length - growthStart}fr`}>
-						<span>{study.growth.start}</span>
-						<span>{study.growth.since}</span>
+					<div class="cs-growth-groups">
+						<div>
+							<p class="cs-growth-small">On this design system{growthUnnamed > 0 && `, with ${growthUnnamed} more brands`}</p>
+							<ul class="cs-growth-ramps">
+								{growthRamps.map((r) => (
+									<li>
+										<span aria-hidden="true">{r.swatches.map((c) => <i style={`background:${c}`}></i>)}</span>
+										{r.name}
+									</li>
+								))}
+							</ul>
+							<div class="cs-growth-axis" style={`grid-template-columns:${growthStart}fr ${growthRamps.length - growthStart}fr`}>
+								<span>{study.growth.start}</span>
+								<span>{study.growth.since}</span>
+							</div>
+						</div>
+						{study.growth.also && (
+							<div class="is-also">
+								<ul class="cs-growth-ramps">
+									{study.growth.also.map((r) => (
+										<li>
+											<span aria-hidden="true">{r.swatches.map((c) => <i style={`background:${c}`}></i>)}</span>
+											{r.name}
+										</li>
+									))}
+								</ul>
+								<div class="cs-growth-axis"><span>Also designed for</span></div>
+								<p class="cs-growth-small">Also designed for</p>
+							</div>
+						)}
 					</div>
 				</section>
 			)}
@@ -409,9 +429,16 @@ const growthStart = growthSteps[0]?.length ?? 0;
 		color: var(--foreground);
 	}
 
+	.cs-growth-groups {
+		display: grid;
+		grid-template-columns: 7fr 3fr;
+		gap: 2.5rem clamp(1rem, 2.6vw, 2rem);
+	}
+
 	.cs-growth-ramps {
 		display: grid;
-		grid-template-columns: repeat(10, minmax(0, 1fr));
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 1fr);
 		gap: clamp(0.25rem, 0.8vw, 0.6rem);
 		margin: 0;
 		padding: 0;
@@ -441,15 +468,20 @@ const growthStart = growthSteps[0]?.length ?? 0;
 	}
 
 	.cs-growth-axis span { padding-top: 0.6rem; border-top: 2px solid var(--foreground); }
-	.cs-growth-axis span:first-child { border-color: #9a9a9a; }
+	.cs-growth-axis span:first-child:not(:last-child) { border-color: #9a9a9a; }
+
+	.cs-growth .cs-growth-small { display: none; }
 
 	@media (max-width: 700px) {
 		.cs-growth-copy { grid-template-columns: 1fr; }
-		/* Two rows of five, so the names stay readable. The timeline is in the impact section */
-		.cs-growth-ramps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem 0.4rem; }
-		.cs-growth-ramps li { font-size: 0.78rem; }
+		/* Four across, so the names stay readable. Each group gets its label on top */
+		.cs-growth-groups { grid-template-columns: 1fr; }
+		.cs-growth-ramps { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem 0.5rem; }
+		.cs-growth-ramps li { font-size: 0.85rem; }
 		.cs-growth-ramps span { height: 7rem; margin-bottom: 0.5rem; }
 		.cs-growth-axis { display: none; }
+		.cs-growth .cs-growth-small { display: block; margin-bottom: 0.9rem; padding-top: 0.7rem; border-top: 2px solid var(--foreground); font-size: 0.9rem; }
+		.is-also { display: flex; flex-direction: column-reverse; }
 	}
 
 	#impact { scroll-margin-top: 6rem; }

@@ -53,7 +53,7 @@ export type Block =
 			to: string;
 			lead: string;
 			stats: { value: string; text: string }[];
-			timeline: { value: string; when: string; brands: { name: string; swatches: string[] }[] }[];
+			timeline: { value: string; when: string; brands: { name: string; swatches: string[]; /** Kept out of the strip near the top */ unnamed?: boolean }[] }[];
 			source?: string;
 	  }
 	/** Buttons to prototypes / files */
@@ -70,7 +70,14 @@ export type CaseStudy = {
 	heroRatio?: string; // CSS aspect-ratio, for hero images that should fill the frame
 	facts: { label: string; value: string }[];
 	/** Short result near the top. Draws the brand ramps from the impact block and links to it */
-	growth?: { title: string; body: string; start: string; since: string };
+	growth?: {
+		title: string;
+		body: string;
+		start: string;
+		since: string;
+		/** Clients designed for outside this system, shown as their own group */
+		also?: { name: string; swatches: string[] }[];
+	};
 	tldr?: { problem: string; solution: string; outcome: string };
 	blocks: Block[];
 	pdf?: string; // optional full document link
