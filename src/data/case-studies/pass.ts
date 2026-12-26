@@ -1,5 +1,4 @@
 import type { CaseStudy } from '../caseStudyTypes';
-import hero from '../../assets/images/thumbs/pass.webp';
 import cover from '../../assets/case/pass/cover.webp';
 import travellers from '../../assets/case/pass/travellers.webp';
 import flow from '../../assets/case/pass/flow.webp';
@@ -19,8 +18,9 @@ export const pass: CaseStudy = {
 	title: 'Virtual Pass: your whole trip on one digital pass.',
 	summary:
 		'I designed a pass for a travel app that replaces paper tickets. You scan one QR code to get in, and the places, maps and transport for your trip are on the same screen.',
-	heroImage: { src: hero, alt: 'Virtual Pass screens: the QR pass and the map of places to visit' },
-	heroTone: '#e9e6f6',
+	heroImage: { src: cover, alt: 'Virtual Pass cover: a New York three-day pass with a QR code, in front of the city skyline' },
+	heroTone: '#f8f8f8',
+	heroRatio: '2404 / 1224',
 	facts: [
 		{ label: 'Role', value: 'UX/UI Designer' },
 		{ label: 'Type', value: 'Design concept' },
@@ -43,7 +43,6 @@ export const pass: CaseStudy = {
 				'The idea was simple. If you buy a city pass for New York, you shouldn’t need a paper ticket, a map app and a guidebook to use it.',
 			],
 		},
-		{ type: 'image', src: cover, alt: 'Virtual Pass cover: a New York three-day pass with a QR code, in front of the city skyline', tone: 'none' },
 		{
 			type: 'cards',
 			label: 'Market',
@@ -140,5 +139,5 @@ export const pass: CaseStudy = {
 		},
 	],
 	pdf: '/pdf/pass.pdf',
-	next: { title: 'Just walk. Listen. Explore', href: '/work/audioguide' },
+	next: { title: 'Watch. Share. Discover', href: '/work/livlyt' },
 };

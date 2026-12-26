@@ -66,6 +66,7 @@ export type CaseStudy = {
 	summary: string;
 	heroImage: Img;
 	heroTone?: string; // CSS colour behind the hero image
+	heroRatio?: string; // CSS aspect-ratio, for hero images that should fill the frame
 	facts: { label: string; value: string }[];
 	/** Short result near the top. Draws the brand ramps from the impact block and links to it */
 	growth?: { title: string; body: string; start: string; since: string };

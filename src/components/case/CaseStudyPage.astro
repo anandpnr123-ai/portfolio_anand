@@ -51,7 +51,7 @@ const growthStart = growthSteps[0]?.length ?? 0;
 				<p class="cs-summary reveal">{study.summary}</p>
 			</header>
 
-			<div class="cs-hero-media reveal" style={study.heroTone ? `background:${study.heroTone}` : undefined}>
+			<div class="cs-hero-media reveal" style={{ background: study.heroTone, aspectRatio: study.heroRatio }}>
 				<Image src={study.heroImage.src} alt={study.heroImage.alt} widths={[640, 960, 1400, 1800]} sizes={sizes} quality={90} loading="eager" />
 			</div>
 

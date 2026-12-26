@@ -179,7 +179,7 @@ export const projects: Project[] = [
 			'A video streaming and sharing app.',
 		background: 'card1',
 		variant: 'mobile',
-		href: '/pdf/livlyt.pdf',
+		href: '/work/livlyt',
 		image: livlytImage,
 		alt: 'Livlyt video streaming app screens',
 		imageClass: 'project-preview-image',
