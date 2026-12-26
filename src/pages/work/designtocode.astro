@@ -54,8 +54,12 @@ const outcomes = [
 ];
 
 /* Quotes in 07 · Impact. Add one only after the person has approved the exact wording.
-   The block stays hidden while this list is empty. First quote shows larger. */
+   While this list is empty, the page shows `changes` below, in Anand's own words. First quote shows larger. */
 const quotes: { text: string; name: string; detail: string }[] = [];
+const changes = [
+	{ text: 'Developers didn’t start from a blank page. The layout was already there, so they could focus on the data and logic.', name: 'For the developers', detail: 'On the sports booking product' },
+	{ text: 'I brought the idea to the team and made it work on a real product. Others then started using it in their own work.', name: 'For the team', detail: 'Beyond this project' },
+];
 const contribution = [
 	{ title: 'Spotted the opportunity', body: 'I saw what AI coding agents were starting to do, and how that could fit into the way we work.' },
 	{ title: 'Proposed it', body: 'I took the idea to the team for a new product, where we had room to try something different.' },
@@ -264,18 +268,27 @@ const contribution = [
 				<div class="vd-split">
 					<h3 class="vd-h3">A faster loop from design to implementation</h3>
 					<div class="vd-copy">
-						<p>The frontend developers liked it, mainly because it made the whole process shorter. They didn’t have to build every screen from scratch. They had something working to review and improve.</p>
-						<p>Our handoff was no longer just design files. It was much closer to the real thing. <strong>Other people in the team also started using this approach in their own work.</strong></p>
+						<p>The frontend developers liked it, mainly because it made the whole process shorter. They had something working to review and improve.</p>
+						<p>Our handoff was no longer just design files. It was much closer to the real thing.</p>
 					</div>
 				</div>
 
-				{quotes.length > 0 && (
+				{quotes.length > 0 ? (
 					<div class="dc-quotes">
 						{quotes.map((item) => (
 							<figure class="dc-quote">
 								<blockquote>“{item.text}”</blockquote>
 								<figcaption><strong>{item.name}</strong>{item.detail}</figcaption>
 							</figure>
+						))}
+					</div>
+				) : (
+					<div class="dc-quotes">
+						{changes.map((item) => (
+							<div class="dc-quote is-own">
+								<p class="dc-change">{item.text}</p>
+								<p class="dc-change-label"><strong>{item.name}</strong>{item.detail}</p>
+							</div>
 						))}
 					</div>
 				)}
@@ -996,17 +1009,23 @@ const contribution = [
 	.dc-quote { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
 	.dc-quote:only-child { grid-column: 1 / -1; max-width: 48rem; }
 
-	.dc-quote blockquote {
+	.dc-quote blockquote,
+	.dc-change {
 		margin: 0;
 		font-size: clamp(1.4rem, 2.4vw, 2rem);
 		font-weight: 600;
 		letter-spacing: -0.03em;
 		line-height: 1.3;
-		text-indent: -0.42em;
 	}
 
-	.dc-quote + .dc-quote blockquote { font-size: clamp(1.15rem, 1.6vw, 1.35rem); letter-spacing: -0.02em; line-height: 1.45; }
-	.dc-quote figcaption { margin: 0; padding-top: 1rem; border-top: 1px solid var(--border); }
+	.dc-quote blockquote { text-indent: -0.42em; }
+
+	.dc-quote + .dc-quote blockquote,
+	.dc-quote + .dc-quote .dc-change { font-size: clamp(1.15rem, 1.6vw, 1.35rem); letter-spacing: -0.02em; line-height: 1.45; }
+	.dc-quote figcaption,
+	.dc-change-label { margin: 0; padding-top: 1rem; border-top: 1px solid var(--border); }
+	.dc-change-label { font-size: 0.92rem; line-height: 1.5; color: var(--muted-foreground); }
+	.dc-change-label strong { display: block; margin-bottom: 0.15rem; font-weight: 650; color: var(--foreground); }
 
 	@media (max-width: 760px) {
 		.dc-quotes { grid-template-columns: 1fr; }
