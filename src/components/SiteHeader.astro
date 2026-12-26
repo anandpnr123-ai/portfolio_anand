@@ -31,5 +31,14 @@ const isCurrent = (href: string) =>
 		const update = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
 		update();
 		window.addEventListener('scroll', update, { passive: true });
+
+		// Highlight the tapped tab right away, before the next page loads
+		const links = header.querySelectorAll('.site-nav a:not(.nav-cta)');
+		links.forEach((link) => {
+			link.addEventListener('pointerdown', () => {
+				links.forEach((l) => l.removeAttribute('aria-current'));
+				link.setAttribute('aria-current', 'page');
+			});
+		});
 	})();
 </script>
