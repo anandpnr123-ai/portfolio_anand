@@ -13,6 +13,11 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import DestinationCarousel from '../../components/case/DestinationCarousel.astro';
 import BubbleMarquee from '../../components/case/BubbleMarquee.astro';
 
+import cardAbuDhabi from '../../assets/case/partnerecosystem/cards/abu-dhabi.webp';
+import cardSantorini from '../../assets/case/partnerecosystem/cards/santorini.webp';
+import cardRome from '../../assets/case/partnerecosystem/cards/rome.webp';
+import cardMaldives from '../../assets/case/partnerecosystem/cards/maldives.webp';
+import cardVenice from '../../assets/case/partnerecosystem/cards/venice.webp';
 import heroImg from '../../assets/images/thumbs/partnerecosystem.webp';
 import etihadCircles from '../../assets/case/partnerecosystem/etihad-circles.webp';
 import etihadTrip from '../../assets/case/partnerecosystem/etihad-trip.webp';
@@ -27,6 +32,8 @@ import enbdCtxMob from '../../assets/case/partnerecosystem/enbd-in-context-mobil
 const phone = '(max-width: 700px) 70vw, 380px';
 const phoneSm = '(max-width: 700px) 45vw, 260px';
 
+/* Left to right in the fan; the middle card sits in front, as in the widget */
+const fan = [cardVenice, cardSantorini, cardAbuDhabi, cardRome, cardMaldives];
 const patterns = [
 	{
 		name: 'Video destination carousel',
@@ -76,6 +83,18 @@ const patterns = [
 					<Image quality={90} src={heroImg} alt="Three phone screens: the Etihad app home with a destination carousel, the Tawuniya app home with a hotel discount widget, and the Emirates NBD deals page with a travel offer widget" widths={[640, 960, 1280]} sizes="(max-width: 960px) 100vw, 560px" loading="eager" />
 				</div>
 			</header>
+
+			<!-- Headline result. Full detail and sources in 08 · Impact -->
+			<section class="pe-taps reveal" aria-label="Impact at a glance">
+				<div class="pe-taps-copy">
+					<p class="pe-taps-line">Tapped more than <strong>600,000 times</strong> inside the Etihad app.</p>
+					<p class="pe-taps-sub">Also live with Tawuniya and Emirates NBD.</p>
+					<a href="#launch">See the impact <span aria-hidden="true">↓</span></a>
+				</div>
+				<div class="pe-taps-fan" aria-hidden="true">
+					{fan.map((img) => <Image src={img} alt="" width={186} loading="eager" />)}
+				</div>
+			</section>
 
 			<!-- 01 · Context -->
 			<section class="pe-section" aria-labelledby="ctx">
@@ -462,6 +481,65 @@ const patterns = [
 	.pe-hero-stage :global(img) { display: block; width: 100%; height: auto; }
 
 	/* ---------- Sections ---------- */
+	/* ---------- Headline result near the top ---------- */
+	.pe-taps {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		align-items: center;
+		gap: clamp(1.5rem, 4vw, 4rem);
+		margin-top: clamp(2.5rem, 6vh, 4rem);
+		padding: clamp(1.75rem, 4vw, 3.25rem);
+		border-radius: 1.75rem;
+		background: #e4edf6;
+		overflow: hidden;
+	}
+
+	.pe-taps p { margin: 0; }
+
+	.pe-taps-line {
+		max-width: 15ch;
+		font-size: clamp(1.9rem, 3.6vw, 3rem);
+		font-weight: 500;
+		letter-spacing: -0.04em;
+		line-height: 1.12;
+	}
+
+	.pe-taps-line strong { font-weight: 700; white-space: nowrap; }
+
+	.pe-taps .pe-taps-sub { margin-top: 1rem; line-height: 1.55; color: #45505c; }
+
+	.pe-taps a {
+		display: inline-block;
+		margin-top: 0.75rem;
+		padding: 0.5rem 0;
+		font-weight: 600;
+		color: var(--foreground);
+	}
+
+	.pe-taps-fan { display: flex; justify-content: center; align-items: center; }
+
+	.pe-taps-fan :global(img) {
+		flex: none;
+		width: clamp(5.5rem, 12vw, 10rem);
+		height: auto;
+		border-radius: 0.9rem;
+		box-shadow: 0 14px 30px -12px rgba(20, 40, 70, 0.45);
+	}
+
+	.pe-taps-fan :global(img:not(:first-child)) { margin-left: clamp(-5.4rem, -6.5vw, -3rem); }
+	.pe-taps-fan :global(img:nth-child(1)),
+	.pe-taps-fan :global(img:nth-child(5)) { scale: 0.72; }
+	.pe-taps-fan :global(img:nth-child(2)),
+	.pe-taps-fan :global(img:nth-child(4)) { scale: 0.86; z-index: 1; }
+	.pe-taps-fan :global(img:nth-child(3)) { scale: 1.08; z-index: 2; }
+
+	@media (max-width: 700px) {
+		.pe-taps { grid-template-columns: 1fr; }
+		.pe-taps-fan { order: -1; padding-block: 0.5rem; }
+	}
+
+	#launch { scroll-margin-top: 5rem; }
+
 	.pe-section { margin-top: clamp(5rem, 12vh, 8rem); }
 
 	.pe-chapter {

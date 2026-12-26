@@ -41,6 +41,12 @@ export const designsystem: CaseStudy = {
 		{ label: 'Scale', value: '10 client brands · 2–3 products' },
 		{ label: 'Platforms', value: 'Mobile · Web · Tablet' },
 	],
+	growth: {
+		title: 'From 2 brands to 10, on one system.',
+		body: 'The first version took under a month. In 2026, these brands’ platforms had 350K+ users.',
+		start: 'Mid-2025',
+		since: 'Added in the 18 months after',
+	},
 	tldr: {
 		problem:
 			'Every client had their own look, but the product underneath was the same. We were still handling styles by hand, so every change was slow and things didn’t always match.',

@@ -67,6 +67,8 @@ export type CaseStudy = {
 	heroImage: Img;
 	heroTone?: string; // CSS colour behind the hero image
 	facts: { label: string; value: string }[];
+	/** Short result near the top. Draws the brand ramps from the impact block and links to it */
+	growth?: { title: string; body: string; start: string; since: string };
 	tldr?: { problem: string; solution: string; outcome: string };
 	blocks: Block[];
 	pdf?: string; // optional full document link

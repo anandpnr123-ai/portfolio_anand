@@ -29,6 +29,12 @@ const bandPos = bandOf.map((v, i) => ({
 	last: v && !bandOf[i + 1],
 }));
 const demoFrom = study.demo?.from;
+
+// Brand ramps for the growth strip, in the order the brands joined
+const impact = study.blocks.find((b) => b.type === 'impact');
+const growthSteps = impact ? impact.timeline.map((t) => t.brands) : [];
+const growthRamps = growthSteps.flat();
+const growthStart = growthSteps[0]?.length ?? 0;
 ---
 
 <Layout title={`${study.eyebrow.replace('Case study · ', '')} Case Study — Anand, UI/UX Designer`} description={study.summary}>
@@ -57,6 +63,25 @@ const demoFrom = study.demo?.from;
 					</div>
 				))}
 			</dl>
+
+			{study.growth && (
+				<section class="cs-growth reveal" aria-label="Impact at a glance">
+					<div class="cs-growth-copy">
+						<p class="cs-growth-title">{study.growth.title}</p>
+						<div>
+							<p>{study.growth.body}</p>
+							<a href="#impact">See the impact <span aria-hidden="true">↓</span></a>
+						</div>
+					</div>
+					<div class="cs-growth-ramps" aria-hidden="true">
+						{growthRamps.map((r) => <span>{r.swatches.map((c) => <i style={`background:${c}`}></i>)}</span>)}
+					</div>
+					<div class="cs-growth-axis" style={`grid-template-columns:${growthStart}fr ${growthRamps.length - growthStart}fr`}>
+						<span>{study.growth.start}</span>
+						<span>{study.growth.since}</span>
+					</div>
+				</section>
+			)}
 
 			{study.tldr && (
 				<section class="cs-tldr" aria-label="Summary">
@@ -126,7 +151,7 @@ const demoFrom = study.demo?.from;
 					</section>
 				);
 				if (b.type === 'impact') return (
-					<section class="cs-impact" aria-label="Impact">
+					<section class="cs-impact" id="impact" aria-label="Impact">
 						<p class="cs-impact-growth"><span aria-hidden="true">{b.from} → {b.to}</span><span class="cs-impact-sr">{b.from} to {b.to}</span></p>
 						<p class="cs-impact-lead">{b.lead}</p>
 						<ul class="cs-impact-stats">
@@ -348,6 +373,71 @@ const demoFrom = study.demo?.from;
 		font-weight: 600;
 		line-height: 1.45;
 	}
+
+	/* Growth strip near the top */
+	.cs-growth { margin: clamp(2.5rem, 6vh, 4rem) 0 clamp(3rem, 7vh, 4.5rem); }
+
+	.cs-growth-copy {
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+		gap: 1.5rem clamp(2rem, 6vw, 6rem);
+		align-items: end;
+		margin-bottom: 2rem;
+	}
+
+	.cs-growth p { margin: 0; line-height: 1.6; color: #4a4a4a; }
+
+	.cs-growth .cs-growth-title {
+		max-width: 14ch;
+		font-size: clamp(2rem, 4.2vw, 3.5rem);
+		font-weight: 700;
+		letter-spacing: -0.045em;
+		line-height: 1.05;
+		color: var(--foreground);
+	}
+
+	.cs-growth a {
+		display: inline-block;
+		margin-top: 0.4rem;
+		padding: 0.5rem 0;
+		font-weight: 600;
+		color: var(--foreground);
+	}
+
+	.cs-growth-ramps {
+		display: grid;
+		grid-template-columns: repeat(10, minmax(0, 1fr));
+		gap: clamp(0.25rem, 0.8vw, 0.6rem);
+	}
+
+	.cs-growth-ramps span {
+		display: flex;
+		flex-direction: column;
+		height: clamp(9rem, 17vw, 13rem);
+		border-radius: clamp(0.4rem, 0.9vw, 0.75rem);
+		overflow: hidden;
+	}
+
+	.cs-growth-ramps i { flex: 1; }
+
+	.cs-growth-axis {
+		display: grid;
+		gap: clamp(0.25rem, 0.8vw, 0.6rem);
+		margin-top: 0.75rem;
+		font-size: 0.92rem;
+		line-height: 1.4;
+		color: var(--muted-foreground);
+	}
+
+	.cs-growth-axis span { padding-top: 0.6rem; border-top: 2px solid var(--foreground); }
+	.cs-growth-axis span:first-child { border-color: #9a9a9a; }
+
+	@media (max-width: 700px) {
+		.cs-growth-copy { grid-template-columns: 1fr; }
+		.cs-growth-axis { font-size: 0.8rem; }
+	}
+
+	#impact { scroll-margin-top: 6rem; }
 
 	.cs-tldr {
 		display: grid;
