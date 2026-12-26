@@ -10,11 +10,11 @@ const photo = (id: string) => galleryFiles[`../assets/gallery-web/photo-${id}.jp
 const desktopColumns = [
 	['3133', '3124', '3146', '2824', '3148', '3137'],
 	['3141', '3144', '3145', '3122', '3135', '3147'],
-	['5253', '3123', '3139', '3143', '3125'],
+	['5253', '3123', '3139', '3143', '3150', '3125'],
 	['3127', '3142', '9025', '3140', '3131'],
 ].map((col) => col.map(photo));
 const mobileColumns = [
-	['3133', '3127', '3144', '3124', '3139', '3146', '2824', '3140', '3135', '3148', '3147'],
+	['3133', '3127', '3144', '3124', '3139', '3146', '2824', '3150', '3140', '3135', '3148', '3147'],
 	['3141', '5253', '3123', '3142', '3145', '9025', '3122', '3143', '3125', '3131', '3137'],
 ].map((col) => col.map(photo));
 ---
@@ -55,20 +55,6 @@ const mobileColumns = [
 
 			
 
-			<section class="editorial-section">
-				<div class="section-rail">
-					<p class="section-kicker">How I Work</p>
-				</div>
-				<div class="story-block">
-					<p>
-						Working remotely for the past four years has given me more than flexibility. It has given me the chance to travel, meet different people, experience new places, and learn more about myself along the way. At the same time, working across different teams and time zones keeps me curious and pushes me to stay connected with what is happening in UX and the wider design industry.
-					</p>
-					<p>
-						I also really enjoy the energy of working with people around me. The conversations between meetings, coffee and tea breaks, sharing ideas, listening to music while working, and those random discussions that somehow turn into good ideas. Whether it is a group call or a design review, I like being involved, sharing what I know, learning from others, and helping wherever I can.
-					</p>
-				</div>
-			</section>
-
 			<section class="gallery-section" aria-label="Photos from my travels">
 				<div class="section-rail">
 					<p class="section-kicker">Life outside work</p>
@@ -103,6 +89,21 @@ const mobileColumns = [
 					))
 				}
 			</section>
+
+			<section class="editorial-section">
+				<div class="section-rail">
+					<p class="section-kicker">How I Work</p>
+				</div>
+				<div class="story-block">
+					<p>
+						Working remotely for the past four years has given me more than flexibility. It has given me the chance to travel, meet different people, experience new places, and learn more about myself along the way. At the same time, working across different teams and time zones keeps me curious and pushes me to stay connected with what is happening in UX and the wider design industry.
+					</p>
+					<p>
+						I also really enjoy the energy of working with people around me. The conversations between meetings, coffee and tea breaks, sharing ideas, listening to music while working, and those random discussions that somehow turn into good ideas. Whether it is a group call or a design review, I like being involved, sharing what I know, learning from others, and helping wherever I can.
+					</p>
+				</div>
+			</section>
+
 		</main>
 	</div>
 </Layout>
@@ -167,41 +168,12 @@ const mobileColumns = [
 		padding-top: 0.35rem;
 	}
 
-	.hero-portrait-wrap {
-		position: relative;
-		isolation: isolate;
-	}
-
-	/* Soft brand glow behind the photo */
-	.hero-portrait-wrap::before {
-		content: '';
-		position: absolute;
-		inset: 8% -6% -4% 6%;
-		z-index: -1;
-		border-radius: 2rem;
-		background: linear-gradient(135deg, var(--c1), var(--c4) 50%, var(--c5));
-		filter: blur(36px);
-		opacity: 0.45;
-		pointer-events: none;
-	}
-
 	.hero-portrait {
 		width: min(100%, 20rem);
 		height: auto;
 		display: block;
 		border-radius: 1.5rem;
-		/* Thin gradient ring + soft shadow */
-		border: 3px solid transparent;
-		background: linear-gradient(#fff, #fff) padding-box,
-			linear-gradient(135deg, var(--c1), var(--c4), var(--c3), var(--c5)) border-box;
-		box-shadow: 0 18px 40px rgba(23, 23, 23, 0.1);
-		filter: saturate(0.95) contrast(1.02);
-		transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 400ms ease;
-	}
-
-	.hero-portrait:hover {
-		transform: translateY(-4px) rotate(-0.6deg);
-		box-shadow: 0 26px 50px rgba(23, 23, 23, 0.14);
+		box-shadow: 0 18px 40px rgba(23, 23, 23, 0.08);
 	}
 
 	.editorial-section {
@@ -244,8 +216,10 @@ const mobileColumns = [
 		display: grid;
 		gap: 0.75rem;
 		overflow: hidden;
-		-webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
-		mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+		padding: 0.75rem;
+		border-radius: 1.5rem;
+		background: var(--muted);
+		border: 1px solid var(--border);
 	}
 
 	.g-desktop {
