@@ -94,5 +94,5 @@ export const pockeyapp: CaseStudy = {
 		},
 	],
 	pdf: 'https://cdn.jsdelivr.net/gh/anandpnr123-ai/portfolio_anand@22c86c986ded6779128ee2791a0dcfc0c95e7509/public/pdf/pockeyapp.pdf',
-	next: { title: 'Just walk. Listen. Explore', href: '/work/audioguide' },
+	next: { title: 'Your trip, one digital pass', href: '/work/pass' },
 };

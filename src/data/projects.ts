@@ -166,7 +166,7 @@ export const projects: Project[] = [
 			'Replacing physical travel tickets with one digital pass.',
 		background: 'card2',
 		variant: 'mobile',
-		href: '/pdf/pass.pdf',
+		href: '/work/pass',
 		image: passImage,
 		alt: 'Digital travel pass screens in a mobile app',
 		imageClass: 'project-preview-image',
