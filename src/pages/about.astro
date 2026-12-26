@@ -98,6 +98,76 @@ const galleryRows = [
 	</div>
 </Layout>
 
+<script>
+	// Mobile only: auto-slide the gallery rows, and let people swipe them.
+	const mq = window.matchMedia('(max-width: 720px)');
+	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const rows = Array.from(document.querySelectorAll<HTMLElement>('.gallery-row'));
+
+	rows.forEach((row, i) => {
+		const dir = i % 2 === 0 ? 1 : -1; // first row left, second row right
+		const speed = 0.35; // pixels per frame
+		let pos = 0;
+		let held = false;
+		let resumeTimer = 0;
+		let started = false;
+
+		const half = () => {
+			const track = row.firstElementChild as HTMLElement;
+			const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+			return (track.scrollWidth + gap) / 2;
+		};
+
+		const wrap = () => {
+			const h = half();
+			if (h <= 0) return;
+			if (pos >= h) pos -= h;
+			if (pos < 0) pos += h;
+		};
+
+		const pause = () => {
+			held = true;
+			clearTimeout(resumeTimer);
+		};
+		const resume = () => {
+			clearTimeout(resumeTimer);
+			resumeTimer = window.setTimeout(() => {
+				pos = row.scrollLeft;
+				wrap();
+				held = false;
+			}, 1500);
+		};
+
+		row.addEventListener('touchstart', pause, { passive: true });
+		row.addEventListener('touchend', resume, { passive: true });
+		row.addEventListener('pointerdown', pause);
+		row.addEventListener('pointerup', resume);
+		// Keep the loop endless while swiping too
+		row.addEventListener('scroll', () => {
+			if (!held) return;
+			const h = half();
+			if (row.scrollLeft >= h) row.scrollLeft -= h;
+			else if (row.scrollLeft <= 0) row.scrollLeft += h;
+		}, { passive: true });
+
+		const tick = () => {
+			if (mq.matches) {
+				if (!started) {
+					pos = dir === -1 ? half() / 2 : 0;
+					started = true;
+				}
+				if (!held && !still) {
+					pos += speed * dir;
+					wrap();
+					row.scrollLeft = pos;
+				}
+			}
+			requestAnimationFrame(tick);
+		};
+		requestAnimationFrame(tick);
+	});
+</script>
+
 <style>
 	.page {
 		position: relative;
@@ -259,8 +329,20 @@ const galleryRows = [
 	}
 
 	@media (max-width: 720px) {
+		/* Mobile: rows can be swiped; a small script keeps them sliding */
 		.gallery-row {
 			height: 13rem;
+			overflow-x: auto;
+			scrollbar-width: none;
+			-webkit-overflow-scrolling: touch;
+		}
+
+		.gallery-row::-webkit-scrollbar {
+			display: none;
+		}
+
+		.gallery-track {
+			animation: none;
 		}
 
 		.gallery-head {
