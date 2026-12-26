@@ -66,6 +66,7 @@ export type CaseStudy = {
 	summary: string;
 	heroImage: Img;
 	heroTone?: string; // CSS colour behind the hero image
+	theme?: 'dark'; // Black page for case studies whose screens are dark
 	heroRatio?: string; // CSS aspect-ratio, for hero images that should fill the frame
 	facts: { label: string; value: string }[];
 	/** Short result near the top. Draws the brand ramps from the impact block and links to it */

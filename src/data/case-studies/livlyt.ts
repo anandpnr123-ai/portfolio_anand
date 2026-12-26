@@ -17,12 +17,13 @@ import message from '../../assets/case/livlyt/message.webp';
 
 export const livlyt: CaseStudy = {
 	slug: 'livlyt',
+	theme: 'dark',
 	eyebrow: 'Case study · Lyvlyt',
 	title: 'Lyvlyt: a simpler way to watch and go live.',
 	summary:
 		'Lyvlyt is a mobile app for watching and sharing live videos. We wanted it to be easy to find something you like, and just as easy to start your own live.',
 	heroImage: { src: hero, alt: 'Lyvlyt logo above a hand holding a phone with the app’s home screen' },
-	heroTone: '#000',
+	heroTone: 'transparent',
 	heroRatio: '2400 / 1429',
 	facts: [
 		{ label: 'Role', value: 'UX/UI Designer' },
@@ -81,9 +82,9 @@ export const livlyt: CaseStudy = {
 			label: 'Home',
 			title: 'Something to watch, right away.',
 			items: [
-				{ title: 'Filter in one tap', body: 'Tabs for what’s popular, near you or picked for you, with live videos right below.', image: { src: home, alt: 'Top of the home screen with filter tabs and live videos' } },
-				{ title: 'Browse by interest', body: 'Popular creators, then categories like food, art, sports and music.', image: { src: categories, alt: 'Popular creators and a grid of categories' } },
-				{ title: 'Make it yours', body: 'A card on the home screen asks you to complete your profile, so the app can show you better videos.', image: { src: personal, alt: 'Card saying Get your personalised experience, with a Complete profile button' } },
+				{ title: 'Filter in one tap', body: 'Tabs for what’s popular, near you or picked for you, with live videos and popular creators below.', image: { src: home, alt: 'Home screen with filter tabs, live videos, popular creators and categories' } },
+				{ title: 'Browse by interest', body: 'Categories like food, art, sports and music, and a row of videos for each.', image: { src: categories, alt: 'Home screen scrolled to the categories, with Art and Culture and Sports and Outdoor below' } },
+				{ title: 'Make it yours', body: 'A card on the home screen asks you to complete your profile, so the app can show you better videos.', image: { src: personal, alt: 'Home screen scrolled to a card saying Get your personalised experience, with a Complete profile button' } },
 			],
 		},
 		{

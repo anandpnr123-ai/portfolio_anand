@@ -12,6 +12,7 @@ const {
 	ogType = 'website',
 	ogImageAlt = siteConfig.title,
 	schema,
+	theme = 'light',
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
@@ -52,11 +53,11 @@ const schemaData =
 ---
 
 <!doctype html>
-<html lang={siteConfig.locale}>
+<html lang={siteConfig.locale} data-theme={theme}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="color-scheme" content="light" />
+		<meta name="color-scheme" content={theme} />
 		<link rel="icon" type="image/svg+xml" href="/favicon1.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
@@ -85,12 +86,6 @@ const schemaData =
 		/>
 		<title>{title}</title>
 		<script type="application/ld+json" set:html={JSON.stringify(schemaData)}></script>
-		<script is:inline>
-    (() => {
-        const root = document.documentElement;
-        root.dataset.theme = 'light';
-    })();
-</script>
 	</head>
 	<body>
 		{glow && (<div class="page-glow" aria-hidden="true"><span class="pg1"></span><span class="pg2"></span><span class="pg3"></span></div>)}
@@ -170,6 +165,26 @@ const schemaData =
 		--font-mono: var(--font-sans);
 		--container: 72rem;
 	}
+
+	/* Dark pages (theme="dark" on Layout) */
+	:root[data-theme='dark'] {
+		color-scheme: dark;
+		--background: #000000;
+		--foreground: #f4f4f5;
+		--muted: #161618;
+		--muted-foreground: #a0a0a8;
+		--border: #29292d;
+		--control-border: #3d3d42;
+		--border-strong: #f4f4f5;
+		--card: #0f0f11;
+		--card-foreground: #f4f4f5;
+		--ring: #f4f4f5;
+		--accent-link: #f4f4f5;
+	}
+
+	[data-theme='dark'] ::selection { color: #141414; }
+	[data-theme='dark'] .site-brand img { filter: invert(1); }
+	[data-theme='dark'] .site-nav .nav-cta:hover { color: #fff; }
 
 	* {
 		box-sizing: border-box;

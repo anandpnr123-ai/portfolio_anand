@@ -37,7 +37,7 @@ const growthRamps = growthSteps.flat();
 const growthStart = growthSteps[0]?.length ?? 0;
 ---
 
-<Layout title={`${study.eyebrow.replace('Case study · ', '')} Case Study — Anand, UI/UX Designer`} description={study.summary}>
+<Layout title={`${study.eyebrow.replace('Case study · ', '')} Case Study — Anand, UI/UX Designer`} description={study.summary} theme={study.theme}>
 	<a class="skip-link" href="#main-content">Skip to content</a>
 
 	<div class="cs-page">
@@ -938,6 +938,30 @@ const growthStart = growthSteps[0]?.length ?? 0;
 		.cs-steps {
 			grid-auto-columns: 78%;
 		}
+	}
+
+	/* Dark case studies: screens sit straight on the page, no box behind them */
+	:global([data-theme='dark']) .cs-summary,
+	:global([data-theme='dark']) .cs-tldr p,
+	:global([data-theme='dark']) .cs-body p,
+	:global([data-theme='dark']) .cs-intro,
+	:global([data-theme='dark']) .cs-card p,
+	:global([data-theme='dark']) .cs-steps p {
+		color: #b9b9c0;
+	}
+
+	:global([data-theme='dark']) .cs-tldr span { filter: none; }
+
+	:global([data-theme='dark']) .cs-card { background: var(--card); }
+
+	:global([data-theme='dark']) .cs-hero-media { mix-blend-mode: lighten; }
+
+	:global([data-theme='dark']) .tone-none .cs-frame { border-radius: 0; }
+
+	:global([data-theme='dark']) .cs-step-img {
+		max-width: 17.25rem;
+		border-radius: 0;
+		background: none;
 	}
 
 	/* Grey band behind a chapter (e.g. final UI screens) */
