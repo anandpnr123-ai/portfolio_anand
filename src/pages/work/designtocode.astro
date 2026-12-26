@@ -53,13 +53,11 @@ const outcomes = [
 	'A real product to learn AI-assisted development on',
 ];
 
-/* Quotes in 07 · Impact. Add one only after the person has approved the exact wording.
-   While this list is empty, the page shows `changes` below, what Anand remembers the team telling him,
-   so no quote marks. First quote shows larger. */
-const quotes: { text: string; name: string; detail: string }[] = [];
-const changes = [
-	{ text: 'The developer told me they didn’t have to start from a blank page. The layout was already there, so they could focus on the data and logic.', name: 'Frontend developer', detail: 'Sports booking product' },
-	{ text: 'My manager told me I had brought this idea to the team myself and made it work on a real product. Others started using it after that.', name: 'Manager', detail: 'Unravel' },
+/* Quotes in 07 · Impact. Said to Anand in conversation, as he remembers them, with only the grammar tidied.
+   Keep the "lightly edited" note under the list. First quote shows larger. */
+const quotes: { text: string; name: string; detail: string }[] = [
+	{ text: 'We didn’t have to start from scratch. The design was already there, so I could focus more on the implementation and the data logic.', name: 'Frontend developer', detail: 'Sports booking product' },
+	{ text: 'The entire design team adopted this idea, which Anand came up with. He started using it, and we used it for a real project.', name: 'Manager', detail: 'Unravel' },
 ];
 const contribution = [
 	{ title: 'Spotted the opportunity', body: 'I saw what AI coding agents were starting to do, and how that could fit into the way we work.' },
@@ -274,32 +272,21 @@ const contribution = [
 					</div>
 				</div>
 
-				{quotes.length > 0 ? (
-					<div class="dc-quotes">
-						{quotes.map((item) => (
-							<figure class="dc-quote">
-								<blockquote>“{item.text}”</blockquote>
-								<figcaption><strong>{item.name}</strong>{item.detail}</figcaption>
-							</figure>
-						))}
-					</div>
-				) : (
-					<div class="dc-quotes">
-						{changes.map((item) => (
-							<div class="dc-quote is-own">
-								<p class="dc-change">{item.text}</p>
-								<p class="dc-change-label"><strong>{item.name}</strong>{item.detail}</p>
-							</div>
-						))}
-					</div>
-				)}
+				<div class="dc-quotes">
+					{quotes.map((item) => (
+						<figure class="dc-quote">
+							<blockquote>“{item.text}”</blockquote>
+							<figcaption><strong>{item.name}</strong>{item.detail}</figcaption>
+						</figure>
+					))}
+				</div>
 
 				<ul class="dc-outcomes">
 					{outcomes.map((o, i) => (
 						<li class="reveal"><span>{String(i + 1).padStart(2, '0')}</span>{o}</li>
 					))}
 				</ul>
-				<p class="vd-note">We didn’t measure this with numbers. It’s based on what we saw and what the team told us.</p>
+				<p class="vd-note">We didn’t measure this with numbers. It’s based on what we saw and what the team told us. The comments are from conversations, lightly edited for clarity.</p>
 			</section>
 
 			<!-- 08 · Contribution -->
