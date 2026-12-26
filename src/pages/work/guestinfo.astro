@@ -39,24 +39,24 @@ const oldSteps = [
 ];
 
 const balance = [
-	{ title: 'Provider requirements', body: 'The booking still had to meet what the provider’s API needed.' },
-	{ title: 'User effort', body: 'How much typing and interaction we asked of people.' },
-	{ title: 'The existing flow', body: 'Fitting into the booking journey people already knew.' },
-	{ title: 'Technical feasibility', body: 'What the team could realistically build and maintain.' },
+	{ title: 'Provider requirements', body: 'We still had to send everything the provider’s API needed.' },
+	{ title: 'User effort', body: 'How much are we asking people to type and tap?' },
+	{ title: 'The existing flow', body: 'It had to fit into the booking journey people already knew.' },
+	{ title: 'Technical feasibility', body: 'It had to be something our team could really build and maintain.' },
 ];
 
 const pins = [
-	{ top: 12, title: 'Booking and pricing stay in view', body: 'Hotel, rooms, dates, coupons and the price break-up sit on the same page.' },
-	{ top: 57.5, title: 'Guest details live on the review page', body: 'No separate pop-up to open, fill in and close.' },
-	{ top: 64.5, title: 'One primary guest form', body: 'People enter the primary guest’s details once, in context.' },
-	{ top: 96, title: 'Payment is the next step', body: 'Once the form is done, “Go to payment” is right there.' },
+	{ top: 12, title: 'Booking and pricing stay in view', body: 'The hotel, rooms, dates, coupons and price break-up are all on the same page.' },
+	{ top: 57.5, title: 'Guest details live on the review page', body: 'There’s no pop-up to open, fill in and close.' },
+	{ top: 64.5, title: 'One primary guest form', body: 'You enter the main guest’s details once, right where you are.' },
+	{ top: 96, title: 'Payment is the next step', body: 'When you finish the form, “Go to payment” is right there.' },
 ];
 
 const improvements = [
-	{ title: 'Less to type', body: 'No more completing the same long form again for every guest.' },
-	{ title: 'One less interaction', body: 'Guest details became part of Review Booking instead of a separate pop-up.' },
-	{ title: 'Everything in one context', body: 'Hotel, rooms, pricing and guest details can be checked together.' },
-	{ title: 'A simpler journey', body: 'Fewer steps between reviewing the booking and paying for it.' },
+	{ title: 'Less to type', body: 'You don’t fill in the same long form again for every guest.' },
+	{ title: 'One less interaction', body: 'Guest details are now part of Review Booking, not a separate pop-up.' },
+	{ title: 'Everything in one context', body: 'You can check the hotel, rooms, price and guest details together.' },
+	{ title: 'A simpler journey', body: 'There are fewer steps between checking your booking and paying for it.' },
 ];
 ---
 
@@ -76,8 +76,8 @@ const improvements = [
 					<p class="vd-eyebrow reveal"><a href="/work">Work</a> / Guest information</p>
 					<h1 class="display-title reveal">Don’t let technical complexity become user <span class="grad">complexity.</span></h1>
 					<p class="vd-lead reveal">
-						Simplifying how guest details are collected in Unravel’s hotel booking flow, by questioning an
-						API-driven form and working with developers on a lighter way to meet the same requirement.
+						Our hotel booking flow at Unravel asked for too many guest details, just because an API needed them.
+						I questioned that, designed a simpler version, and worked with the developers to make it possible.
 					</p>
 					<dl class="vd-facts reveal">
 						<div><dt>Role</dt><dd>Product / UX Designer</dd></div>
@@ -104,8 +104,8 @@ const improvements = [
 				<div class="vd-split">
 					<h3 class="vd-h3">When technical requirements create user friction</h3>
 					<div class="vd-copy">
-						<p>To confirm a hotel booking, the booking provider’s API needed information about the guests staying at the property. Collecting it was necessary.</p>
-						<p>The way we first implemented it was the problem. People booking for several guests went through the same set of mandatory fields again and again, once for every guest. For three or four guests, that adds up to a lot of form filling at the very end of an already long booking journey.</p>
+						<p>To confirm a hotel booking, our provider’s API needed details about the guests. We had to collect them. There was no way around that.</p>
+						<p>The problem was how we first did it. If you were booking for several people, you had to fill in the same required fields again and again, once for each guest. With three or four guests, that’s a lot of typing at the very end of an already long booking.</p>
 					</div>
 				</div>
 
@@ -129,13 +129,13 @@ const improvements = [
 						</ul>
 						<p class="gi-times" aria-label="Repeated three times for a three-guest booking"><span>× 3</span> for a three-guest booking</p>
 						<blockquote class="gi-annotation">
-							Repeated information entry across multiple guests created unnecessary friction in an already lengthy booking process.
+							Typing the same details for every guest made an already long booking feel even longer.
 						</blockquote>
 					</div>
 				</div>
 
 				<blockquote class="vd-question reveal">
-					Did we really need to expose people to all this complexity just because the API required the information?
+					Do we really need to show people all this complexity, just because the API needs the information?
 				</blockquote>
 			</section>
 
@@ -145,8 +145,8 @@ const improvements = [
 				<div class="vd-split">
 					<h3 class="vd-h3">A separate pop-up for guest information</h3>
 					<div class="vd-copy">
-						<p>Guest details weren’t part of the Review Booking page. They lived in a separate pop-up, launched from a “Guest details” card on that page.</p>
-						<p>It did collect everything the provider needed. But it added extra interaction and made the booking feel more complicated than it was. <strong>The requirement wasn’t the problem. How it turned into the experience was.</strong></p>
+						<p>Guest details weren’t on the Review Booking page. You had to tap a “Guest details” card there, and a separate pop-up opened.</p>
+						<p>It did its job and collected everything the provider needed. But it added extra steps and made the booking feel harder than it was. <strong>The requirement wasn’t the problem. The way we turned it into an experience was.</strong></p>
 					</div>
 				</div>
 
@@ -160,11 +160,11 @@ const improvements = [
 				<div class="gi-existing">
 					<figure class="gi-trigger reveal">
 						<div class="gi-card-frame"><Image src={beforeTrigger} alt="The Guest details card on the original Review Booking page: 0 of 3 added, a note that details are required for all 3 guests, and an Add guest details button" widths={[420, 828]} sizes="(max-width: 700px) 90vw, 420px" quality={q} /></div>
-						<figcaption><strong>The entry point</strong> A card on Review Booking, “0 of 3 added”, opening the pop-up.</figcaption>
+						<figcaption><strong>The entry point</strong> A card on Review Booking that says “0 of 3 added” and opens the pop-up.</figcaption>
 					</figure>
 					<figure class="reveal">
 						<div class="phone"><Image src={popup} alt="The Guest Information pop-up over a dimmed Review Booking screen, with Guest 1, Guest 2 and Guest 3 tabs and the first guest’s form open" widths={[400, 828]} sizes={phone} quality={q} /></div>
-						<figcaption><strong>The pop-up</strong> Guest 1 of 3, with a long form for each.</figcaption>
+						<figcaption><strong>The pop-up</strong> Guest 1 of 3, and each guest has a long form.</figcaption>
 					</figure>
 					<div class="gi-steps">
 						<p class="vd-tag">What people had to do</p>
@@ -181,8 +181,8 @@ const improvements = [
 				<div class="vd-split">
 					<h3 class="vd-h3">Should the API dictate the user experience?</h3>
 					<div class="vd-copy">
-						<p>The first implementation followed the API’s information requirements very closely. From a UX point of view, reproducing every technical requirement in the interface isn’t automatically the best answer.</p>
-						<p>I wanted to see if we could meet the provider’s requirements without putting people through such a heavy form. Instead of treating the existing implementation as the only option, I raised it with the development team and we talked through alternatives.</p>
+						<p>The first version followed the API almost field by field. But just because a system needs something, it doesn’t mean we have to put all of it in front of the user.</p>
+						<p>I wanted to find out if we could give the provider what it needed without such a heavy form. So I didn’t take the existing version as final. I raised it with the developers, and we talked through other ways to do it.</p>
 					</div>
 				</div>
 
@@ -202,8 +202,8 @@ const improvements = [
 				<div class="vd-split">
 					<h3 class="vd-h3">Looking beyond the first implementation</h3>
 					<div class="vd-copy">
-						<p>The provider’s requirements still had to be met. But that didn’t mean people had to deal with every technical requirement in the same way.</p>
-						<p>Working through it with the developers, we found room to cut down what people had to enter themselves. Together we moved towards an approach that handled the API requirements in the implementation, without repeating the same form in the interface.</p>
+						<p>We still had to meet the provider’s requirements. But that didn’t mean the user had to deal with all of them.</p>
+						<p>I went through it with the developers, and we found we could cut down what people had to type. I defined and designed the new version, and they helped on the API side, so the requirements are handled behind the scenes and not by repeating the form.</p>
 					</div>
 				</div>
 
@@ -228,7 +228,7 @@ const improvements = [
 
 				<p class="gi-principle reveal">
 					<span>Design principle</span>
-					Collect what is genuinely necessary from the user’s point of view, and handle the technical complexity in the implementation.
+					Ask people only for what’s really needed, and handle the technical part behind the scenes.
 				</p>
 			</section>
 
@@ -238,8 +238,8 @@ const improvements = [
 				<div class="vd-split">
 					<h3 class="vd-h3">Guest information, inside Review Booking</h3>
 					<div class="vd-copy">
-						<p>The redesign removed the separate pop-up and placed the primary guest’s form directly on the Review Booking page.</p>
-						<p>Hotel and room details, coupons, the full price break-up, guest information, special requests and the way to payment now sit together on one page. The provider’s requirements are still met, through the revised implementation rather than through extra forms.</p>
+						<p>I removed the pop-up and put the main guest’s form directly on the Review Booking page.</p>
+						<p>Now everything is on one page: hotel and room details, coupons, the full price, guest information, special requests and the button to pay. We still meet the provider’s requirements, but in the way it’s built, not with extra forms.</p>
 					</div>
 				</div>
 
@@ -260,7 +260,7 @@ const improvements = [
 						</ol>
 						<figure class="gi-zoom reveal">
 							<div class="gi-card-frame"><Image src={afterGuest} alt="Close-up of the inline Guest details form: title, first and last name, email, phone with a WhatsApp updates option, nationality and residency" widths={[420, 828]} sizes="(max-width: 700px) 90vw, 420px" quality={q} /></div>
-							<figcaption><strong>Close-up</strong> The primary guest form, entered once, right on the page.</figcaption>
+							<figcaption><strong>Close-up</strong> The main guest’s form. You fill it in once, right on the page.</figcaption>
 						</figure>
 					</div>
 				</div>
@@ -331,13 +331,13 @@ const improvements = [
 				<div class="vd-split">
 					<h3 class="vd-h3">Good UX isn’t about blindly following technical requirements</h3>
 					<div class="vd-copy">
-						<p>The biggest takeaway for me was the difference between a system requirement and a user experience requirement.</p>
-						<p>APIs and third-party integrations bring constraints that shape how products are built. As designers, our job isn’t to copy those constraints straight into the interface. It’s to question the implementation, understand the real requirement, work with developers and explore alternatives.</p>
-						<p>Here, challenging the first API-driven approach helped us find a simpler way to handle guest information, without putting that weight on the people booking.</p>
+						<p>My biggest learning here was that what a system needs and what a user needs to see are two different things.</p>
+						<p>APIs and other services will always come with limits. As designers, our job isn’t to copy those limits onto the screen. We should ask why, understand what’s really needed, and work with developers to find a better way.</p>
+						<p>In this project, questioning the first version helped us find a simpler way, and the people booking didn’t have to carry that weight.</p>
 					</div>
 				</div>
-				<p class="vd-closing reveal">The best experience isn’t the one that mirrors the system most closely. It’s the one that meets the requirement while making things easier for the person using it.</p>
-				<p class="vd-note">The “before” pop-up is a reconstruction of the original experience, not the original design file. All screens have been restyled and anonymised for confidentiality: colours, typeface, hotel details, web address and coupon codes differ from the live product.</p>
+				<p class="vd-closing reveal">A good experience doesn’t copy the system. It gives the system what it needs, and makes things easier for the person using it.</p>
+				<p class="vd-note">I rebuilt the “before” pop-up for this case study. It’s not the original design file. I’ve also restyled and anonymised all the screens for confidentiality, so the colours, typeface, hotel details, web address and coupon codes are different from the live product.</p>
 			</section>
 
 			<nav class="vd-end" aria-label="More">

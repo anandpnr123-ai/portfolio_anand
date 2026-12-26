@@ -37,11 +37,11 @@ const phone = '(max-width: 700px) 70vw, 380px';
 const phoneSm = '(max-width: 700px) 45vw, 240px';
 
 const states = [
-	{ src: loader, title: 'Search loader', body: 'A light, branded moment while results load.' },
-	{ src: skeleton, title: 'Skeleton', body: 'The card shape appears before the video does.' },
-	{ src: endState, title: 'End of Top picks', body: 'A clear way back to the full list.' },
-	{ src: reviews, title: 'Reviews', body: 'Ratings and review filters in an overlay.' },
-	{ src: gallery, title: 'Gallery', body: 'More photos and videos without leaving results.' },
+	{ src: loader, title: 'Search loader', body: 'A light, branded moment while the results load.' },
+	{ src: skeleton, title: 'Skeleton', body: 'You see the shape of the card before the video comes in.' },
+	{ src: endState, title: 'End of Top picks', body: 'When the picks are over, there’s a clear way back to the full list.' },
+	{ src: reviews, title: 'Reviews', body: 'Ratings and review filters open on top of the page.' },
+	{ src: gallery, title: 'Gallery', body: 'See more photos and videos without leaving the results.' },
 ];
 ---
 
@@ -61,8 +61,8 @@ const states = [
 					<p class="vd-eyebrow reveal"><a href="/work">Work</a> / Video-led hotel discovery</p>
 					<h1 class="display-title reveal">Making hotel discovery more engaging through <span class="grad">video.</span></h1>
 					<p class="vd-lead reveal">
-						Exploring how video could change the way people discover hotels, moving beyond conventional search
-						results towards a more visual, engaging experience.
+						We wanted to give people something more than a hotel search listing, so we tried video. I designed all the
+						screens, from the first exploration to the mobile and desktop UI.
 					</p>
 					<dl class="vd-facts reveal">
 						<div><dt>Role</dt><dd>UX/UI Designer</dd></div>
@@ -84,14 +84,14 @@ const states = [
 				<div class="vd-split">
 					<h3 class="vd-h3">The challenge with conventional hotel discovery</h3>
 					<div class="vd-copy">
-						<p>Hotel search results usually follow a familiar pattern: scroll through properties, compare images, check ratings and review prices before choosing where to stay.</p>
-						<p>That gives people what they need to decide, but the experience can feel repetitive and leans heavily on static content.</p>
-						<p>We noticed relatively low engagement on the existing listing. Rather than just changing the layout, we wanted to try a different way of presenting hotels.</p>
+						<p>If you’ve booked a hotel online, you know how it goes. You scroll through a long list, compare photos, check ratings, look at prices, and then pick one.</p>
+						<p>It gives you what you need to decide. But after a while it feels repetitive, and it’s mostly still photos.</p>
+						<p>We also noticed that people weren’t engaging much with our existing list. My manager felt we needed something more than just a search listing. Changing the layout wouldn’t be enough, so we looked at video as a different way to show a hotel.</p>
 					</div>
 				</div>
 
 				<blockquote class="vd-question reveal">
-					Could video make hotel discovery more engaging while keeping the practical information people need to book?
+					Can video make finding a hotel more interesting, and still give people the practical details they need to book?
 				</blockquote>
 
 				<div class="vd-compare reveal">
@@ -102,7 +102,7 @@ const states = [
 					<span class="vd-arrow" aria-hidden="true">→</span>
 					<figure>
 						<div class="phone"><Image quality={90} src={topPicksVariant} alt="Top picks view: the same search, with each hotel presented as a large video card with price and a See availability button" widths={[380, 518]} sizes={phone} /></div>
-						<figcaption><strong>After</strong> Top picks: the hotel leads with video, the essentials stay on the card.</figcaption>
+						<figcaption><strong>After</strong> Top picks: the video comes first, and the important details stay on the card.</figcaption>
 					</figure>
 				</div>
 			</section>
@@ -113,8 +113,8 @@ const states = [
 				<div class="vd-split">
 					<h3 class="vd-h3">A new way to browse hotel search results</h3>
 					<div class="vd-copy">
-						<p>Instead of replacing the existing search, we added a <strong>Top picks</strong> view next to the familiar List and Map options.</p>
-						<p>Each hotel card leads with video, while the property name, rating, location, offer and price stay within reach. The idea was to pair the appeal of video with the practical details people compare.</p>
+						<p>I didn’t want to replace the search that people already knew. So I added a <strong>Top picks</strong> view next to List and Map.</p>
+						<p>Each hotel card opens with a video. The name, rating, location, offer and price are still right there. I wanted people to enjoy the video and still be able to compare hotels.</p>
 					</div>
 				</div>
 
@@ -127,15 +127,15 @@ const states = [
 					<div class="vd-editorial-notes">
 						<figure class="vd-detail reveal">
 							<Image quality={90} src={tabs} alt="Close-up of the view switcher: Sort and Filter, then Top picks marked New, List and Map" widths={[497]} sizes="(max-width: 700px) 90vw, 460px" />
-							<figcaption><span>01</span>A third view, labelled “New”, alongside List and Map rather than replacing them.</figcaption>
+							<figcaption><span>01</span>A third view, marked “New”, next to List and Map. It doesn’t replace them.</figcaption>
 						</figure>
 						<figure class="vd-detail reveal">
 							<Image quality={90} src={cardTop} alt="Close-up of the top of a video card showing the hotel name, dot rating, location and review score" widths={[467]} sizes="(max-width: 700px) 90vw, 460px" />
-							<figcaption><span>02</span>Hotel name, rating, location and review score sit on top of the video.</figcaption>
+							<figcaption><span>02</span>The hotel name, rating, location and review score sit on top of the video.</figcaption>
 						</figure>
 						<figure class="vd-detail reveal">
 							<Image quality={90} src={priceCta} alt="Close-up of the bottom of a video card: discount chip, original and current price, See availability button, Gallery button and media indicator" widths={[457]} sizes="(max-width: 700px) 90vw, 460px" />
-							<figcaption><span>03</span>Offer, price and the next step stay on the card. The Gallery button and indicator point to more media.</figcaption>
+							<figcaption><span>03</span>The offer, price and next step stay on the card. The Gallery button and the indicator tell you there’s more to see.</figcaption>
 						</figure>
 					</div>
 				</div>
@@ -144,7 +144,7 @@ const states = [
 					<div class="vd-desktop-frame">
 						<Image quality={90} src={web} alt="Top picks on desktop: filters on the left, and each hotel shown as a split card with the video on the left and details, reviews and price on the right" widths={[800, 1200, 1440]} sizes="(max-width: 1200px) 100vw, 1152px" />
 					</div>
-					<figcaption><strong>Desktop</strong> With more room, the card splits: video on the left; details, guest reviews and price on the right.</figcaption>
+					<figcaption><strong>Desktop</strong> There’s more space here, so I split the card: video on the left; details, guest reviews and price on the right.</figcaption>
 				</figure>
 			</section>
 
@@ -156,9 +156,9 @@ const states = [
 					<div class="vd-insp">
 						<div class="vd-insp-copy">
 							<h3 class="vd-h3">What if hotel discovery started with inspiration?</h3>
-							<p>We also explored a more immersive approach. Instead of putting video inside individual result cards, this direction put video at the centre of the experience.</p>
-							<p>The Inspiration concept is a full-screen vertical video feed. People explore hotels through visual content, with the hotel details and a booking action right alongside the video.</p>
-							<p>We also explored making Inspiration the first thing people see when they enter the site.</p>
+							<p>Then I went a step further. Instead of putting video inside each card, I made video the whole experience.</p>
+							<p>Inspiration is a full-screen video feed that you swipe through. You discover hotels by watching, and the hotel details and booking button are right there with the video.</p>
+							<p>I also explored what happens if this is the first thing people see when they open the site.</p>
 						</div>
 						<div class="vd-insp-stage reveal">
 							<div class="phone phone-xl">
@@ -170,12 +170,12 @@ const states = [
 					<div class="vd-experiment">
 						<div class="vd-experiment-head">
 							<p class="vd-tag">Control vs Variant</p>
-							<p>This direction was set up as an experiment, testing a different starting point for hotel discovery. The Variant moves Inspiration to the first tab and the landing page, and reorders the navigation around it.</p>
+							<p>We set this up as an experiment, to test a different starting point. In the Variant, Inspiration becomes the first tab and the landing page, and I rearranged the navigation around it.</p>
 						</div>
 						<div class="vd-experiment-grid">
 							<figure class="reveal">
 								<div class="phone phone-sm"><Image quality={90} src={control} alt="Control: the existing landing page with an offer banner, a search field and hotel deal cards" widths={[300, 518]} sizes={phoneSm} /></div>
-								<figcaption><strong>Control</strong> The existing landing page.</figcaption>
+								<figcaption><strong>Control</strong> The landing page we already had.</figcaption>
 							</figure>
 							<figure class="reveal">
 								<div class="phone phone-sm"><Image quality={90} src={feed} alt="Variant: the site opening on the full-screen Inspiration video feed" widths={[300, 518]} sizes={phoneSm} /></div>
@@ -183,7 +183,7 @@ const states = [
 							</figure>
 							<figure class="vd-nav-note reveal">
 								<div class="vd-nav-frame"><Image quality={90} src={navUpdate} alt="Annotation of the navigation change: Home becomes a search action, and Inspiration moves to the first position in the bottom navigation" widths={[600, 1077]} sizes="(max-width: 900px) 100vw, 480px" /></div>
-								<figcaption><strong>Navigation</strong> Inspiration moves to the first slot; search becomes a central action.</figcaption>
+								<figcaption><strong>Navigation</strong> Inspiration comes first, and search becomes the main action in the centre.</figcaption>
 							</figure>
 						</div>
 					</div>
@@ -196,8 +196,8 @@ const states = [
 				<div class="vd-split">
 					<h3 class="vd-h3">One experience, multiple brand identities</h3>
 					<div class="vd-copy">
-						<p>The booking platform served several partner brands, each with its own visual identity and requirements.</p>
-						<p>Rather than designing separate experiences, we built reusable components that adapt through brand colours, navigation styles and content. The experience stays the same underneath.</p>
+						<p>Our booking platform is used by several partner brands, and each one has its own look and needs.</p>
+						<p>I didn’t design a separate experience for each brand. I designed reusable components that change their colours, navigation style and content to match the brand. Underneath, it’s the same experience.</p>
 					</div>
 				</div>
 
@@ -235,8 +235,8 @@ const states = [
 				<div class="vd-split">
 					<h3 class="vd-h3">Thinking beyond the primary experience</h3>
 					<div class="vd-copy">
-						<p>Bringing video into hotel discovery also meant working through the smaller moments around it: how the new view sits with familiar navigation, how people reach more hotel information, and what happens at the end of the curated selection.</p>
-						<p>We also designed loading and skeleton states so the move into search results feels considered.</p>
+						<p>Adding video was only one part. I also had to think about the small moments around it. How does the new view sit with the navigation people know? How do they get more details about a hotel? What happens when the top picks are over?</p>
+						<p>I also designed the loading and skeleton states, so the results don’t just suddenly appear.</p>
 					</div>
 				</div>
 
@@ -257,13 +257,13 @@ const states = [
 				<div class="vd-split">
 					<h3 class="vd-h3">Exploring a different way to discover hotels</h3>
 					<div class="vd-copy">
-						<p>The video-led Top picks experience was taken forward into implementation. We didn’t have enough post-launch analytics to say whether it improved engagement or influenced bookings.</p>
-						<p>The Inspiration-first direction was explored as an alternative starting point through a Control vs Variant experiment.</p>
-						<p>For me, the most valuable part was working out how video could become part of hotel discovery without losing the practical information and familiar navigation people rely on when they book.</p>
+						<p>Top picks was taken forward into implementation. But we didn’t have enough data after launch, so I can’t say if it improved engagement or bookings.</p>
+						<p>The Inspiration-first idea was explored as a Control vs Variant experiment, as another way to start.</p>
+						<p>For me, the best part was working out how to bring video in without losing the things people depend on when they book: the practical details and the navigation they already know.</p>
 					</div>
 				</div>
-				<p class="vd-closing reveal">Sometimes, improving an experience starts with questioning the way people have always used it.</p>
-				<p class="vd-note">Screens have been restyled for this portfolio (colours, typography, icons and content) to protect client confidentiality. Layouts and flows reflect the original work.</p>
+				<p class="vd-closing reveal">Sometimes, to improve something, you have to question the way people have always used it.</p>
+				<p class="vd-note">I’ve restyled the screens for this portfolio (colours, typography, icons and content) to protect client confidentiality. The layouts and flows are from the original work.</p>
 			</section>
 
 			<section class="cs-demo" id="demo-cta" aria-labelledby="demo-cta-title">

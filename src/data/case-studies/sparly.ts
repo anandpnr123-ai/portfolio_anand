@@ -24,22 +24,22 @@ export const sparly: CaseStudy = {
 	eyebrow: 'Case study · Sparly',
 	title: 'Sparly: a smart grocery planner that finds you the cheapest basket.',
 	summary:
-		'A startup concept built by a team of ten. Add your shopping list and Sparly compares nearby supermarkets, ongoing offers and distance, then plans the cheapest or fastest route.',
+		'This was a startup project by a team of ten, and I led the UX/UI. You add your shopping list, and Sparly compares nearby supermarkets, offers and distance. Then it plans the cheapest or fastest route for you.',
 	heroImage: { src: hero, alt: 'Sparly grocery app on a phone' },
 	heroTone: '#e8f0dd',
 	facts: [
 		{ label: 'Role', value: 'UX/UI Lead' },
-		{ label: 'Type', value: 'Startup project · MA UX Design' },
+		{ label: 'Type', value: 'Academic startup project · MA UX Design' },
 		{ label: 'Team', value: '10 people, 5 departments' },
 		{ label: 'Market', value: 'Hamburg, Germany' },
 	],
 	tldr: {
 		problem:
-			'Every supermarket has different deals, but shoppers rarely know them and end up paying more than they need to.',
+			'Every supermarket has different deals. Most of us don’t know about them, so we end up paying more than we need to.',
 		solution:
-			'An app that turns a grocery list into the best store combination and route, based on live offers and location.',
+			'We designed an app that takes your grocery list and finds the best stores and route, based on live offers and where you are.',
 		outcome:
-			'Research showed savings of up to 41%. We delivered a brand, marketing plan and a high-fidelity prototype.',
+			'Our price study showed you could save up to 41%. We delivered the brand, a marketing plan and a high-fidelity prototype.',
 	},
 	blocks: [
 		{ type: 'chapter', number: '01', title: 'The problem' },
@@ -48,8 +48,8 @@ export const sparly: CaseStudy = {
 			label: 'Context',
 			title: 'The same basket costs very different amounts.',
 			body: [
-				'Supermarkets each run their own deals and discounts, but shoppers are usually unaware of them. People buy without knowing they could get the same items cheaper elsewhere.',
-				'As a team we voted on ideas and chose a smart cart planner: a tool that does the comparing for you.',
+				'Every supermarket runs its own deals, but most shoppers don’t notice them. They buy things without knowing the same items are cheaper somewhere else.',
+				'We had a few ideas as a team, and we voted. We chose a smart cart planner: a tool that does the comparing for you.',
 			],
 		},
 
@@ -58,7 +58,7 @@ export const sparly: CaseStudy = {
 			type: 'chips',
 			label: 'Approach',
 			title: 'Testing the idea with real prices and real shoppers.',
-			body: 'We checked whether the savings were real, whether store data could be trusted, and how people actually decide where to shop.',
+			body: 'Before designing anything, we wanted to check a few things. Are the savings real? Can we trust the store data? And how do people actually decide where to shop?',
 			items: ['Price data study', 'Reliability check', 'User interviews', 'Market research', 'Competitor analysis'],
 		},
 		{
@@ -66,14 +66,14 @@ export const sparly: CaseStudy = {
 			label: 'Price study',
 			title: 'Up to 41% cheaper with the right stores.',
 			body: [
-				'We compared the same branded and regular items across Penny, Edeka, Aldi, Rewe, Lidl and Kaufland in store. Picking the right shops for each item could save shoppers up to about 41%.',
+				'We went to Penny, Edeka, Aldi, Rewe, Lidl and Kaufland, and compared the prices of the same items, both branded and regular. If you pick the right shop for each item, you could save up to about 41%.',
 			],
 		},
 		{
 			type: 'gallery',
 			columns: 2,
 			items: [
-				{ src: priceTable, alt: 'Price comparison table across six supermarkets', caption: 'In-store price comparison' },
+				{ src: priceTable, alt: 'Price comparison table across six supermarkets', caption: 'The prices we compared in store' },
 				{ src: priceResult, alt: 'Total cost comparison for one store versus split shopping', caption: 'One store vs. split shopping' },
 			],
 		},
@@ -81,15 +81,15 @@ export const sparly: CaseStudy = {
 			type: 'cards',
 			label: 'Interviews',
 			title: 'What shoppers told us.',
-			intro: 'We interviewed working professionals, international students and working mothers.',
+			intro: 'We spoke to working professionals, international students and working mothers.',
 			columns: 3,
 			items: [
-				{ title: 'Convenience beats small savings', body: 'People won’t change stores or routines to save a few cents.' },
-				{ title: 'Time and distance matter', body: 'Effort, travel and mental load weigh heavily on where people shop.' },
-				{ title: 'Too many apps', body: 'Juggling multiple store apps and flyers feels confusing and tiring.' },
-				{ title: 'Offers must find them', body: 'Deals work when people notice them on things they already buy.' },
-				{ title: 'No compromise on quality', body: 'Health, quality and preferences come before discounts.' },
-				{ title: 'Data needs checking', body: 'Store websites don’t always update prices in real time.' },
+				{ title: 'Convenience beats small savings', body: 'People won’t change their store or routine just to save a few cents.' },
+				{ title: 'Time and distance matter', body: 'The effort, the travel and the planning all affect where people shop.' },
+				{ title: 'Too many apps', body: 'Using many store apps and flyers is confusing and tiring.' },
+				{ title: 'Offers must find them', body: 'A deal works when people see it on something they already buy.' },
+				{ title: 'No compromise on quality', body: 'Health, quality and personal taste come before discounts.' },
+				{ title: 'Data needs checking', body: 'Store websites don’t always show the latest prices.' },
 			],
 		},
 		{
@@ -104,7 +104,7 @@ export const sparly: CaseStudy = {
 			label: 'My role',
 			title: 'Running the UX/UI department.',
 			body: [
-				'As UX/UI lead, I defined the scope, split the work across the team and set the timeline. I then led the competitor analysis, the information architecture and the high-fidelity UI.',
+				'I led the UX/UI team. I decided the scope, divided the work and set the timeline. I also led the competitor analysis, the information architecture and the final UI.',
 			],
 		},
 		{ type: 'image', src: journey, alt: 'User journey maps for three personas', caption: 'Journey maps for our three personas', tone: 'light', narrow: true },
@@ -114,7 +114,7 @@ export const sparly: CaseStudy = {
 			label: 'Wireframes',
 			title: 'Three teams, one flow.',
 			body: [
-				'I split the team into three groups, each turning one part of the architecture into wireframes: onboarding and home, the checklist, and the recommendations with the route map.',
+				'I split the team into three groups, and each group took one part of the flow: onboarding and home, the checklist, and the recommendations with the route map.',
 			],
 		},
 		{ type: 'image', src: wf1, alt: 'Wireframes for onboarding and home', tone: 'light' },
@@ -127,7 +127,7 @@ export const sparly: CaseStudy = {
 			label: 'Core flow',
 			title: 'From list to route in one tap.',
 			body: [
-				'Users build a checklist, then tap “Get recommendation”. Sparly analyses nearby stores, offers and location, and suggests options such as the cheapest basket or the fastest route, showing which items to buy where.',
+				'You make your list and tap “Get recommendation”. Sparly checks the nearby stores, the offers and your location. Then it gives you options, like the cheapest basket or the fastest route, and tells you what to buy where.',
 			],
 		},
 		{
@@ -153,7 +153,7 @@ export const sparly: CaseStudy = {
 			label: 'Brand',
 			title: 'A friendly basket that has your back.',
 			body: [
-				'The name comes from the German “sparen” (to save). Instead of loud discount branding, the basket mascot makes saving feel calm and supportive.',
+				'The name comes from the German word “sparen”, which means to save. We didn’t want loud discount-style branding. So we made a small basket mascot that makes saving feel calm and friendly.',
 			],
 		},
 		{ type: 'image', src: mascot, alt: 'Sparly basket mascot', tone: 'light', narrow: true },
@@ -163,7 +163,7 @@ export const sparly: CaseStudy = {
 			label: 'Launch',
 			title: '“No savings, no payment.”',
 			body: [
-				'The plan: a pilot in Hamburg where people submit a grocery list and only pay if Sparly finds a cheaper combination, backed by street and campus activations, social content and referral rewards.',
+				'Our plan was to start with a pilot in Hamburg. People send us their grocery list, and they pay only if Sparly finds a cheaper option. We planned street and campus activities, social content and referral rewards to support it.',
 			],
 		},
 		{
@@ -189,9 +189,9 @@ export const sparly: CaseStudy = {
 			type: 'cards',
 			columns: 3,
 			items: [
-				{ title: 'Leading a big team', body: 'Clear scope, task owners and small groups kept ten people moving fast on a short timeline.' },
-				{ title: 'Evidence first', body: 'Real price data turned “you might save” into a concrete 41%, which shaped both the product and the pitch.' },
-				{ title: 'Next steps', body: 'Live retailer data, usability testing of the recommendation flow, and the Hamburg pilot.' },
+				{ title: 'Leading a big team', body: 'I learned that a clear scope, clear owners and small groups can keep ten people moving, even on a short timeline.' },
+				{ title: 'Evidence first', body: 'Checking real prices turned “you might save” into a real number: 41%. That shaped both the product and our pitch.' },
+				{ title: 'Next steps', body: 'I’d work on live data from the stores, usability testing for the recommendation flow, and the Hamburg pilot.' },
 			],
 		},
 	],

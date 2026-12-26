@@ -21,22 +21,22 @@ export const dsp: CaseStudy = {
 	eyebrow: 'Case study · Ad platform',
 	title: 'An AI-driven ad platform for indie mobile game developers.',
 	summary:
-		'A self-serve DSP (demand-side platform) concept that lets indie developers and small marketers launch and optimise ad campaigns without getting lost in jargon and raw data.',
+		'I designed a concept for a self-serve ad platform, also called a DSP (demand-side platform). It helps indie developers and small marketers run ad campaigns without getting lost in jargon and raw data.',
 	heroImage: { src: hero, alt: 'Questline overview dashboard with a plain-language summary, AI suggestions, budget, alerts and campaign performance' },
 	heroTone: '#e5eaf1',
 	facts: [
 		{ label: 'Role', value: 'UX/UI Designer' },
-		{ label: 'Type', value: 'Concept project' },
+		{ label: 'Type', value: 'Independent case study' },
 		{ label: 'Industry', value: 'Gaming · Marketing' },
 		{ label: 'Year', value: '2025' },
 	],
 	tldr: {
 		problem:
-			'Indie developers find ad platforms overwhelming, and marketers juggling many games lack clear, actionable insights.',
+			'Indie developers find ad platforms too much to handle. And marketers who run many games don’t get clear insights they can act on.',
 		solution:
-			'A guided campaign setup plus a dashboard that explains performance in plain language and suggests next steps with AI.',
+			'I designed a guided campaign setup, and a dashboard that explains the numbers in plain language and uses AI to suggest what to do next.',
 		outcome:
-			'A complete desktop-first concept, from research, personas and flows to high-fidelity screens and a working interactive demo.',
+			'I took it all the way, from research, personas and flows to final screens and a working demo you can click through.',
 	},
 	blocks: [
 		{ type: 'links', label: 'Interactive demo', title: 'Explore the platform yourself before reading.', items: [{ label: 'Explore the demo', href: '/demo/dsp/' }] },
@@ -46,8 +46,8 @@ export const dsp: CaseStudy = {
 			label: 'Context',
 			title: 'Advertising is how small games grow, but the tools are built for experts.',
 			body: [
-				'Mobile game developers use demand-side platforms (DSPs) to buy ads that drive installs. They set goals, budgets and targeting, and the platform automates delivery.',
-				'For indie developers with small budgets and little marketing experience, and for marketers running several campaigns at once, success depends on a simple setup, clear insights and a good return on ad spend.',
+				'If you make a mobile game, you need ads to get people to install it. Developers buy these ads through a DSP. They set a goal, a budget and an audience, and the platform does the rest.',
+				'But think of an indie developer with a small budget and not much marketing experience. Or a marketer running several campaigns at once. They need an easy setup, clear insights and a good return on what they spend.',
 			],
 		},
 		{
@@ -61,7 +61,7 @@ export const dsp: CaseStudy = {
 			type: 'chips',
 			label: 'Approach',
 			title: 'Learning a new industry from scratch.',
-			body: 'I started with little background in ad tech, so I studied how DSPs work through videos, articles and developer forums, then ran interviews and a survey with real users.',
+			body: 'I knew very little about ad tech when I started. So I first learned how DSPs work from videos, articles and developer forums. Then I ran interviews and a survey with real users.',
 			items: ['5 user interviews', 'Online survey', 'Forum mining', 'Thematic analysis', 'Competitor benchmarking'],
 		},
 		{
@@ -69,22 +69,22 @@ export const dsp: CaseStudy = {
 			label: 'Interviews',
 			title: 'Five people, five countries.',
 			body: [
-				'I interviewed an indie developer, a UA manager, a freelance consultant, a hobby developer and a small studio owner from India, Germany, the UK, Thailand and Egypt. Coding their answers revealed three main themes.',
+				'I spoke to an indie developer, a UA manager, a freelance consultant, a hobby developer and a small studio owner. They were from India, Germany, the UK, Thailand and Egypt. When I grouped their answers, three themes kept coming up.',
 			],
 		},
-		{ type: 'image', src: thematic, alt: 'Thematic analysis sticky notes with three themes', caption: 'Three themes: lack of confidence in setup, difficulty reading analytics, and a need for actionable insights', tone: 'light', narrow: true },
+		{ type: 'image', src: thematic, alt: 'Thematic analysis sticky notes with three themes', caption: 'The three themes: they’re not confident during setup, they find analytics hard to read, and they want insights they can act on', tone: 'light', narrow: true },
 		{
 			type: 'cards',
 			label: 'Survey',
 			title: 'The numbers behind the problem.',
 			columns: 3,
 			items: [
-				{ title: '60%', body: 'lack confidence when using DSPs.' },
-				{ title: '66%', body: 'find dashboards overwhelming and confusing.' },
-				{ title: '93%', body: 'say plain-language explanations would help a lot.' },
-				{ title: '73%', body: 'find it hard to identify the right metrics.' },
-				{ title: '53%', body: 'rely on outside help to set up campaigns.' },
-				{ title: '86%', body: 'use a desktop to manage campaigns.' },
+				{ title: '60%', body: 'don’t feel confident using DSPs.' },
+				{ title: '66%', body: 'find dashboards confusing and too much to take in.' },
+				{ title: '93%', body: 'say simple explanations would help them a lot.' },
+				{ title: '73%', body: 'find it hard to know which metrics matter.' },
+				{ title: '53%', body: 'need outside help to set up a campaign.' },
+				{ title: '86%', body: 'manage their campaigns on a desktop.' },
 			],
 		},
 		{ type: 'image', src: survey, alt: 'Survey result charts', tone: 'light' },
@@ -95,12 +95,12 @@ export const dsp: CaseStudy = {
 			label: 'Users',
 			title: 'Two people, two very different needs.',
 			body: [
-				'Allen is a self-taught indie developer who wants to promote his game without wasting a small budget. Maya is a marketer running campaigns for 3–4 games who needs performance clarity fast.',
+				'Allen is a self-taught indie developer. He wants to promote his game without wasting his small budget. Maya is a marketer who runs campaigns for 3–4 games, and she needs to know quickly how they’re doing.',
 			],
 		},
 		{ type: 'image', src: empathy, alt: 'Empathy maps for the indie developer and the small-team marketer', tone: 'light' },
 		{ type: 'image', src: personas, alt: 'User personas Allen and Maya', tone: 'light' },
-		{ type: 'image', src: journey, alt: 'User journey maps for Allen and Maya', caption: 'Journey maps: from discovering the platform to monitoring and adjusting campaigns', tone: 'light' },
+		{ type: 'image', src: journey, alt: 'User journey maps for Allen and Maya', caption: 'Their journeys, from finding the platform to checking and adjusting a campaign', tone: 'light' },
 
 		{ type: 'chapter', number: '04', title: 'Goals' },
 		{
@@ -108,22 +108,22 @@ export const dsp: CaseStudy = {
 			columns: 2,
 			numbered: true,
 			items: [
-				{ title: 'Campaign creation', body: 'Create and launch a campaign quickly. Target: 80% finish setup without outside help.' },
-				{ title: 'Performance monitoring', body: 'See ROAS, CTR and retention at a glance. Target: metrics read correctly 85% of the time.' },
-				{ title: 'Optimisation', body: 'Adjust budget, targeting or creatives on a live campaign in under 2 clicks.' },
-				{ title: 'AI support', body: 'Alerts and recommendations that lead to measurable uplift in key KPIs.' },
+				{ title: 'Campaign creation', body: 'People should be able to create and launch a campaign quickly. My target: 80% finish the setup without outside help.' },
+				{ title: 'Performance monitoring', body: 'ROAS, CTR and retention should be clear at a glance. My target: people read the metrics correctly 85% of the time.' },
+				{ title: 'Optimisation', body: 'Changing the budget, targeting or creatives on a live campaign should take under 2 clicks.' },
+				{ title: 'AI support', body: 'Alerts and suggestions should lead to a real improvement in the key numbers.' },
 			],
 		},
 
 		{ type: 'chapter', number: '05', title: 'Structure and flows' },
 		{ type: 'image', src: ia, alt: 'Information architecture of the platform', caption: 'Information architecture', tone: 'light' },
-		{ type: 'image', src: flows, alt: 'User flow and task flows', caption: 'User flow, plus task flows for creating a campaign, editing a live one and generating reports', tone: 'light' },
+		{ type: 'image', src: flows, alt: 'User flow and task flows', caption: 'The user flow, plus task flows for creating a campaign, editing a live one and making reports', tone: 'light' },
 		{
 			type: 'text',
 			label: 'Early ideas',
 			title: 'Exploring beyond the usual dashboard.',
 			body: [
-				'Two out-of-the-box ideas: a chat-based campaign setup powered by AI, and a dashboard that feels closer to a game than a spreadsheet of metrics.',
+				'Before settling on a layout, I played with two different ideas. One was setting up a campaign by chatting with AI. The other was a dashboard that feels more like a game than a spreadsheet.',
 			],
 		},
 		{ type: 'image', src: sketches, alt: 'Paper sketches of early concepts', tone: 'light' },
@@ -133,11 +133,11 @@ export const dsp: CaseStudy = {
 			type: 'text',
 			label: 'Daily dashboard',
 			title: 'A summary first, details on demand.',
-			body: ['Four key metrics come with a plain-language summary and an AI suggestion each, so Allen and Maya don’t have to dig into every number.'],
+			body: ['I kept only four key metrics at the top. Each one has a simple summary and an AI suggestion, so Allen and Maya don’t have to dig through every number.'],
 		},
 		{ type: 'image', src: wfDashboard, alt: 'Daily dashboard wireframe', tone: 'light' },
 		{ type: 'image', src: wfCampaign, alt: 'Campaign dashboard wireframe', caption: 'Campaign dashboard with quick actions', tone: 'light' },
-		{ type: 'image', src: wfCreate, alt: 'Campaign creation wireframe', caption: 'Step-by-step campaign creation, with ready-made templates to start from', tone: 'light' },
+		{ type: 'image', src: wfCreate, alt: 'Campaign creation wireframe', caption: 'Creating a campaign step by step, with ready-made templates to start from', tone: 'light' },
 
 		{ type: 'chapter', number: '07', title: 'Final design', band: true },
 		{
@@ -145,8 +145,8 @@ export const dsp: CaseStudy = {
 			label: 'Visual direction',
 			title: 'Calm by default, playful where it counts.',
 			body: [
-				'The interface stays quiet: white cards on a soft grey canvas, one violet accent for actions and AI, and a single colour per metric (installs, retention, ROAS and spend) that carries through every chart.',
-				'A touch of play comes from the game artwork and colour, a nod to the early “game, not spreadsheet” idea, without getting in the way of the numbers.',
+				'I wanted the interface to feel calm. So I used white cards on a soft grey background and one violet accent for actions and AI. Each metric (installs, retention, ROAS and spend) has its own colour, and it stays the same in every chart.',
+				'The playful part comes from the game artwork and colours. It’s a small nod to my early “game, not spreadsheet” idea, but it doesn’t get in the way of the numbers.',
 			],
 		},
 		{
@@ -154,18 +154,18 @@ export const dsp: CaseStudy = {
 			label: 'Overview',
 			title: 'The daily dashboard reads like a short briefing.',
 			body: [
-				'A one-line summary opens the page. Each key metric shows its value, a plain-language headline and an AI suggestion with a one-click action, so Allen knows what changed and what to do next without reading a chart.',
-				'Budget utilisation, alerts for creative fatigue or budget opportunities, and an “Ask Quest AI” box sit alongside, for the questions the summary doesn’t answer.',
+				'The page opens with a one-line summary. Each metric shows its value, a simple headline and an AI suggestion you can apply in one click. So Allen knows what changed and what to do next, without reading a chart.',
+				'Next to that, I placed the budget, alerts for tired creatives or budget opportunities, and an “Ask Quest AI” box for anything the summary doesn’t answer.',
 			],
 		},
-		{ type: 'image', src: uiOverview, alt: 'Overview dashboard with a plain-language summary, four key metrics with AI suggestions, budget utilisation, alerts, top campaigns, audience and creative performance', caption: 'Overview: a plain-language summary first, details on demand', tone: 'none' },
+		{ type: 'image', src: uiOverview, alt: 'Overview dashboard with a plain-language summary, four key metrics with AI suggestions, budget utilisation, alerts, top campaigns, audience and creative performance', caption: 'Overview: a simple summary first, details when you need them', tone: 'none' },
 		{
 			type: 'text',
 			label: 'Campaign',
 			title: 'Fix a live campaign in under two clicks.',
 			body: [
-				'Quick actions (increase budget, edit targeting, swap creative, duplicate) sit right under the campaign name. An AI summary explains how the campaign is doing against its goal and offers one suggestion to apply.',
-				'Every metric card ends with a recommendation, and creatives that are losing steam are flagged before they waste budget.',
+				'I put the quick actions (increase budget, edit targeting, swap creative, duplicate) right under the campaign name. An AI summary tells you how the campaign is doing against its goal, and gives one suggestion you can apply.',
+				'Every metric card ends with a suggestion. If a creative is losing steam, you see a warning before it wastes your budget.',
 			],
 		},
 		{ type: 'image', src: uiCampaign, alt: 'Campaign dashboard with quick actions, an AI summary banner, metric cards with recommendations, creative performance, budget pacing and audience breakdown', caption: 'Campaign dashboard with quick actions and AI recommendations', tone: 'none' },
@@ -174,28 +174,28 @@ export const dsp: CaseStudy = {
 			label: 'Create',
 			title: 'Guided setup that explains itself.',
 			body: [
-				'Campaign creation is split into three steps with a progress rail. Each field uses plain wording, and inline AI hints explain the suggested defaults, such as the age range that drove past installs or a typical daily budget.',
-				'An estimate panel updates as you go, showing likely installs, cost per install and how strong the setup is, so first-time advertisers can launch with confidence.',
+				'I split the setup into three steps, with a progress bar on the side. Every field uses simple words, and small AI hints explain why a value is suggested. For example, the age range that brought installs before, or a typical daily budget.',
+				'As you fill it in, a panel shows the likely installs, the cost per install and how strong your setup is. I wanted first-time advertisers to feel confident before they press launch.',
 			],
 		},
-		{ type: 'image', src: uiCreate, alt: 'Create campaign form with objective cards, audience targeting, budget and duration, inline AI hints and an estimated results panel', caption: 'Step 1 of campaign creation, with live estimates', tone: 'none' },
-		{ type: 'image', src: uiTemplates, alt: 'Template drawer listing Global Launch, Regional Boost, Retention Rescue, ROAS Maximiser and Soft Launch Test', caption: 'Templates give newcomers a proven starting point they can edit', tone: 'none' },
+		{ type: 'image', src: uiCreate, alt: 'Create campaign form with objective cards, audience targeting, budget and duration, inline AI hints and an estimated results panel', caption: 'Step 1 of creating a campaign, with live estimates', tone: 'none' },
+		{ type: 'image', src: uiTemplates, alt: 'Template drawer listing Global Launch, Regional Boost, Retention Rescue, ROAS Maximiser and Soft Launch Test', caption: 'Templates give beginners a starting point they can edit', tone: 'none' },
 
 		{ type: 'chapter', number: '08', title: 'Takeaways' },
 		{
 			type: 'cards',
 			columns: 3,
 			items: [
-				{ title: 'Explain, don’t just show', body: 'Pairing every number with a plain-language sentence turned the dashboard from data into decisions.' },
-				{ title: 'AI as a co-pilot', body: 'Suggestions are always visible, explained and one click away, but the user stays in control of every change.' },
-				{ title: 'Next: test it', body: 'Usability testing would measure setup time and metric understanding against the goals set in chapter 04.' },
+				{ title: 'Explain, don’t just show', body: 'Once I put a simple sentence next to every number, the dashboard started helping people decide, not just look at data.' },
+				{ title: 'AI as a co-pilot', body: 'The AI suggestions are always visible, explained and one click away. But the user is always in control.' },
+				{ title: 'Next: test it', body: 'I’d like to run usability tests next, and check the setup time and how well people understand the metrics against my goals in chapter 04.' },
 			],
 		},
 	],
 	demo: {
 		href: '/demo/dsp/',
 		title: 'See Questline in action.',
-		body: 'Every screen in this case study is clickable. Switch date ranges, ask Quest AI a question, fix an alert or launch a campaign, all with fictional data that adds up.',
+		body: 'You can click through every screen in this case study. Change the date range, ask Quest AI a question, fix an alert or launch a campaign. The data is fictional, but it all adds up.',
 		from: '07',
 	},
 	pdf: '/pdf/dsp.pdf',

@@ -31,17 +31,17 @@ const patterns = [
 	{
 		name: 'Video destination carousel',
 		where: 'Etihad · Emirates NBD',
-		body: 'Overlapping, 3D-style destination cards. The front card plays destination video and the stack rotates to the next city.',
+		body: 'Destination cards that overlap, almost like 3D. The front one plays a video, then the stack turns to the next city.',
 	},
 	{
 		name: 'Layered promotional stack',
 		where: 'Tawuniya',
-		body: 'A hotel offer and its benefits on one side, a stack of destination cards on the other, with one clear “Book now”.',
+		body: 'The hotel offer and its benefits on one side, a stack of destination cards on the other, and one clear “Book now”.',
 	},
 	{
 		name: 'Circular destinations + promo card',
 		where: 'Etihad',
-		body: 'A compact row of round destination thumbnails, paired with a larger promotional card that can carry a deal.',
+		body: 'A small row of round destination pictures, with a bigger card that can show a deal.',
 	},
 ];
 ---
@@ -62,8 +62,8 @@ const patterns = [
 					<p class="pe-eyebrow reveal"><a href="/work">Work</a> / Partner ecosystems</p>
 					<h1 class="display-title reveal">Designing travel discovery across partner <span class="grad">ecosystems.</span></h1>
 					<p class="pe-lead reveal">
-						Creating entry points that introduce an existing hotel and travel-booking experience to people using airline,
-						insurance and banking platforms.
+						We had a hotel booking product. Our partners had apps that people already used. I designed the
+						widgets that connect the two, inside an airline, an insurance and a banking platform.
 					</p>
 					<dl class="pe-facts reveal">
 						<div><dt>Role</dt><dd>UX/UI Designer</dd></div>
@@ -83,14 +83,14 @@ const patterns = [
 				<div class="pe-split">
 					<h3 class="pe-h3">A booking experience that already existed</h3>
 					<div class="pe-copy">
-						<p>Unravel’s hotel and travel-booking experience was already live as a microsite. That part of the journey was established and wasn’t redesigned in this project.</p>
-						<p>The opportunity was reach. Partner brands could introduce the service to people inside apps and websites they already used, even though those platforms weren’t built for booking hotels.</p>
-						<p>My work focused on that first moment: the entry points inside each partner platform that lead into the booking experience.</p>
+						<p>At Unravel, our hotel and travel booking site was already live. I didn’t redesign that part in this project.</p>
+						<p>What we could improve was how people found it. Our partners already had people using their apps and websites every day. But nobody opens a banking or insurance app to book a hotel.</p>
+						<p>So I focused on that first moment: the widget someone sees inside the partner’s app or website, which takes them to our booking site.</p>
 					</div>
 				</div>
 
 				<blockquote class="pe-question reveal">
-					How might we make travel discoverable inside someone else’s product, without disrupting what people came there to do?
+					How do we get people to notice travel inside someone else’s product, without getting in the way of what they came to do?
 				</blockquote>
 			</section>
 
@@ -100,13 +100,13 @@ const patterns = [
 				<div class="pe-split">
 					<h3 class="pe-h3">One offer, three very different hosts</h3>
 					<div class="pe-copy">
-						<p>An airline, an insurer and a bank each have their own brand, interface patterns and content priorities. A single generic banner wouldn’t work the same way in every environment.</p>
+						<p>An airline, an insurance company and a bank are very different places. Each has its own look, its own layout and its own priorities. I couldn’t design one banner and expect it to work in all three. So I kept three things in mind.</p>
 					</div>
 				</div>
 				<ol class="pe-cards">
-					<li class="reveal"><span>01</span><h4>Respect the host</h4><p>Sit within the partner’s home screen or page without competing with its core tasks.</p></li>
-					<li class="reveal"><span>02</span><h4>Give a reason to explore</h4><p>Use destination imagery and video to spark interest, not just a static ad.</p></li>
-					<li class="reveal"><span>03</span><h4>Make the next step obvious</h4><p>Pair the value proposition with a clear route into the booking experience.</p></li>
+					<li class="reveal"><span>01</span><h4>Respect the host</h4><p>It’s their home screen, not ours. The widget shouldn’t compete with what people came to do.</p></li>
+					<li class="reveal"><span>02</span><h4>Give a reason to explore</h4><p>Use pictures and video of real places, so it doesn’t feel like just another ad.</p></li>
+					<li class="reveal"><span>03</span><h4>Make the next step obvious</h4><p>Say what people get, then give them one clear way to go and book.</p></li>
 				</ol>
 			</section>
 
@@ -118,7 +118,7 @@ const patterns = [
 					<div class="pe-split pe-split-dark">
 						<h3 class="pe-h3">Inspiration that fits an airline app</h3>
 						<div class="pe-copy">
-							<p>In the Etihad app, travel discovery could lean on what people already think about there: destinations. I explored two ways to bring them onto the home screen.</p>
+							<p>Etihad was the most natural fit, because people open an airline app already thinking about places. So I started with destinations, and explored two ways to bring them onto the home screen.</p>
 						</div>
 					</div>
 
@@ -126,8 +126,8 @@ const patterns = [
 						<div class="pe-direction-copy">
 							<p class="pe-tag">Direction A</p>
 							<h4>“Dream. Explore. Fly.” video carousel</h4>
-							<p>A large carousel of overlapping, 3D-style destination cards. The card in front is the biggest and plays destination video; the cards behind it hint at what comes next.</p>
-							<p>Each card carries the destination name and an arrow into the experience, so inspiration and action stay together.</p>
+							<p>This is the bolder one. I stacked the destination cards so they overlap, almost like 3D. The front card is the biggest and plays a video, and the ones behind give you a hint of what’s next.</p>
+							<p>Each card has the place name and an arrow. So if you like what you see, you can tap and go right there.</p>
 						</div>
 						<div class="pe-direction-stage reveal">
 							<div class="phone phone-lg">
@@ -142,24 +142,24 @@ const patterns = [
 						<div class="pe-states-frame">
 							<Image quality={90} src={etihadStates} alt="Two states of the destination carousel: Abu Dhabi in front, then Santorini rotated into the front position" widths={[929]} sizes="(max-width: 1000px) 100vw, 929px" />
 						</div>
-						<figcaption><strong>Carousel states</strong> As the stack rotates, the next destination moves to the front and takes focus.</figcaption>
+						<figcaption><strong>Carousel states</strong> When the stack turns, the next destination comes to the front.</figcaption>
 					</figure>
 
 					<div class="pe-direction pe-direction-b">
 						<div class="pe-direction-copy">
 							<p class="pe-tag">Direction B</p>
 							<h4>Circular destinations with a promo card</h4>
-							<p>A lighter option: a row of round destination thumbnails, like stories, with a larger promotional card below for a featured deal.</p>
-							<p>It works for people who are just browsing, and also around a booked trip, where it sits below the upcoming flight.</p>
+							<p>This one is lighter. I used a row of round destination pictures, like stories, with a bigger card for a featured deal.</p>
+							<p>I wanted it to work for people who are just browsing, and also for people who already have a trip. For them, the flight comes first and the travel ideas sit below it.</p>
 						</div>
 						<div class="pe-pair">
 							<figure class="reveal">
 								<div class="phone phone-sm"><BubbleMarquee top="27.679%" height="11.942%" start="santorini" group="bm-etihad"><Image quality={90} src={etihadCircles} alt="Etihad home screen with a row of circular destination thumbnails, drifting slowly to the left, and a large Bali is calling promotional card" widths={[414]} sizes={phoneSm} /></BubbleMarquee></div>
-								<figcaption><strong>Browsing</strong> Destinations first, offer card below.</figcaption>
+								<figcaption><strong>Browsing</strong> Destinations first, then the offer card.</figcaption>
 							</figure>
 							<figure class="reveal">
 								<div class="phone phone-sm"><BubbleMarquee top="70.65%" height="9.402%" start="krabi" group="bm-etihad"><Image quality={90} src={etihadTrip} alt="Etihad home screen with an upcoming trip card at the top, followed by the promotional card and the circular destination row, drifting slowly to the left" widths={[414]} sizes={phoneSm} /></BubbleMarquee></div>
-								<figcaption><strong>With a trip booked</strong> The same pattern, placed after the upcoming flight.</figcaption>
+								<figcaption><strong>With a trip booked</strong> Same idea, but the upcoming flight comes first.</figcaption>
 							</figure>
 						</div>
 					</div>
@@ -179,12 +179,12 @@ const patterns = [
 					</div>
 					<div class="pe-feature-copy">
 						<h3 class="pe-h3">The offer and the way in, side by side</h3>
-						<p>In an insurance app, travel isn’t the obvious next thought. So the Tawuniya entry point leads with the value: a clear hotel discount headline.</p>
+						<p>Tawuniya was different. Nobody opens an insurance app thinking about a holiday, so nice pictures alone wouldn’t be enough. I put the offer first: a clear headline about the hotel discount.</p>
 						<ul class="pe-notes">
-							<li><span>01</span>A short headline with the discount up front.</li>
-							<li><span>02</span>Three supporting benefits: best price guarantee, 24/7 support and an exclusive launch offer.</li>
-							<li><span>03</span>A layered stack of destination cards that brings in the travel imagery.</li>
-							<li><span>04</span>One “Book now” action, styled in Tawuniya’s own visual language.</li>
+							<li><span>01</span>A short headline, with the discount right at the start.</li>
+							<li><span>02</span>Three simple reasons to trust it: best price guarantee, 24/7 support and an exclusive launch offer.</li>
+							<li><span>03</span>A stack of destination cards, to bring in the travel feeling.</li>
+							<li><span>04</span>One “Book now” button, designed to look like the rest of Tawuniya’s app.</li>
 						</ul>
 					</div>
 				</div>
@@ -196,8 +196,8 @@ const patterns = [
 				<div class="pe-split">
 					<h3 class="pe-h3">Our space on someone else’s page</h3>
 					<div class="pe-copy">
-						<p>Emirates NBD gave us a dedicated space at the top of its deals page, on mobile and desktop. I designed the travel widget for that space. The deals page around it is Emirates NBD’s own.</p>
-						<p>The widget reuses the destination carousel from Etihad, paired with a co-branded headline, three benefits and a “Book now” action that leads into the booking experience.</p>
+						<p>Emirates NBD gave us a space at the top of their deals page, on both mobile and desktop. I designed the travel widget that goes in that space. The page around it is their own design.</p>
+						<p>I didn’t start from zero here. I reused the destination carousel from Etihad and added a headline with both brand names, three benefits and a “Book now” button that takes people to our booking site.</p>
 					</div>
 				</div>
 
@@ -210,7 +210,7 @@ const patterns = [
 					</figure>
 					<figure class="pe-widget-mob">
 						<Image quality={90} src={enbdMob} alt="Mobile travel widget: the destination carousel on top, followed by the headline, benefits and Book now button" widths={[390]} sizes="(max-width: 960px) 70vw, 300px" />
-						<figcaption><strong>Mobile</strong> The carousel moves on top and the message stacks below.</figcaption>
+						<figcaption><strong>Mobile</strong> The carousel goes on top, with the message below it.</figcaption>
 					</figure>
 				</div>
 
@@ -219,14 +219,14 @@ const patterns = [
 					<div class="pe-context-grid">
 						<figure class="reveal">
 							<div class="pe-browser"><Image quality={90} src={enbdCtxDesk} alt="The top of the Emirates NBD deals page on desktop: site header, filters on the left and the travel widget at the top of the content area" widths={[800, 1200, 1440]} sizes="(max-width: 960px) 100vw, 820px" /></div>
-							<figcaption><strong>Desktop</strong> The widget sits at the top of the deals page.</figcaption>
+							<figcaption><strong>Desktop</strong> My widget sits at the top of their deals page.</figcaption>
 						</figure>
 						<figure class="reveal">
 							<div class="phone phone-sm pe-scroll"><Image quality={90} src={enbdCtxMob} alt="The top of the Emirates NBD deals page on mobile: category tabs and filters, then the travel widget" widths={[390]} sizes={phoneSm} /></div>
-							<figcaption><strong>Mobile</strong> Below the page’s categories and filters.</figcaption>
+							<figcaption><strong>Mobile</strong> It comes right after their categories and filters.</figcaption>
 						</figure>
 					</div>
-					<p class="pe-note">Deals page, filters and deal cards are Emirates NBD’s design, shown for context. The travel widget is my work.</p>
+					<p class="pe-note">The deals page, filters and deal cards are Emirates NBD’s design. I’m showing them only for context. The travel widget is my work.</p>
 				</div>
 			</section>
 
@@ -236,7 +236,7 @@ const patterns = [
 				<div class="pe-split">
 					<h3 class="pe-h3">Not one widget, but a set of patterns</h3>
 					<div class="pe-copy">
-						<p>Rather than repeating one banner everywhere, the work produced a small set of discovery patterns that could be matched to each platform.</p>
+						<p>I didn’t want to repeat the same banner everywhere. By the end, I had a small set of patterns, and I could pick the one that suited each partner.</p>
 					</div>
 				</div>
 				<ul class="pe-patterns">
@@ -257,17 +257,17 @@ const patterns = [
 					<div>
 						<h3>What stayed the same</h3>
 						<ul>
-							<li>Destination imagery and video as the hook</li>
-							<li>A short value message with supporting benefits</li>
-							<li>One clear action into the same booking experience</li>
+							<li>Pictures and video of places, to catch attention</li>
+							<li>A short message about what people get</li>
+							<li>One clear way into the same booking site</li>
 						</ul>
 					</div>
 					<div>
 						<h3>What changed per partner</h3>
 						<ul>
-							<li>Colours, type and buttons to match each brand</li>
-							<li>Placement: app home screen or a web deals page</li>
-							<li>Emphasis: destinations for an airline, the offer for an insurer and a bank</li>
+							<li>Colours, fonts and buttons, to match each brand</li>
+							<li>Where it sits: an app home screen or a web deals page</li>
+							<li>What comes first: places for the airline, the offer for the insurer and the bank</li>
 						</ul>
 					</div>
 				</div>
@@ -279,7 +279,7 @@ const patterns = [
 				<div class="pe-split">
 					<h3 class="pe-h3">Live inside three established brands</h3>
 					<div class="pe-copy">
-						<p>The entry points launched across Etihad Airways, Tawuniya and Emirates NBD. The work moved beyond concepts and became part of the digital experiences of an airline, an insurer and a bank.</p>
+						<p>This work went live with all three partners: Etihad Airways, Tawuniya and Emirates NBD. It didn’t stay as a concept in Figma. It became part of the products of an airline, an insurance company and a bank.</p>
 					</div>
 				</div>
 				<ul class="pe-launch reveal">
@@ -295,26 +295,26 @@ const patterns = [
 				<div class="pe-split">
 					<h3 class="pe-h3">An opportunity for continuous optimisation</h3>
 					<div class="pe-copy">
-						<p>With multiple entry-point variations across partner platforms, there is an opportunity to continuously evaluate how users interact with each experience.</p>
-						<p>By tracking impressions, click-through rates and downstream booking activity, different widget variations could be compared to identify which discovery patterns resonate better with users.</p>
-						<p>These insights could inform future design iterations, content adjustments and the selection of entry points for different partner platforms.</p>
+						<p>Going live isn’t the end for me. We now have different versions on different platforms, and that’s a good chance to learn how people actually use them.</p>
+						<p>I’d like to look at how many people see each widget, how many tap it, and how many go on to book. Then we can compare them and see which ones people respond to.</p>
+						<p>That would help me improve the designs and the content, and choose the right widget when a new partner comes in.</p>
 					</div>
 				</div>
 
 				<figure class="pe-cycle reveal">
 					<ol aria-label="Optimisation cycle">
-						<li><span>01</span><h4>Track</h4><p>Impressions, click-throughs and downstream bookings for each entry point.</p></li>
-						<li><span>02</span><h4>Compare</h4><p>See which discovery patterns resonate on each partner platform.</p></li>
-						<li><span>03</span><h4>Optimise</h4><p>Refine designs, content and placement, then track again.</p></li>
+						<li><span>01</span><h4>Track</h4><p>How many people see, tap and book from each widget.</p></li>
+						<li><span>02</span><h4>Compare</h4><p>See which pattern works better on each platform.</p></li>
+						<li><span>03</span><h4>Optimise</h4><p>Improve the design, content and placement, then check again.</p></li>
 					</ol>
 					<svg class="pe-cycle-loop" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
 						<path d="M833 4 V34 Q833 52 815 52 H185 Q167 52 167 34 V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 6" vector-effect="non-scaling-stroke" />
 						<path d="M160 16 L167 6 L174 16" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
 					</svg>
-					<figcaption>A proposed cycle for the future, not a completed experiment.</figcaption>
+					<figcaption>This is what I’d like to do next. We haven’t run it yet.</figcaption>
 				</figure>
 
-				<p class="pe-goal reveal"><strong>The goal</strong> Move beyond static placements towards a more adaptable, engagement-informed discovery experience.</p>
+				<p class="pe-goal reveal"><strong>The goal</strong> Stop treating these as fixed banners, and keep improving them based on how people use them.</p>
 			</section>
 
 			<!-- 10 · Reflection -->
@@ -323,12 +323,12 @@ const patterns = [
 				<div class="pe-split">
 					<h3 class="pe-h3">Designing as a guest</h3>
 					<div class="pe-copy">
-						<p>Working inside other brands’ products meant designing as a guest. The entry point had to feel native to each host while still leading to one shared experience.</p>
-						<p>Treating it as a set of adaptable patterns, rather than one fixed banner, made it possible to fit an airline, an insurer and a bank without starting from scratch each time.</p>
+						<p>This project taught me to design like a guest. I was working inside someone else’s product, so the widget had to feel like theirs, and still bring people to our booking site.</p>
+						<p>Thinking in patterns instead of one fixed banner helped me a lot. I could design for an airline, an insurer and a bank without starting from scratch every time.</p>
 					</div>
 				</div>
-				<p class="pe-closing reveal">The best entry point feels like it belongs to the host, and still takes people somewhere new.</p>
-				<p class="pe-note">Partner logos are blurred on the screens. Screens are shown as designed in Figma.</p>
+				<p class="pe-closing reveal">A good widget feels like it belongs there, and still takes people somewhere new.</p>
+				<p class="pe-note">I’ve blurred the partner logos on the screens. Everything is shown as it was in Figma.</p>
 			</section>
 
 			<nav class="pe-end" aria-label="More">
