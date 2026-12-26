@@ -8,8 +8,8 @@ import portraitImage from '../assets/images/anand-portrait.jpg';
 const galleryFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery-web/*.jpg', { eager: true });
 const photo = (id: string) => galleryFiles[`../assets/gallery-web/photo-${id}.jpg`].default;
 const galleryRows = [
-	['3133', '3141', '5253', '3144', '3127', '3123', '3146', '3142', '9025', '3150', '2824', '3147'],
-	['3124', '3139', '3145', '3122', '3143', 'tree', '3140', '3135', '3125', '3148', '3131', '3137'],
+	['3133', '3141', '4029', '5253', '3144', '3155', '3127', '3123', '5286', '3146', '3157', '3142', '9025', '3150', '9589', '2824', '3160', '3147'],
+	['3124', '3139', '4217', '3145', '3122', '3156', '3143', 'tree', '3158', '3140', '3135', '3161', '3125', '3148', '3159', '3131', '3137'],
 ].map((row) => row.map(photo));
 ---
 
