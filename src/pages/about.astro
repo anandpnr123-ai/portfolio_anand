@@ -3,6 +3,20 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import portraitImage from '../assets/images/anand-portrait.jpg';
+
+// Gallery photos (src/assets/gallery-web). Column order = how they stack.
+const galleryFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery-web/*.jpg', { eager: true });
+const photo = (id: string) => galleryFiles[`../assets/gallery-web/photo-${id}.jpg`].default;
+const desktopColumns = [
+	['3133', '3124', '3146', '2824', '3148', '3137'],
+	['3141', '3144', '3145', '3122', '3135', '3147'],
+	['5253', '3123', '3139', '3143', '3125'],
+	['3127', '3142', '9025', '3140', '3131'],
+].map((col) => col.map(photo));
+const mobileColumns = [
+	['3133', '3127', '3144', '3124', '3139', '3146', '2824', '3140', '3135', '3148', '3147'],
+	['3141', '5253', '3123', '3142', '3145', '9025', '3122', '3143', '3125', '3131', '3137'],
+].map((col) => col.map(photo));
 ---
 
 <Layout
@@ -55,7 +69,40 @@ import portraitImage from '../assets/images/anand-portrait.jpg';
 				</div>
 			</section>
 
-			
+			<section class="gallery-section" aria-label="Photos from my travels">
+				<div class="section-rail">
+					<p class="section-kicker">Life outside work</p>
+					<p class="gallery-note">Solo trips, old cities, museums and a sketchbook, with good friends along the way.</p>
+				</div>
+				{
+					[
+						{ cls: 'gallery g-desktop', cols: desktopColumns },
+						{ cls: 'gallery g-mobile', cols: mobileColumns },
+					].map((g) => (
+						<div class={g.cls}>
+							{g.cols.map((col, i) => (
+								<div class={`gallery-col c${i}`}>
+									<div class="gallery-track">
+										{[0, 1].map((copy) =>
+											col.map((img) => (
+												<Image
+													src={img}
+													alt=""
+													aria-hidden={copy === 1 ? 'true' : undefined}
+													widths={[360, 640]}
+													sizes="(max-width: 720px) 50vw, 18vw"
+													loading="lazy"
+													decoding="async"
+												/>
+											))
+										)}
+									</div>
+								</div>
+							))}
+						</div>
+					))
+				}
+			</section>
 		</main>
 	</div>
 </Layout>
@@ -173,6 +220,111 @@ import portraitImage from '../assets/images/anand-portrait.jpg';
 		display: grid;
 		gap: 1rem;
 		max-width: 52rem;
+	}
+
+	/* ---------- Photo gallery ---------- */
+	.gallery-section {
+		display: grid;
+		grid-template-columns: 16rem minmax(0, 1fr);
+		gap: 2rem;
+		padding: 2.5rem 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.gallery-note {
+		margin: 0.75rem 0 0;
+		max-width: 14rem;
+		font-size: 0.98rem;
+		line-height: 1.6;
+		color: #555;
+	}
+
+	.gallery {
+		height: 56rem;
+		display: grid;
+		gap: 0.75rem;
+		overflow: hidden;
+		-webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+		mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+	}
+
+	.g-desktop {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.g-mobile {
+		display: none;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.gallery-col {
+		overflow: hidden;
+	}
+
+	.gallery-track {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		animation: gallery-up var(--dur, 70s) linear infinite;
+	}
+
+	.gallery-col.c1 .gallery-track,
+	.gallery-col.c3 .gallery-track {
+		animation-name: gallery-down;
+	}
+
+	.c0 { --dur: 70s; }
+	.c1 { --dur: 82s; }
+	.c2 { --dur: 64s; }
+	.c3 { --dur: 76s; }
+
+	.gallery:hover .gallery-track {
+		animation-play-state: paused;
+	}
+
+	.gallery-track :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 0.9rem;
+	}
+
+	/* Each column is listed twice, so moving by half (+ half a gap) loops seamlessly */
+	@keyframes gallery-up {
+		from { transform: translateY(0); }
+		to { transform: translateY(calc(-50% - 0.375rem)); }
+	}
+
+	@keyframes gallery-down {
+		from { transform: translateY(calc(-50% - 0.375rem)); }
+		to { transform: translateY(0); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.gallery-track { animation: none; }
+	}
+
+	@media (max-width: 720px) {
+		.gallery-section {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+
+		.gallery-note {
+			max-width: none;
+		}
+
+		.g-desktop {
+			display: none;
+		}
+
+		.g-mobile {
+			display: grid;
+			height: 40rem;
+		}
+
+		.g-mobile .c0 { --dur: 120s; }
+		.g-mobile .c1 { --dur: 132s; }
 	}
 
 	@media (max-width: 1100px) {
