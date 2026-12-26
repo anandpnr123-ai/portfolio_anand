@@ -7,16 +7,10 @@ import portraitImage from '../assets/images/anand-portrait.jpg';
 // Gallery photos (src/assets/gallery-web). Column order = how they stack.
 const galleryFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery-web/*.jpg', { eager: true });
 const photo = (id: string) => galleryFiles[`../assets/gallery-web/photo-${id}.jpg`].default;
-const desktopColumns = [
-	['3133', '3124', '3146', '2824', '3148', '3137'],
-	['3141', '3144', '3145', '3122', '3135', '3147'],
-	['5253', '3123', '3139', '3143', '3150', '3125'],
-	['3127', '3142', '9025', '3140', '3131'],
-].map((col) => col.map(photo));
-const mobileColumns = [
-	['3133', '3127', '3144', '3124', '3139', '3146', '2824', '3150', '3140', '3135', '3148', '3147'],
-	['3141', '5253', '3123', '3142', '3145', '9025', '3122', '3143', '3125', '3131', '3137'],
-].map((col) => col.map(photo));
+const galleryRows = [
+	['3133', '3141', '5253', '3144', '3127', '3123', '3146', '3142', '9025', '3150', '2824', '3147'],
+	['3124', '3139', '3145', '3122', '3143', '3140', '3135', '3125', '3148', '3131', '3137'],
+].map((row) => row.map(photo));
 ---
 
 <Layout
@@ -55,39 +49,34 @@ const mobileColumns = [
 
 			
 
-			<section class="gallery-section" aria-label="Photos from my travels">
-				<div class="section-rail">
-					<p class="section-kicker">Life outside work</p>
+			<section class="gallery-section" aria-labelledby="gallery-heading">
+				<div class="gallery-head">
+					<p class="section-kicker" id="gallery-heading">Life outside work</p>
 					<p class="gallery-note">Solo trips, old cities, museums and a sketchbook, with good friends along the way.</p>
 				</div>
-				{
-					[
-						{ cls: 'gallery g-desktop', cols: desktopColumns },
-						{ cls: 'gallery g-mobile', cols: mobileColumns },
-					].map((g) => (
-						<div class={g.cls}>
-							{g.cols.map((col, i) => (
-								<div class={`gallery-col c${i}`}>
-									<div class="gallery-track">
-										{[0, 1].map((copy) =>
-											col.map((img) => (
-												<Image
-													src={img}
-													alt=""
-													aria-hidden={copy === 1 ? 'true' : undefined}
-													widths={[360, 640]}
-													sizes="(max-width: 720px) 50vw, 18vw"
-													loading="lazy"
-													decoding="async"
-												/>
-											))
-										)}
-									</div>
+				<div class="gallery-band">
+					{
+						galleryRows.map((row, i) => (
+							<div class={`gallery-row r${i}`}>
+								<div class="gallery-track">
+									{[0, 1].map((copy) =>
+										row.map((img) => (
+											<Image
+												src={img}
+												alt=""
+												aria-hidden={copy === 1 ? 'true' : undefined}
+												widths={[360, 720]}
+												sizes="(max-width: 720px) 220px, 380px"
+												loading="lazy"
+												decoding="async"
+											/>
+										))
+									)}
 								</div>
-							))}
-						</div>
-					))
-				}
+							</div>
+						))
+					}
+				</div>
 			</section>
 
 			<section class="editorial-section">
@@ -196,109 +185,83 @@ const mobileColumns = [
 
 	/* ---------- Photo gallery ---------- */
 	.gallery-section {
-		display: grid;
-		grid-template-columns: 16rem minmax(0, 1fr);
-		gap: 2rem;
 		padding: 2.5rem 0;
 		border-top: 1px solid var(--border);
 	}
 
 	.gallery-note {
-		margin: 0.75rem 0 0;
-		max-width: 14rem;
-		font-size: 0.98rem;
-		line-height: 1.6;
+		margin: 0.75rem 0 1.75rem;
+		max-width: 36rem;
+		font-size: 1.08rem;
+		line-height: 1.7;
 		color: #555;
 	}
 
-	.gallery {
-		height: 56rem;
+	/* Full-width band, edge to edge */
+	.gallery-band {
+		width: 100vw;
+		margin-left: calc(50% - 50vw);
 		display: grid;
 		gap: 0.75rem;
-		overflow: hidden;
-		padding: 0.75rem;
-		border-radius: 1.5rem;
+		padding: 0.75rem 0;
 		background: var(--muted);
-		border: 1px solid var(--border);
+		overflow: hidden;
 	}
 
-	.g-desktop {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
-
-	.g-mobile {
-		display: none;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.gallery-col {
+	.gallery-row {
+		height: 20rem;
 		overflow: hidden;
 	}
 
 	.gallery-track {
 		display: flex;
-		flex-direction: column;
 		gap: 0.75rem;
-		animation: gallery-up var(--dur, 70s) linear infinite;
+		width: max-content;
+		height: 100%;
+		animation: gallery-left var(--dur, 90s) linear infinite;
 	}
 
-	.gallery-col.c1 .gallery-track,
-	.gallery-col.c3 .gallery-track {
-		animation-name: gallery-down;
+	.gallery-row.r1 .gallery-track {
+		--dur: 100s;
+		animation-name: gallery-right;
 	}
 
-	.c0 { --dur: 70s; }
-	.c1 { --dur: 82s; }
-	.c2 { --dur: 64s; }
-	.c3 { --dur: 76s; }
-
-	.gallery:hover .gallery-track {
+	.gallery-band:hover .gallery-track {
 		animation-play-state: paused;
 	}
 
+	/* Photos keep their own shape: fixed row height, natural width */
 	.gallery-track :global(img) {
 		display: block;
-		width: 100%;
-		height: auto;
+		height: 100%;
+		width: auto;
 		border-radius: 0.9rem;
 	}
 
-	/* Each column is listed twice, so moving by half (+ half a gap) loops seamlessly */
-	@keyframes gallery-up {
-		from { transform: translateY(0); }
-		to { transform: translateY(calc(-50% - 0.375rem)); }
+	/* Each row is listed twice, so moving by half (+ half a gap) loops seamlessly */
+	@keyframes gallery-left {
+		from { transform: translateX(0); }
+		to { transform: translateX(calc(-50% - 0.375rem)); }
 	}
 
-	@keyframes gallery-down {
-		from { transform: translateY(calc(-50% - 0.375rem)); }
-		to { transform: translateY(0); }
+	@keyframes gallery-right {
+		from { transform: translateX(calc(-50% - 0.375rem)); }
+		to { transform: translateX(0); }
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.gallery-track { animation: none; }
+		.gallery-row { overflow-x: auto; }
 	}
 
 	@media (max-width: 720px) {
-		.gallery-section {
-			grid-template-columns: 1fr;
-			gap: 1rem;
+		.gallery-row {
+			height: 13rem;
 		}
 
 		.gallery-note {
-			max-width: none;
+			font-size: 1.05rem;
 		}
-
-		.g-desktop {
-			display: none;
-		}
-
-		.g-mobile {
-			display: grid;
-			height: 40rem;
-		}
-
-		.g-mobile .c0 { --dur: 120s; }
-		.g-mobile .c1 { --dur: 132s; }
 	}
 
 	@media (max-width: 1100px) {
