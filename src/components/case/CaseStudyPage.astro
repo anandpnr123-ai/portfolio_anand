@@ -29,13 +29,6 @@ const bandPos = bandOf.map((v, i) => ({
 	last: v && !bandOf[i + 1],
 }));
 const demoFrom = study.demo?.from;
-
-// Brand ramps for the growth strip, in the order the brands joined
-const impact = study.blocks.find((b) => b.type === 'impact');
-const growthSteps = impact ? impact.timeline.map((t) => t.brands.filter((b) => !b.unnamed)) : [];
-const growthRamps = growthSteps.flat();
-const growthStart = growthSteps[0]?.length ?? 0;
-const growthUnnamed = impact ? Number(impact.to) - growthRamps.length : 0;
 ---
 
 <Layout title={`${study.eyebrow.replace('Case study · ', '')} Case Study — Anand, UI/UX Designer`} description={study.summary} theme={study.theme}>
@@ -65,46 +58,24 @@ const growthUnnamed = impact ? Number(impact.to) - growthRamps.length : 0;
 				))}
 			</dl>
 
-			{study.growth && (
-				<section class="cs-growth reveal" aria-label="Impact at a glance">
-					<div class="cs-growth-copy">
-						<p class="cs-growth-title">{study.growth.title}</p>
+			{study.clients && (
+				<section class="cs-clients reveal" aria-label="Clients and impact at a glance">
+					<div class="cs-clients-copy">
+						<p class="cs-clients-title">{study.clients.title}</p>
 						<div>
-							<p>{study.growth.body}</p>
+							<p>{study.clients.body}</p>
 							<a href="#impact">See the impact <span aria-hidden="true">↓</span></a>
 						</div>
 					</div>
-					<div class="cs-growth-groups">
-						<div>
-							<p class="cs-growth-small">On this design system{growthUnnamed > 0 && `, with ${growthUnnamed} more brands`}</p>
-							<ul class="cs-growth-ramps">
-								{growthRamps.map((r) => (
-									<li>
-										<span aria-hidden="true">{r.swatches.map((c) => <i style={`background:${c}`}></i>)}</span>
-										{r.name}
-									</li>
-								))}
-							</ul>
-							<div class="cs-growth-axis" style={`grid-template-columns:${growthStart}fr ${growthRamps.length - growthStart}fr`}>
-								<span>{study.growth.start}</span>
-								<span>{study.growth.since}</span>
-							</div>
-						</div>
-						{study.growth.also && (
-							<div class="is-also">
-								<ul class="cs-growth-ramps">
-									{study.growth.also.map((r) => (
-										<li>
-											<span aria-hidden="true">{r.swatches.map((c) => <i style={`background:${c}`}></i>)}</span>
-											{r.name}
-										</li>
-									))}
-								</ul>
-								<div class="cs-growth-axis"><span>Also designed for</span></div>
-								<p class="cs-growth-small">Also designed for</p>
-							</div>
-						)}
-					</div>
+					<p class="cs-clients-label" id="clients-label">{study.clients.label}</p>
+					<ul aria-labelledby="clients-label">
+						{study.clients.items.map((r) => (
+							<li>
+								<span aria-hidden="true">{r.swatches.map((c) => <i style={`background:${c}`}></i>)}</span>
+								{r.name}
+							</li>
+						))}
+					</ul>
 				</section>
 			)}
 
@@ -399,29 +370,30 @@ const growthUnnamed = impact ? Number(impact.to) - growthRamps.length : 0;
 		line-height: 1.45;
 	}
 
-	/* Growth strip near the top */
-	.cs-growth { margin: clamp(2.5rem, 6vh, 4rem) 0 clamp(3rem, 7vh, 4.5rem); }
+	/* Client palettes near the top */
+	.cs-clients { margin: clamp(2.5rem, 6vh, 4rem) 0 clamp(3rem, 7vh, 4.5rem); }
 
-	.cs-growth-copy {
+	.cs-clients-copy {
 		display: grid;
-		grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
 		gap: 1.5rem clamp(2rem, 6vw, 6rem);
 		align-items: end;
-		margin-bottom: 2rem;
+		margin-bottom: clamp(2rem, 4vw, 2.75rem);
 	}
 
-	.cs-growth p { margin: 0; line-height: 1.6; color: #4a4a4a; }
+	.cs-clients p { margin: 0; line-height: 1.6; color: #4a4a4a; }
 
-	.cs-growth .cs-growth-title {
-		max-width: 14ch;
-		font-size: clamp(2rem, 4.2vw, 3.5rem);
+	.cs-clients .cs-clients-title {
+		max-width: 19ch;
+		text-wrap: balance;
+		font-size: clamp(2rem, 4vw, 3.3rem);
 		font-weight: 700;
 		letter-spacing: -0.045em;
 		line-height: 1.05;
 		color: var(--foreground);
 	}
 
-	.cs-growth a {
+	.cs-clients a {
 		display: inline-block;
 		margin-top: 0.4rem;
 		padding: 0.5rem 0;
@@ -429,59 +401,35 @@ const growthUnnamed = impact ? Number(impact.to) - growthRamps.length : 0;
 		color: var(--foreground);
 	}
 
-	.cs-growth-groups {
-		display: grid;
-		grid-template-columns: 7fr 3fr;
-		gap: 2.5rem clamp(1rem, 2.6vw, 2rem);
-	}
+	.cs-clients .cs-clients-label { margin-bottom: 0.9rem; font-size: 0.95rem; }
 
-	.cs-growth-ramps {
+	.cs-clients ul {
 		display: grid;
-		grid-auto-flow: column;
-		grid-auto-columns: minmax(0, 1fr);
+		grid-template-columns: repeat(10, minmax(0, 1fr));
 		gap: clamp(0.25rem, 0.8vw, 0.6rem);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.cs-growth-ramps li { font-size: 0.95rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
+	.cs-clients li { font-size: 0.95rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
 
-	.cs-growth-ramps span {
-		margin-bottom: 0.7rem;
+	.cs-clients li span {
 		display: flex;
 		flex-direction: column;
 		height: clamp(9rem, 17vw, 13rem);
+		margin-bottom: 0.7rem;
 		border-radius: clamp(0.4rem, 0.9vw, 0.75rem);
 		overflow: hidden;
 	}
 
-	.cs-growth-ramps i { flex: 1; }
-
-	.cs-growth-axis {
-		display: grid;
-		gap: clamp(0.25rem, 0.8vw, 0.6rem);
-		margin-top: 0.75rem;
-		font-size: 0.92rem;
-		line-height: 1.4;
-		color: var(--muted-foreground);
-	}
-
-	.cs-growth-axis span { padding-top: 0.6rem; border-top: 2px solid var(--foreground); }
-	.cs-growth-axis span:first-child:not(:last-child) { border-color: #9a9a9a; }
-
-	.cs-growth .cs-growth-small { display: none; }
+	.cs-clients li i { flex: 1; }
 
 	@media (max-width: 700px) {
-		.cs-growth-copy { grid-template-columns: 1fr; }
-		/* Four across, so the names stay readable. Each group gets its label on top */
-		.cs-growth-groups { grid-template-columns: 1fr; }
-		.cs-growth-ramps { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem 0.5rem; }
-		.cs-growth-ramps li { font-size: 0.85rem; }
-		.cs-growth-ramps span { height: 7rem; margin-bottom: 0.5rem; }
-		.cs-growth-axis { display: none; }
-		.cs-growth .cs-growth-small { display: block; margin-bottom: 0.9rem; padding-top: 0.7rem; border-top: 2px solid var(--foreground); font-size: 0.9rem; }
-		.is-also { display: flex; flex-direction: column-reverse; }
+		.cs-clients-copy { grid-template-columns: 1fr; }
+		.cs-clients ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem 0.4rem; }
+		.cs-clients li { font-size: 0.78rem; }
+		.cs-clients li span { height: 7rem; margin-bottom: 0.5rem; }
 	}
 
 	#impact { scroll-margin-top: 6rem; }
