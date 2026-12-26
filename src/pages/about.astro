@@ -67,7 +67,8 @@ const galleryRows = [
 												aria-hidden={copy === 1 ? 'true' : undefined}
 												widths={[360, 720]}
 												sizes="(max-width: 720px) 220px, 380px"
-												loading="lazy"
+												loading="eager"
+												fetchpriority="low"
 												decoding="async"
 											/>
 										))
