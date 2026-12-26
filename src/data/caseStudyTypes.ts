@@ -46,6 +46,16 @@ export type Block =
 	  }
 	/** Small tags (methods, tools, traits) */
 	| { type: 'chips'; label?: string; title?: string; body?: string; items: string[] }
+	/** Growth headline, supporting figures and a brand timeline. swatches: hex colours from each brand's ramp */
+	| {
+			type: 'impact';
+			from: string;
+			to: string;
+			lead: string;
+			stats: { value: string; text: string }[];
+			timeline: { value: string; when: string; brands: { name: string; swatches: string[] }[] }[];
+			source?: string;
+	  }
 	/** Buttons to prototypes / files */
 	| { type: 'links'; label?: string; title?: string; items: { label: string; href: string }[] };
 

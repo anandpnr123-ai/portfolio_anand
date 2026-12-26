@@ -38,7 +38,7 @@ export const designsystem: CaseStudy = {
 	facts: [
 		{ label: 'Role', value: 'Design system lead · first version' },
 		{ label: 'Team', value: 'Me + a junior designer, with developers and designers' },
-		{ label: 'Scale', value: '5–7 client brands · 2–3 products' },
+		{ label: 'Scale', value: '10 client brands · 2–3 products' },
 		{ label: 'Platforms', value: 'Mobile · Web · Tablet' },
 	],
 	tldr: {
@@ -47,7 +47,7 @@ export const designsystem: CaseStudy = {
 		solution:
 			'I set up a token system in Figma. Each brand’s values sit in their own mode, and the components pick them up. So one component works for every brand.',
 		outcome:
-			'The system is used in production across client brands and products. Handoff is clearer and we repeat less design work. We didn’t measure it with numbers. This is what we saw in our daily work.',
+			'The system is used in production across client brands and products. It now carries 10 brands, up from 2. Handoff is clearer and we repeat less design work.',
 	},
 	blocks: [
 		{ type: 'chapter', number: '01', title: 'Overview' },
@@ -64,7 +64,7 @@ export const designsystem: CaseStudy = {
 			type: 'image',
 			src: ecosystem,
 			alt: 'Diagram: client brands feed into one shared design system, which serves mobile, web and tablet across several products',
-			caption: 'Many brands, one base, several products and platforms. I’ve kept the client brands anonymous throughout.',
+			caption: 'Many brands, one base, several products and platforms. I’ve kept the brands anonymous on the screens.',
 			tone: 'none',
 		},
 
@@ -345,14 +345,56 @@ export const designsystem: CaseStudy = {
 			tone: 'none',
 		},
 
-		{ type: 'chapter', number: '12', title: 'Outcomes' },
+		{ type: 'chapter', number: '12', title: 'Impact' },
 		{
 			type: 'text',
-			label: 'Impact',
-			title: 'A more consistent foundation for a growing product.',
+			label: 'Growth',
+			title: 'Ready for the next client, and the one after that.',
 			body: [
-				'The first version gave our team one shared way to handle many client brands and products. We didn’t measure this formally. It’s what we saw in our day-to-day work.',
+				'As more clients joined, we didn’t have to start the design again. Each new brand became a new set of values, and the components underneath stayed the same.',
 			],
+		},
+		{
+			type: 'impact',
+			from: '2',
+			to: '10',
+			lead: 'brands on one shared design system, in 18 months',
+			stats: [
+				{ value: 'Build once', text: 'and use the same component across 10 brands' },
+				{ value: 'Under 1 month', text: 'to finish the first version' },
+				{ value: '350K+ users', text: 'across these brands’ platforms in 2026' },
+			],
+			timeline: [
+				{
+					value: '2 brands',
+					when: 'Before mid-2025',
+					brands: [
+						{ name: 'Tawuniya', swatches: ['#C4B5FB', '#A691F9', '#896CF7', '#6B47F5', '#5639C4'] },
+						{ name: 'Smiles', swatches: ['#DDB6EE', '#CB91E3', '#B66BD6', '#8C42C6', '#7432A7'] },
+					],
+				},
+				{
+					value: '5 brands',
+					when: 'End of 2025',
+					brands: [
+						{ name: 'Amex', swatches: ['#99C5EC', '#66A9E2', '#338CD9', '#006FCF', '#0059A6'] },
+						{ name: 'Emirates NBD', swatches: ['#D1E4FA', '#2E83EA', '#1052A2', '#072447', '#062141'] },
+						{ name: 'DIB', swatches: ['#A1B2AE', '#738B86', '#44655D', '#153E35', '#11322A'] },
+					],
+				},
+				{
+					value: '10 brands',
+					when: 'End of 2026',
+					brands: [
+						{ name: 'Emirates Islamic', swatches: ['#B5A5BC', '#90789A', '#6B4B79', '#461E57', '#381846'] },
+						{ name: 'Nexi', swatches: ['#BCBDE4', '#9294D3', '#6467C0', '#2D32AA', '#272D86'] },
+						{ name: 'QIB', swatches: ['#99D2ED', '#66BBE4', '#33A4DB', '#0075B0', '#005D8C'] },
+						{ name: 'Trust Bank', swatches: ['#99D7F2', '#66C3EC', '#33AFE6', '#009DDC', '#007EB0'] },
+						{ name: 'qitaf by stc', swatches: ['#B999D1', '#9566BA', '#A54EE1', '#4F008C', '#3F0070'] },
+					],
+				},
+			],
+			source: 'Brands: modes in our Figma variables, placed by when each platform first had users. Users: Google Analytics, January to December 2026. One person can be counted more than once.',
 		},
 		{
 			type: 'cards',

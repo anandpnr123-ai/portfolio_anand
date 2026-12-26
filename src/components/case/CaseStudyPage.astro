@@ -125,6 +125,31 @@ const demoFrom = study.demo?.from;
 						</div>
 					</section>
 				);
+				if (b.type === 'impact') return (
+					<section class="cs-impact" aria-label="Impact">
+						<p class="cs-impact-growth"><span aria-hidden="true">{b.from} → {b.to}</span><span class="cs-impact-sr">{b.from} to {b.to}</span></p>
+						<p class="cs-impact-lead">{b.lead}</p>
+						<ul class="cs-impact-stats">
+							{b.stats.map((s) => <li><strong>{s.value}</strong><span>{s.text}</span></li>)}
+						</ul>
+						<ol class="cs-impact-timeline">
+							{b.timeline.map((t) => (
+								<li>
+									<div><strong>{t.value}</strong><span>{t.when}</span></div>
+									<ul>
+										{t.brands.map((br) => (
+											<li>
+												<span class="cs-impact-ramp" aria-hidden="true">{br.swatches.map((c) => <i style={`background:${c}`}></i>)}</span>
+												{br.name}
+											</li>
+										))}
+									</ul>
+								</li>
+							))}
+						</ol>
+						{b.source && <p class="cs-impact-source">{b.source}</p>}
+					</section>
+				);
 				if (b.type === 'image') return (
 					<figure class:list={['cs-figure', `tone-${b.tone ?? 'light'}`, b.narrow && 'narrow']}>
 						<div class="cs-frame">
@@ -489,6 +514,108 @@ const demoFrom = study.demo?.from;
 		border-color: transparent;
 	}
 
+	/* Impact */
+	.cs-impact {
+		margin: 3rem 0;
+		padding: clamp(1.5rem, 5vw, 4rem);
+		border-radius: 1.75rem;
+		background: var(--muted);
+	}
+
+	.cs-impact p { margin: 0; }
+	.cs-impact ul,
+	.cs-impact ol { margin: 0; padding: 0; list-style: none; }
+
+	.cs-impact .cs-impact-growth {
+		position: relative;
+		width: fit-content;
+		font-size: clamp(4rem, 11vw, 8rem);
+		font-weight: 700;
+		letter-spacing: -0.05em;
+		line-height: 1;
+		background: var(--brand-gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.cs-impact-sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.cs-impact .cs-impact-lead {
+		margin-top: 1rem;
+		max-width: 32rem;
+		font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+		line-height: 1.5;
+	}
+
+	.cs-impact .cs-impact-stats {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1.5rem, 4vw, 3.5rem);
+		margin: clamp(2.5rem, 6vw, 4rem) 0;
+	}
+
+	.cs-impact-stats strong {
+		display: block;
+		margin-bottom: 0.4rem;
+		font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		line-height: 1.15;
+	}
+
+	.cs-impact-stats span { line-height: 1.55; color: #4a4a4a; }
+
+	.cs-impact-timeline > li {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr);
+		gap: 1.5rem;
+		padding: 1.5rem 0;
+		border-top: 1px solid rgba(20, 20, 20, 0.14);
+	}
+
+	.cs-impact-timeline > li > div strong {
+		display: block;
+		font-size: 1.2rem;
+		font-weight: 650;
+		letter-spacing: -0.02em;
+	}
+
+	.cs-impact-timeline > li > div span { font-size: 0.92rem; color: #5c5c5c; }
+
+	.cs-impact-timeline ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
+		gap: 1.25rem 1rem;
+	}
+
+	.cs-impact-timeline ul li { font-weight: 600; line-height: 1.35; }
+
+	.cs-impact-ramp {
+		display: flex;
+		height: 2.75rem;
+		margin-bottom: 0.6rem;
+		border-radius: 0.6rem;
+		overflow: hidden;
+	}
+
+	.cs-impact-ramp i { flex: 1; }
+
+	.cs-impact .cs-impact-source {
+		padding-top: 1.5rem;
+		border-top: 1px solid rgba(20, 20, 20, 0.14);
+		font-size: 0.85rem;
+		line-height: 1.5;
+		color: #5c5c5c;
+	}
+
 	/* Figures */
 	.cs-figure {
 		margin: 2rem 0;
@@ -698,6 +825,15 @@ const demoFrom = study.demo?.from;
 	}
 
 	@media (max-width: 640px) {
+		.cs-impact .cs-impact-stats,
+		.cs-impact-timeline > li {
+			grid-template-columns: 1fr;
+		}
+
+		.cs-impact-timeline ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
 		.cs-page {
 			width: calc(100% - 2.5rem);
 		}
