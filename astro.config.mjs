@@ -19,6 +19,12 @@ if (usingFallbackSiteUrl) {
 // https://astro.build/config
 export default defineConfig({
 	site: siteConfig.siteUrl,
+	// Load linked pages in the background as soon as their links are on screen,
+	// so tapping a tab or card switches pages instantly.
+	prefetch: {
+		prefetchAll: true,
+		defaultStrategy: 'viewport',
+	},
 	integrations: [
 		mdx(),
 		sitemap({
