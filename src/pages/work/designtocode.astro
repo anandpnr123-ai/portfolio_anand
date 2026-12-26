@@ -987,36 +987,38 @@ const contribution = [
 		color: var(--muted-foreground);
 	}
 
-	.dc-quotes {
+	/* Team comments: one highlighted box each, same size */
+	.dc-quotes { display: grid; gap: clamp(1rem, 2vw, 1.5rem); margin: 3.5rem 0; }
+
+	.dc-quote {
 		display: grid;
-		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-		gap: clamp(2rem, 5vw, 5rem);
-		margin: 3.5rem 0;
-	}
-
-	.dc-quote { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
-	.dc-quote:only-child { grid-column: 1 / -1; max-width: 48rem; }
-
-	.dc-quote blockquote,
-	.dc-change {
+		grid-template-columns: minmax(0, 1fr) 13rem;
+		gap: 1.25rem clamp(2rem, 5vw, 4.5rem);
+		align-items: end;
 		margin: 0;
-		font-size: clamp(1.4rem, 2.4vw, 2rem);
-		font-weight: 600;
-		letter-spacing: -0.03em;
-		line-height: 1.3;
+		padding: clamp(1.75rem, 4.5vw, 3.5rem);
+		border-radius: 1.75rem;
+		background: linear-gradient(120deg, #e3e0fb 0%, #eee2f7 100%);
 	}
 
-	.dc-quote blockquote { text-indent: -0.42em; }
+	.dc-quote + .dc-quote { background: linear-gradient(120deg, #f9dfeb 0%, #fde6de 100%); }
 
-	.dc-quote + .dc-quote blockquote,
-	.dc-quote + .dc-quote .dc-change { font-size: clamp(1.15rem, 1.6vw, 1.35rem); letter-spacing: -0.02em; line-height: 1.45; }
-	.dc-quote figcaption,
-	.dc-change-label { margin: 0; padding-top: 1rem; border-top: 1px solid var(--border); }
-	.dc-change-label { font-size: 0.92rem; line-height: 1.5; color: var(--muted-foreground); }
-	.dc-change-label strong { display: block; margin-bottom: 0.15rem; font-weight: 650; color: var(--foreground); }
+	.dc-quote blockquote {
+		max-width: 30ch;
+		margin: 0;
+		font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+		font-weight: 650;
+		letter-spacing: -0.035em;
+		line-height: 1.26;
+		text-indent: -0.42em;
+		text-wrap: pretty;
+	}
+
+	.dc-quote figcaption { font-size: 0.95rem; line-height: 1.5; color: #55505f; }
+	.dc-quote figcaption strong { display: block; font-weight: 650; color: var(--foreground); }
 
 	@media (max-width: 760px) {
-		.dc-quotes { grid-template-columns: 1fr; }
+		.dc-quote { grid-template-columns: 1fr; }
 	}
 
 	.dc-outcomes {
