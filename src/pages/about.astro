@@ -9,7 +9,7 @@ const galleryFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/gal
 const photo = (id: string) => galleryFiles[`../assets/gallery-web/photo-${id}.jpg`].default;
 const galleryRows = [
 	['3133', '3141', '5253', '3144', '3127', '3123', '3146', '3142', '9025', '3150', '2824', '3147'],
-	['3124', '3139', '3145', '3122', '3143', '3140', '3135', '3125', '3148', '3131', '3137'],
+	['3124', '3139', '3145', '3122', '3143', 'tree', '3140', '3135', '3125', '3148', '3131', '3137'],
 ].map((row) => row.map(photo));
 ---
 
