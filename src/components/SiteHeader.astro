@@ -40,5 +40,14 @@ const isCurrent = (href: string) =>
 				link.setAttribute('aria-current', 'page');
 			});
 		});
+
+		window.addEventListener('pageshow', () => {
+			const path = location.pathname.replace(/\/$/, '') || '/';
+			links.forEach((l) => {
+				const href = l.getAttribute('href');
+				const on = path === href || (href !== '/' && path.startsWith(href + '/'));
+				on ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current');
+			});
+		});
 	})();
 </script>
