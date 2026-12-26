@@ -273,20 +273,42 @@ const patterns = [
 				</div>
 			</section>
 
-			<!-- 08 · Launch -->
+			<!-- 08 · Impact. Figures: Google Analytics, client widget properties, read 26 Dec 2026 -->
 			<section class="pe-section" aria-labelledby="launch">
-				<h2 class="pe-chapter reveal" id="launch"><span>08</span>Launch</h2>
+				<h2 class="pe-chapter reveal" id="launch"><span>08</span>Impact</h2>
 				<div class="pe-split">
 					<h3 class="pe-h3">Live inside three established brands</h3>
 					<div class="pe-copy">
 						<p>This work went live with all three partners: Etihad Airways, Tawuniya and Emirates NBD. It didn’t stay as a concept in Figma. It became part of the products of an airline, an insurance company and a bank.</p>
 					</div>
 				</div>
-				<ul class="pe-launch reveal">
-					<li><strong>Etihad Airways</strong><span>Airline app</span></li>
-					<li><strong>Tawuniya</strong><span>Insurance app</span></li>
-					<li><strong>Emirates NBD</strong><span>Banking web, mobile &amp; desktop</span></li>
-				</ul>
+				<div class="pe-impact reveal">
+					<div class="pe-impact-lead">
+						<p class="pe-impact-total">600K+</p>
+						<p>taps on the travel widgets inside the Etihad app since August 2025</p>
+					</div>
+					<ul class="pe-impact-clients">
+						<li>
+							<h4>Etihad Airways</h4>
+							<span class="pe-impact-host">Airline app</span>
+							<p class="pe-impact-number">24,500</p>
+							<p>people tapped the destination circles in four weeks</p>
+						</li>
+						<li>
+							<h4>Tawuniya</h4>
+							<span class="pe-impact-host">Insurance app</span>
+							<p class="pe-impact-number">6,100</p>
+							<p>people tapped “Book now” in one month</p>
+						</li>
+						<li>
+							<h4>Emirates NBD</h4>
+							<span class="pe-impact-host">Banking web, mobile &amp; desktop</span>
+							<p class="pe-impact-number">4 in 10</p>
+							<p>people on the travel site first came from the bank’s lifestyle site, where the widget sits</p>
+						</li>
+					</ul>
+					<p class="pe-impact-source">Source: Google Analytics. Etihad total: August 2025 to December 2026. Client figures: November to December 2026, rounded.</p>
+				</div>
 			</section>
 
 			<!-- 09 · Opportunity -->
@@ -296,7 +318,7 @@ const patterns = [
 					<h3 class="pe-h3">An opportunity for continuous optimisation</h3>
 					<div class="pe-copy">
 						<p>Going live isn’t the end for me. We now have different versions on different platforms, and that’s a good chance to learn how people actually use them.</p>
-						<p>I’d like to look at how many people see each widget, how many tap it, and how many go on to book. Then we can compare them and see which ones people respond to.</p>
+						<p>We can already see how many people tap the widgets in the Etihad and Tawuniya apps. Next, I’d like to follow the whole path: how many people see each widget, how many tap it, and how many go on to book. Then we can compare them and see which ones people respond to.</p>
 						<p>That would help me improve the designs and the content, and choose the right widget when a new partner comes in.</p>
 					</div>
 				</div>
@@ -311,7 +333,7 @@ const patterns = [
 						<path d="M833 4 V34 Q833 52 815 52 H185 Q167 52 167 34 V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 6" vector-effect="non-scaling-stroke" />
 						<path d="M160 16 L167 6 L174 16" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
 					</svg>
-					<figcaption>This is what I’d like to do next. We haven’t run it yet.</figcaption>
+					<figcaption>Taps are already tracked for Etihad and Tawuniya. Running the full cycle is what I’d like to do next.</figcaption>
 				</figure>
 
 				<p class="pe-goal reveal"><strong>The goal</strong> Stop treating these as fixed banners, and keep improving them based on how people use them.</p>
@@ -732,26 +754,76 @@ const patterns = [
 	.pe-compare li { margin-bottom: 0.6rem; line-height: 1.6; color: #4a4a4a; }
 
 	/* ---------- Launch ---------- */
-	.pe-launch {
+	.pe-impact {
+		margin-top: 3.5rem;
+		padding: clamp(1.75rem, 5vw, 4rem);
+		border-radius: 1.75rem;
+		background: #111113;
+		color: #f4f4f2;
+	}
+
+	.pe-impact p { margin: 0; }
+
+	.pe-impact-lead > p:last-child {
+		margin-top: 1rem;
+		max-width: 28rem;
+		font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+		line-height: 1.5;
+	}
+
+	.pe-impact-lead .pe-impact-total {
+		width: fit-content;
+		font-size: clamp(4rem, 11vw, 8rem);
+		font-weight: 700;
+		letter-spacing: -0.05em;
+		line-height: 1;
+		background: var(--brand-gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.pe-impact-clients {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.25rem;
-		margin: 3rem 0 0;
+		gap: clamp(1.5rem, 4vw, 3.5rem);
+		margin: clamp(2.5rem, 6vw, 4rem) 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.pe-launch li {
-		display: grid;
-		gap: 0.35rem;
-		padding: 1.5rem 1.75rem;
-		border-radius: 1.25rem;
-		background: #111113;
+	.pe-impact-clients li {
+		padding-top: 1.5rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.18);
+		line-height: 1.55;
+		color: rgba(255, 255, 255, 0.75);
+	}
+
+	.pe-impact-clients h4 {
+		margin: 0;
+		font-size: 1.2rem;
+		font-weight: 650;
+		letter-spacing: -0.02em;
 		color: #fff;
 	}
 
-	.pe-launch strong { font-size: 1.2rem; letter-spacing: -0.02em; }
-	.pe-launch span { font-size: 0.92rem; color: rgba(255, 255, 255, 0.6); }
+	.pe-impact-host { font-size: 0.92rem; color: rgba(255, 255, 255, 0.6); }
+
+	.pe-impact-clients .pe-impact-number {
+		margin: 1.75rem 0 0.5rem;
+		font-size: clamp(2.25rem, 4vw, 3.25rem);
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		line-height: 1.1;
+		color: #fff;
+	}
+
+	.pe-impact .pe-impact-source {
+		margin-top: clamp(2rem, 5vw, 3rem);
+		font-size: 0.85rem;
+		line-height: 1.5;
+		color: rgba(255, 255, 255, 0.6);
+	}
 
 	/* ---------- Opportunity cycle ---------- */
 	.pe-cycle {
@@ -898,7 +970,7 @@ const patterns = [
 
 		.pe-cards,
 		.pe-patterns,
-		.pe-launch,
+		.pe-impact-clients,
 		.pe-cycle ol {
 			grid-template-columns: 1fr;
 		}
