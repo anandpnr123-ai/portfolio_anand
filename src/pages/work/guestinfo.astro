@@ -98,6 +98,22 @@ const improvements = [
 				</div>
 			</header>
 
+			<!-- Impact numbers: counted from the two designs (3 guests × 7 fields = 21, now 7), not from analytics -->
+			<section class="gi-impact reveal" aria-label="Impact at a glance">
+				<div>
+					<p class="gi-impact-number">67%</p>
+					<p class="gi-impact-text">fewer fields for a three-guest booking, from 21 down to 7</p>
+				</div>
+				<div>
+					<p class="gi-impact-number"><span aria-hidden="true">5 → 2</span><span class="gi-impact-sr">5 to 2</span></p>
+					<p class="gi-impact-text">steps from review to payment</p>
+				</div>
+				<div>
+					<p class="gi-impact-number">0</p>
+					<p class="gi-impact-text">pop-ups to open, fill in and close</p>
+				</div>
+			</section>
+
 			<!-- 01 · Challenge -->
 			<section class="vd-section" aria-labelledby="challenge">
 				<h2 class="vd-chapter reveal" id="challenge"><span>01</span>The challenge</h2>
@@ -456,6 +472,50 @@ const improvements = [
 		padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
 		border-radius: 1.75rem;
 		background: linear-gradient(180deg, #e9edf3 0%, #f7f7f6 100%);
+	}
+
+	/* ---------- Impact numbers ---------- */
+	.gi-impact {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1.5rem, 4vw, 4rem);
+		margin-top: clamp(2.5rem, 6vh, 4rem);
+		padding-top: 2rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.gi-impact-number {
+		position: relative;
+		width: fit-content;
+		margin: 0;
+		font-size: clamp(2.5rem, 5vw, 4rem);
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		line-height: 1.1;
+		background: var(--brand-gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.gi-impact-text {
+		margin: 0.6rem 0 0;
+		max-width: 18rem;
+		line-height: 1.5;
+		color: #4a4a4a;
+	}
+
+	.gi-impact-sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	@media (max-width: 700px) {
+		.gi-impact { grid-template-columns: 1fr; }
 	}
 
 	/* ---------- Sections ---------- */
