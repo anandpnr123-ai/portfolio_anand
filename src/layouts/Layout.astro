@@ -86,6 +86,8 @@ const schemaData =
 		/>
 		<title>{title}</title>
 		<script type="application/ld+json" set:html={JSON.stringify(schemaData)}></script>
+		{/* Vercel Web Analytics: counts visits on the live site only, not in local preview */}
+		{import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
 	</head>
 	<body>
 		{glow && (<div class="page-glow" aria-hidden="true"><span class="pg1"></span><span class="pg2"></span><span class="pg3"></span></div>)}
